@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://localvault-tools.pages.dev/sitemap.xml
+Sitemap: https://devbox-zero-ops.github.io/localvault-tools/sitemap.xml

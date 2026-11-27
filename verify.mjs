@@ -16,12 +16,19 @@ function check(name, fn) {
   console.log(`PASS: ${name}`);
 }
 
+const guideFiles = [
+  "guides/compress-ascii-stl-to-binary.html",
+  "guides/merge-pdf-offline-no-upload.html",
+  "guides/batch-compress-images-to-webp-zip.html"
+];
+
 const htmlFiles = [
   "index.html",
   "merge-pdf-offline.html",
   "images-to-pdf-private.html",
   "batch-image-compressor.html",
   "stl-analyzer-compressor.html",
+  ...guideFiles,
   "privacy.html",
   "terms.html"
 ];
@@ -85,6 +92,44 @@ for (const f of toolPages) {
     assert.ok(html.includes('src="ads-config.js"'), `Missing ads-config.js in ${f}`);
   });
 }
+
+// 3b. Check guide pages have FAQPage JSON-LD, canonical URL, OpenGraph, Monetag zone #12368902, and valid internal links
+for (const f of guideFiles) {
+  check(`Guide SEO, FAQPage JSON-LD, Monetag & links valid in docs/${f}`, () => {
+    const html = fs.readFileSync(path.join(docsDir, f), "utf8");
+    assert.ok(html.includes('<link rel="canonical" href="https://devbox-zero-ops.github.io/localvault-tools/guides/'), `Missing canonical URL in ${f}`);
+    assert.ok(html.includes('property="og:title"'), `Missing og:title in ${f}`);
+    assert.ok(html.includes('property="og:description"'), `Missing og:description in ${f}`);
+    assert.ok(html.includes("dataset.zone='12368902'"), `Missing Monetag zone 12368902 in ${f}`);
+    assert.ok(html.includes('"@type": "FAQPage"'), `Missing FAQPage JSON-LD in ${f}`);
+  });
+}
+
+// 3c. Verify all relative href/src internal links across all HTML files resolve to existing files
+check("All relative internal links across docs/ HTML files resolve cleanly", () => {
+  for (const f of htmlFiles) {
+    const filePath = path.join(docsDir, f);
+    const html = fs.readFileSync(filePath, "utf8");
+    const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/gi)].map((m) => m[1]);
+    for (const ref of refs) {
+      if (/^(https?:|mailto:|tel:|#|data:|javascript:)/i.test(ref)) continue;
+      const cleanRef = ref.split("#")[0].split("?")[0];
+      if (!cleanRef) continue;
+      const resolved = path.resolve(path.dirname(filePath), cleanRef);
+      assert.ok(fs.existsSync(resolved), `Broken internal link "${ref}" in docs/${f}`);
+    }
+  }
+});
+
+// 3d. Verify sitemap.xml contains all 10 live URLs
+check("sitemap.xml contains all 10 live GitHub Pages URLs", () => {
+  const xml = fs.readFileSync(path.join(docsDir, "sitemap.xml"), "utf8");
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1]);
+  assert.equal(locs.length, 10, `Expected 10 URLs in sitemap.xml, found ${locs.length}`);
+  for (const url of locs) {
+    assert.ok(url.startsWith("https://devbox-zero-ops.github.io/localvault-tools/"), `Unexpected sitemap host: ${url}`);
+  }
+});
 
 // 4. Test STL ASCII parser, volume/surface math, print estimator & binary compression
 check("STL ASCII 10x10x10mm cube parses to exact 1.00 cm³ volume & 6.00 cm² surface area", () => {

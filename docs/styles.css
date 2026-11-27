@@ -719,3 +719,132 @@ a:hover {
 .footer-links a:hover {
   color: var(--accent);
 }
+
+/* Guides & Tutorials */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 20px 0 8px;
+}
+
+.breadcrumb span[aria-hidden="true"] {
+  opacity: 0.55;
+}
+
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 20px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.guide-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  margin: 22px 0;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent-soft) 75%, var(--bg-input));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.guide-cta h2,
+.guide-cta h3 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  color: var(--text);
+}
+
+.guide-cta p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.guide-cta .btn {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.guide-table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 20px;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.guide-table th,
+.guide-table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.guide-table th {
+  font-weight: 700;
+  color: var(--text);
+  background: var(--bg-elevated);
+}
+
+.guide-table td {
+  color: var(--text-muted);
+}
+
+.guide-table tr:last-child td {
+  border-bottom: none;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--text);
+}
+
+.prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  overflow-x: auto;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.prose ol,
+.prose ul {
+  padding-left: 22px;
+}
+
+.prose li {
+  margin-bottom: 8px;
+}
+
+.guide-card-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
