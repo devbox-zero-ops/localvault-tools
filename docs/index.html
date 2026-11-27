@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalVault Tools — Free Offline PDF, Image &amp; 3D STL Utilities</title>
+  <meta name="description" content="Merge and split PDFs, batch-compress images to WebP/JPEG/PNG, and analyze or compress 3D STL meshes 100% locally in your browser. Zero file uploads, zero servers." />
+  <meta property="og:title" content="LocalVault Tools — 100% Browser-Local File Utilities" />
+  <meta property="og:description" content="Free offline PDF merger/splitter, batch image compressor, and 3D STL mesh analyzer &amp; binary compressor. Files never leave your device." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LocalVault Tools",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free 100% browser-local utilities for merging and splitting PDFs, batch compressing images, and analyzing or converting 3D STL meshes without uploading files.",
+    "featureList": [
+      "Merge multiple PDFs offline",
+      "Split and extract PDF page ranges",
+      "Convert JPG, PNG, and WebP images to PDF",
+      "Batch compress and resize images with ZIP export",
+      "3D STL mesh volume, surface area, bounding box, and filament cost estimator",
+      "ASCII STL to compact Binary STL converter"
+    ]
+  }
+  </script>
+</head>
+<body data-default-tab="pdf" data-default-subtab="pdf-merge">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">LV</span>
+        <span>LocalVault Tools</span>
+      </a>
+      <div class="header-right">
+        <span class="trust-badge">
+          <span class="trust-dot" aria-hidden="true"></span>
+          100% Browser-Local — Zero File Uploads
+        </span>
+        <button id="theme-toggle" class="theme-toggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Private File Utilities That Never Leave Your Device</h1>
+      <p class="hero-sub">
+        Process sensitive PDFs, compress image batches, and inspect or shrink 3D STL models directly inside your browser. No uploads, no accounts, no file limits.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">Zero Server Storage</span>
+        <span class="pill">Works Offline After Load</span>
+        <span class="pill">Instant Local Processing</span>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="top-banner" aria-label="Advertisement"></div>
+
+    <nav class="tool-tabs" role="tablist" aria-label="LocalVault Tools">
+      <button class="tool-tab is-active" role="tab" aria-selected="true" data-tab="pdf" type="button">
+        <span class="tool-tab-title">1. Local PDF Studio</span>
+        <span class="tool-tab-desc">Merge PDFs, split page ranges, or turn images into a PDF</span>
+      </button>
+      <button class="tool-tab" role="tab" aria-selected="false" data-tab="image" type="button">
+        <span class="tool-tab-title">2. Batch Image Compressor</span>
+        <span class="tool-tab-desc">Convert &amp; resize PNG/JPG/WebP with one-click ZIP export</span>
+      </button>
+      <button class="tool-tab" role="tab" aria-selected="false" data-tab="stl" type="button">
+        <span class="tool-tab-title">3. 3D STL Analyzer &amp; Compressor</span>
+        <span class="tool-tab-desc">Volume, print cost estimate &amp; ASCII to Binary STL conversion</span>
+      </button>
+    </nav>
+
+    <!-- TOOL 1: LOCAL PDF STUDIO -->
+    <section class="tool-panel is-active" data-panel="pdf" aria-label="Local PDF Studio">
+      <div class="panel-header">
+        <div>
+          <h2>Local PDF Studio</h2>
+          <p>Powered by client-side pdf-lib. Contracts, tax forms, and scans stay strictly on your machine.</p>
+        </div>
+      </div>
+
+      <div class="subtabs" role="tablist">
+        <button class="subtab is-active" role="tab" aria-selected="true" data-subtab="pdf-merge" type="button">Merge PDFs</button>
+        <button class="subtab" role="tab" aria-selected="false" data-subtab="pdf-split" type="button">Split / Extract Pages</button>
+        <button class="subtab" role="tab" aria-selected="false" data-subtab="img-pdf" type="button">Images to PDF</button>
+      </div>
+
+      <!-- 1A: Merge -->
+      <div class="subpanel is-active" data-subpanel="pdf-merge">
+        <div id="pdf-merge-zone" class="dropzone">
+          <input id="pdf-merge-input" type="file" accept=".pdf,application/pdf" multiple />
+          <div class="dropzone-title">Drop multiple PDF files here or click to browse</div>
+          <div class="dropzone-hint">Reorder files with Up / Down before merging into a single PDF</div>
+        </div>
+        <ul id="pdf-merge-list" class="file-list"></ul>
+        <div class="actions">
+          <button id="pdf-merge-btn" class="btn btn-primary" type="button" disabled>Merge &amp; Download PDF</button>
+          <button id="pdf-merge-clear" class="btn btn-secondary" type="button" disabled>Clear List</button>
+        </div>
+        <div id="pdf-merge-status" class="status-msg" role="status"></div>
+      </div>
+
+      <!-- 1B: Split -->
+      <div class="subpanel" data-subpanel="pdf-split">
+        <div id="pdf-split-zone" class="dropzone">
+          <input id="pdf-split-input" type="file" accept=".pdf,application/pdf" />
+          <div class="dropzone-title">Drop a single PDF file here to extract pages</div>
+          <div id="pdf-split-info" class="dropzone-hint">No file selected yet</div>
+        </div>
+        <div class="controls-grid">
+          <div class="field">
+            <label for="pdf-split-range">Page Ranges (e.g. 1-3, 5, 8-10)</label>
+            <input id="pdf-split-range" type="text" placeholder="1-3, 5" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="pdf-split-btn" class="btn btn-primary" type="button" disabled>Extract &amp; Download PDF</button>
+        </div>
+        <div id="pdf-split-status" class="status-msg" role="status"></div>
+      </div>
+
+      <!-- 1C: Images to PDF -->
+      <div class="subpanel" data-subpanel="img-pdf">
+        <div id="img-pdf-zone" class="dropzone">
+          <input id="img-pdf-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple />
+          <div class="dropzone-title">Drop JPG, PNG, or WebP images here</div>
+          <div class="dropzone-hint">Combine receipts, photos, or scanned pages into one clean PDF</div>
+        </div>
+        <div class="controls-grid">
+          <div class="field">
+            <label for="img-pdf-pagesize">Page Size</label>
+            <select id="img-pdf-pagesize">
+              <option value="fit">Fit Page to Each Image</option>
+              <option value="a4">A4 (Centered with Margin)</option>
+              <option value="letter">US Letter (Centered with Margin)</option>
+            </select>
+          </div>
+        </div>
+        <ul id="img-pdf-list" class="file-list"></ul>
+        <div class="actions">
+          <button id="img-pdf-btn" class="btn btn-primary" type="button" disabled>Create &amp; Download PDF</button>
+          <button id="img-pdf-clear" class="btn btn-secondary" type="button" disabled>Clear Images</button>
+        </div>
+        <div id="img-pdf-status" class="status-msg" role="status"></div>
+      </div>
+    </section>
+
+    <!-- TOOL 2: BATCH IMAGE CONVERTER & COMPRESSOR -->
+    <section class="tool-panel" data-panel="image" aria-label="Local Batch Image Converter and Compressor">
+      <div class="panel-header">
+        <div>
+          <h2>Local Batch Image Converter &amp; Compressor</h2>
+          <p>Convert PNG, JPG, and WebP batches using HTML5 Canvas with exact before/after byte savings and ZIP export.</p>
+        </div>
+      </div>
+
+      <div id="img-comp-zone" class="dropzone">
+        <input id="img-comp-input" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple />
+        <div class="dropzone-title">Drop a batch of PNG, JPG, or WebP images here</div>
+        <div class="dropzone-hint">All encoding happens in local browser memory — nothing is uploaded</div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="img-comp-format">Output Format</label>
+          <select id="img-comp-format">
+            <option value="image/webp">WebP (Smallest Web Size)</option>
+            <option value="image/jpeg">JPEG (Universal Photos)</option>
+            <option value="image/png">PNG (Lossless)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="img-comp-quality">Quality: <span id="img-comp-quality-val">82%</span></label>
+          <input id="img-comp-quality" type="range" min="10" max="100" value="82" />
+        </div>
+        <div class="field">
+          <label for="img-comp-maxwidth">Max Width (px, 0 = Original)</label>
+          <input id="img-comp-maxwidth" type="number" min="0" max="12000" step="10" value="0" placeholder="0 (keep original)" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="img-comp-run" class="btn btn-primary" type="button" disabled>Convert &amp; Compress All</button>
+        <button id="img-comp-zip" class="btn btn-secondary" type="button" disabled>Download All as ZIP</button>
+        <button id="img-comp-clear" class="btn btn-secondary" type="button" disabled>Clear</button>
+      </div>
+
+      <div id="img-comp-status" class="status-msg" role="status"></div>
+      <ul id="img-comp-list" class="file-list"></ul>
+    </section>
+
+    <!-- TOOL 3: 3D STL MESH ANALYZER & BINARY COMPRESSOR -->
+    <section class="tool-panel" data-panel="stl" aria-label="Local 3D STL Mesh Analyzer and Binary Compressor">
+      <div class="panel-header">
+        <div>
+          <h2>Local 3D STL Mesh Analyzer &amp; Binary Compressor</h2>
+          <p>Zero-dependency ASCII &amp; Binary STL parser. Calculate exact volume, surface area, 3D-print filament cost, and shrink ASCII STL files by 70–80%.</p>
+        </div>
+        <button id="stl-sample-btn" class="btn btn-secondary btn-sm" type="button">Load Sample 10mm Cube</button>
+      </div>
+
+      <div id="stl-zone" class="dropzone">
+        <input id="stl-input" type="file" accept=".stl,model/stl,application/sla,application/octet-stream" />
+        <div class="dropzone-title">Drop any ASCII or Binary .STL file here</div>
+        <div class="dropzone-hint">Instant local geometry calculation — CAD files never leave your computer</div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="stl-material">Print Material</label>
+          <select id="stl-material">
+            <option value="pla">PLA (1.24 g/cm³)</option>
+            <option value="petg">PETG (1.27 g/cm³)</option>
+            <option value="abs">ABS (1.04 g/cm³)</option>
+            <option value="resin">Standard Resin (1.15 g/cm³)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="stl-infill">Infill (%)</label>
+          <input id="stl-infill" type="number" min="0" max="100" value="20" />
+        </div>
+        <div class="field">
+          <label for="stl-price">Material Price ($ / kg)</label>
+          <input id="stl-price" type="number" min="0" step="1" value="20" />
+        </div>
+      </div>
+
+      <div id="stl-status" class="status-msg" role="status"></div>
+
+      <div id="stl-results" style="display: none;">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Detected Format</div>
+            <div id="stl-val-format" class="metric-value">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Triangles</div>
+            <div id="stl-val-triangles" class="metric-value">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Bounding Box (X×Y×Z)</div>
+            <div id="stl-val-bbox" class="metric-value">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Mesh Volume</div>
+            <div id="stl-val-volume" class="metric-value">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Surface Area</div>
+            <div id="stl-val-area" class="metric-value">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Est. Print Weight</div>
+            <div id="stl-val-weight" class="metric-value">—</div>
+            <div id="stl-val-solid-weight" class="file-sub"></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Est. Material Cost</div>
+            <div id="stl-val-cost" class="metric-value">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Binary STL Size</div>
+            <div id="stl-val-binsize" class="metric-value">—</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="stl-compress-btn" class="btn btn-primary" type="button" disabled>
+            Convert to Compact Binary STL &amp; Download
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="mid-native" aria-label="Advertisement"></div>
+
+    <section class="content-section">
+      <h2>Why Use Browser-Local Utilities?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Zero File Uploads</h3>
+          <p>Every PDF, photo, and 3D CAD mesh is processed directly in JavaScript memory inside your browser tab. Nothing touches a remote server.</p>
+        </div>
+        <div class="feature-card">
+          <h3>No Artificial Limits</h3>
+          <p>Skip hourly upload quotas, watermarks, and forced sign-ups. Your own CPU handles files instantaneously.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Dedicated Tool Pages</h3>
+          <p>Bookmark direct workflows for <a href="merge-pdf-offline.html">PDF Merging</a>, <a href="images-to-pdf-private.html">Images to PDF</a>, <a href="batch-image-compressor.html">Batch Image Compression</a>, and <a href="stl-analyzer-compressor.html">3D STL Analysis</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Are my files ever uploaded to a server?</summary>
+          <p>No. All PDF manipulation, image conversion, ZIP packaging, and STL geometry math execute strictly inside your local browser memory. You can verify this by opening DevTools Network tab or disconnecting your internet after loading the page.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much smaller is a Binary STL compared to an ASCII STL?</summary>
+          <p>Binary STL stores each triangle in a fixed 50-byte record plus an 84-byte header, typically reducing ASCII STL file sizes by 70% to 80% with zero geometry loss.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which image formats are supported for batch compression and PDF conversion?</summary>
+          <p>You can drop PNG, JPEG, and WebP images. Batch compression outputs WebP, JPEG, or PNG with optional max-width resizing and one-click ZIP export.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="footer-banner" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; 2026 LocalVault Tools. 100% client-side utilities.</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="merge-pdf-offline.html">Merge PDF Offline</a>
+        <a href="images-to-pdf-private.html">Images to PDF</a>
+        <a href="batch-image-compressor.html">Batch Image Compressor</a>
+        <a href="stl-analyzer-compressor.html">STL Analyzer</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="stl-engine.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ads-config.js" defer></script>
+</body>
+</html>
