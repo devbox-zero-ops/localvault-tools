@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convert PDF to JPG Offline Without Uploading — Free Private PDF to PNG &amp; WebP Converter | LocalVault Tools</title>
+  <meta name="description" content="Convert PDF to JPG, PNG, or WebP without uploading to any server. Offline PDF to PNG converter browser utility with adjustable DPI (72–216 DPI), quality control, page range selector, thumbnail preview, and one-click batch ZIP download." />
+  <link rel="canonical" href="https://devbox-zero-ops.github.io/localvault-tools/pdf-to-jpg-offline.html" />
+  <meta property="og:title" content="Offline PDF to JPG / PNG / WebP Converter — Zero File Uploads | LocalVault Tools" />
+  <meta property="og:description" content="Private PDF page to image extractor running 100% in your browser. Render PDF pages to high-DPI JPG, PNG, or WebP locally and download individually or as a batch ZIP." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://devbox-zero-ops.github.io/localvault-tools/pdf-to-jpg-offline.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocalVault Offline PDF to JPG / PNG / WebP Converter",
+    "url": "https://devbox-zero-ops.github.io/localvault-tools/pdf-to-jpg-offline.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free 100% browser-local PDF to JPG, PNG, and WebP converter. Extract private PDF pages to high-resolution images with custom DPI scaling, quality control, live thumbnail previews, and batch ZIP export without uploading files.",
+    "featureList": [
+      "Convert PDF to JPG, PNG, or WebP 100% locally in browser memory",
+      "Adjustable rendering scale from 1x (72 DPI) up to 3x (216 DPI)",
+      "Quality slider (0.60 to 0.98) for balanced JPG and WebP file sizes",
+      "Custom page range filtering (all or e.g. 1-3, 5) with live progress bar",
+      "Thumbnail preview gallery with per-page file sizes, individual downloads, and 1-click ZIP export"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can I convert PDF to JPG without uploading my file to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drop your PDF into LocalVault's Offline PDF to Image Converter. The tool uses client-side PDF.js and HTML5 Canvas inside your browser's local RAM to render each page directly into JPG, PNG, or WebP images with zero server uploads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What DPI scale should I choose when converting PDF pages to images?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use 1x (72 DPI) for quick thumbnails, 1.5x (108 DPI) for lightweight email or web sharing, 2x (144 DPI) for sharp presentations and Retina screens, and 3x (216 DPI) when you need crisp fine text for printing or OCR."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I export PDF pages as JPG, PNG, or WebP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose JPG for universal compatibility and small photo-heavy pages, PNG for lossless sharp text, diagrams, and technical schematics, or WebP for the smallest file size on modern websites and documentation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I extract only specific PDF pages instead of converting the entire document?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Enter any combination of page numbers and ranges such as 1-3, 5 in the Page Range field—or leave it set to all—to render only the pages you need and package them into a single ZIP."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this offline PDF to PNG converter work after disconnecting the internet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Once the page and its client-side PDF.js and JSZip scripts have loaded in your browser tab, you can disconnect from Wi-Fi and convert confidential PDFs completely offline."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>(function(s){s.dataset.zone='12368902',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">LV</span>
+        <span>LocalVault Tools</span>
+      </a>
+      <div class="header-right">
+        <span class="trust-badge">
+          <span class="trust-dot" aria-hidden="true"></span>
+          100% Browser-Local — Zero File Uploads
+        </span>
+        <button id="theme-toggle" class="theme-toggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Offline PDF to JPG / PNG / WebP Converter</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Offline PDF to JPG / PNG / WebP Converter</h1>
+      <p class="hero-sub">
+        Convert PDF to JPG without uploading to any cloud server. Use this private PDF page to image extractor to render pages locally on HTML5 Canvas at up to 216 DPI, preview every thumbnail with exact file sizes, and download individually or as one batch ZIP.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">JPG / PNG / WebP Export</span>
+        <span class="pill">72–216 DPI Scale Control</span>
+        <span class="pill">Custom Page Ranges</span>
+        <span class="pill">1-Click Batch ZIP</span>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="top-banner" aria-label="Advertisement"></div>
+
+    <section class="tool-panel is-active" aria-label="Offline PDF to Image Converter">
+      <div class="panel-header">
+        <div>
+          <h2>Render PDF Pages to Images Locally</h2>
+          <p>Drop a PDF below or click <strong>Load Sample 2-Page PDF</strong> to test instant client-side rendering in your browser.</p>
+        </div>
+        <button id="p2i-sample-btn" class="btn btn-secondary btn-sm" type="button">Load Sample 2-Page PDF</button>
+      </div>
+
+      <div id="p2i-zone" class="dropzone">
+        <input id="p2i-input" type="file" accept=".pdf,application/pdf" />
+        <div class="dropzone-title">Drop a PDF file here or click to browse</div>
+        <div id="p2i-drop-hint" class="dropzone-hint">Powered by client-side PDF.js + HTML5 Canvas + JSZip — files never leave your device</div>
+      </div>
+
+      <div id="p2i-meta-cards" class="metrics-grid" style="display: none;">
+        <div class="metric-card">
+          <div class="metric-label">Document</div>
+          <div id="p2i-val-name" class="metric-value" style="font-size: 0.96rem; word-break: break-word;">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Total Pages</div>
+          <div id="p2i-val-pages" class="metric-value">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">PDF Size</div>
+          <div id="p2i-val-size" class="metric-value">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Rendered Output</div>
+          <div id="p2i-val-output" class="metric-value">—</div>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="p2i-format">Output Format</label>
+          <select id="p2i-format">
+            <option value="image/jpeg" selected>JPG (Universal, Compact)</option>
+            <option value="image/png">PNG (Lossless Sharp Text)</option>
+            <option value="image/webp">WebP (Smallest Modern Web)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p2i-quality">Quality: <span id="p2i-quality-val">0.90 (90%)</span></label>
+          <input id="p2i-quality" type="range" min="0.60" max="0.98" step="0.02" value="0.90" />
+        </div>
+        <div class="field">
+          <label for="p2i-scale">Resolution Scale / DPI</label>
+          <select id="p2i-scale">
+            <option value="1">1x — 72 DPI (Fast Thumbnail)</option>
+            <option value="1.5">1.5x — 108 DPI (Email &amp; Web)</option>
+            <option value="2" selected>2x — 144 DPI (Crisp HD / Slides)</option>
+            <option value="3">3x — 216 DPI (High-Res Print / OCR)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p2i-range">Page Range (e.g. <code>all</code> or <code>1-3, 5</code>)</label>
+          <input id="p2i-range" type="text" value="all" placeholder="all or 1-3, 5" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="p2i-convert-btn" class="btn btn-primary" type="button" disabled>Convert Pages to Images</button>
+        <button id="p2i-zip-btn" class="btn btn-secondary" type="button" disabled>Download All as ZIP</button>
+        <button id="p2i-clear-btn" class="btn btn-secondary" type="button" disabled>Clear</button>
+      </div>
+
+      <div id="p2i-progress-wrap" class="progress-wrap" aria-live="polite">
+        <div class="progress-meta">
+          <span id="p2i-progress-label">Rendering page 0 of 0...</span>
+          <span id="p2i-progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="p2i-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="p2i-status" class="status-msg" role="status"></div>
+
+      <div id="p2i-gallery" class="thumb-grid" aria-label="Rendered PDF page previews"></div>
+    </section>
+
+    <div class="ad-slot" data-slot="mid-native" aria-label="Advertisement"></div>
+
+    <article class="prose">
+      <h2>Why Convert PDF to JPG Without Uploading to Cloud Services?</h2>
+      <p>
+        Extracting pages from a PDF into image files is a daily workflow across finance, design, legal, and operations teams. You might need to embed a single slide from a confidential board deck into an email, attach a signed lease page or bank statement as a JPEG to a verification portal that rejects PDF uploads, turn a multi-page receipt packet into individual PNGs for expense tracking, or export high-resolution diagrams for a blog post or presentation.
+      </p>
+      <p>
+        Most web-based converters require uploading your entire PDF to a remote server, queueing it on shared cloud workers, and returning temporary download links. When documents contain tax IDs, bank account numbers, medical details, client contracts, or unreleased product roadmaps, sending them to an external server introduces avoidable privacy and compliance risk. With LocalVault Tools, you can <strong>convert PDF to JPG without uploading</strong> a single byte: Mozilla's battle-tested <code>PDF.js</code> engine parses the PDF and paints each page onto a local HTML5 <code>&lt;canvas&gt;</code> inside your browser tab's memory, then encodes the pixels directly to JPG, PNG, or WebP and optionally packs them into a ZIP archive using client-side <code>JSZip</code>.
+      </p>
+
+      <h2>Choosing the Right Format: JPG vs. PNG vs. WebP</h2>
+      <p>
+        Because every document has a different mix of text, vector graphics, and embedded photographs, selecting the right output format and quality level makes a dramatic difference in both visual clarity and file size. Use this quick reference when running our <strong>offline PDF to PNG converter browser</strong> utility:
+      </p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Best Use Case</th>
+              <th>Quality Setting</th>
+              <th>Typical File Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>JPG</strong></td>
+              <td>Scanned documents, receipts, photo-heavy brochures, and upload portals requiring <code>.jpg</code></td>
+              <td><code>0.85–0.92</code></td>
+              <td>Small (ideal for email &amp; portals)</td>
+            </tr>
+            <tr>
+              <td><strong>PNG</strong></td>
+              <td>Crisp black-and-white text, CAD drawings, invoices, charts, and screenshots with zero artifacts</td>
+              <td>Lossless (fixed)</td>
+              <td>Medium–Large (exact pixel fidelity)</td>
+            </tr>
+            <tr>
+              <td><strong>WebP</strong></td>
+              <td>Web publishing, documentation sites, and lightweight archiving with sharp text and photos</td>
+              <td><code>0.82–0.90</code></td>
+              <td>Smallest (25–40% smaller than JPG)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Picking the Optimal DPI Scale &amp; Page Range</h2>
+      <p>
+        PDF documents are defined in vector points (72 points per inch). Increasing the rendering scale multiplies the canvas pixel dimensions before rasterization so small footnotes, tables, and vector logos remain sharp:
+      </p>
+      <ul>
+        <li><strong>1x (72 DPI):</strong> Fast, lightweight previews and thumbnails—great for quick visual indexing of long documents.</li>
+        <li><strong>1.5x (108 DPI):</strong> Balanced clarity for everyday email attachments, chat sharing, and internal wikis.</li>
+        <li><strong>2x (144 DPI — Default):</strong> Sharp Retina-ready output suited for PowerPoint/Keynote slides, social posts, and web articles.</li>
+        <li><strong>3x (216 DPI):</strong> High-resolution raster output ideal for fine print, architectural tables, or downstream OCR pipelines.</li>
+      </ul>
+      <p>
+        Working with a 60-page report when you only need pages 1 through 3 and page 12? Enter <code>1-3, 12</code> in the <strong>Page Range</strong> box before clicking <em>Convert Pages to Images</em>. This <strong>private PDF page to image extractor</strong> skips every other page, finishes in a fraction of a second, and keeps memory usage low. You can inspect every rendered thumbnail, check its exact dimensions and byte size, save a single image, or click <strong>Download All as ZIP</strong> to grab the entire batch in one step—with zero watermarks, zero sign-ups, and zero network transfers (verifiable anytime in your browser's DevTools Network tab).
+      </p>
+    </article>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How can I convert PDF to JPG without uploading my file to a server?</summary>
+          <p>Drop your PDF into the workspace above. LocalVault uses client-side PDF.js and HTML5 Canvas directly inside your browser tab's RAM to render each page into JPG, PNG, or WebP images locally. You can verify zero file uploads in your browser's DevTools Network tab.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What DPI scale should I choose when converting PDF pages to images?</summary>
+          <p>Choose <strong>1x (72 DPI)</strong> for quick thumbnails, <strong>1.5x (108 DPI)</strong> for lightweight email attachments, <strong>2x (144 DPI)</strong> for crisp presentations and HD screens, and <strong>3x (216 DPI)</strong> when you need high-resolution output for fine text, printing, or OCR.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I export PDF pages as JPG, PNG, or WebP?</summary>
+          <p>Use <strong>JPG</strong> for universal compatibility and photo-heavy scans, <strong>PNG</strong> for lossless crisp text, diagrams, and invoices without compression artifacts, or <strong>WebP</strong> for the smallest modern web-ready file size.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I extract only specific PDF pages instead of converting the entire document?</summary>
+          <p>Yes. Enter any comma-separated page numbers or ranges such as <code>1-3, 5</code> in the Page Range field—or keep <code>all</code>—to render only the pages you need and download them individually or as a single ZIP archive.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does this offline PDF to PNG converter work after disconnecting the internet?</summary>
+          <p>Yes. Once the page and its client-side PDF.js and JSZip scripts have loaded in your browser, you can turn off Wi-Fi and convert sensitive PDFs completely offline.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>More Private Browser-Local Tools</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Images to PDF (Private)</h3>
+          <p>Reverse the workflow: turn JPG, PNG, and WebP photos or scans into a clean multi-page PDF locally.</p>
+          <a class="guide-card-link" href="images-to-pdf-private.html">Open Images to PDF &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Offline PDF Splitter</h3>
+          <p>Extract custom PDF page ranges, delete unwanted pages, or burst every page into individual PDFs.</p>
+          <a class="guide-card-link" href="split-pdf-offline.html">Open PDF Splitter &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Batch Image Compressor</h3>
+          <p>Resize and compress exported JPG, PNG, or WebP folders with before/after byte savings and ZIP export.</p>
+          <a class="guide-card-link" href="batch-image-compressor.html">Open Image Compressor &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="footer-banner" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; 2026 LocalVault Tools. 100% client-side utilities.</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">All Tools</a>
+        <a href="pdf-to-jpg-offline.html">PDF to JPG Offline</a>
+        <a href="merge-pdf-offline.html">Merge PDF Offline</a>
+        <a href="split-pdf-offline.html">Split PDF Offline</a>
+        <a href="images-to-pdf-private.html">Images to PDF</a>
+        <a href="batch-image-compressor.html">Batch Image Compressor</a>
+        <a href="remove-exif-metadata-offline.html">Remove EXIF Metadata</a>
+        <a href="stl-analyzer-compressor.html">STL Analyzer</a>
+        <a href="guides/merge-pdf-offline-no-upload.html">Offline PDF Guide</a>
+        <a href="guides/batch-compress-images-to-webp-zip.html">WebP Batch Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ads-config.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const PDFJS_WORKER_SRC = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+
+      const zoneEl = document.getElementById("p2i-zone");
+      const inputEl = document.getElementById("p2i-input");
+      const dropHint = document.getElementById("p2i-drop-hint");
+      const sampleBtn = document.getElementById("p2i-sample-btn");
+      const metaCards = document.getElementById("p2i-meta-cards");
+      const valName = document.getElementById("p2i-val-name");
+      const valPages = document.getElementById("p2i-val-pages");
+      const valSize = document.getElementById("p2i-val-size");
+      const valOutput = document.getElementById("p2i-val-output");
+      const formatSel = document.getElementById("p2i-format");
+      const qualityInput = document.getElementById("p2i-quality");
+      const qualityVal = document.getElementById("p2i-quality-val");
+      const scaleSel = document.getElementById("p2i-scale");
+      const rangeInput = document.getElementById("p2i-range");
+      const convertBtn = document.getElementById("p2i-convert-btn");
+      const zipBtn = document.getElementById("p2i-zip-btn");
+      const clearBtn = document.getElementById("p2i-clear-btn");
+      const progressWrap = document.getElementById("p2i-progress-wrap");
+      const progressLabel = document.getElementById("p2i-progress-label");
+      const progressPct = document.getElementById("p2i-progress-pct");
+      const progressFill = document.getElementById("p2i-progress-fill");
+      const statusEl = document.getElementById("p2i-status");
+      const galleryEl = document.getElementById("p2i-gallery");
+
+      let pdfDoc = null;
+      let pdfName = "";
+      let pdfByteLength = 0;
+      let totalPages = 0;
+      let renderedItems = [];
+      let isRendering = false;
+
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_SRC;
+      }
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes < 0) return "0 B";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function stripExt(name) {
+        return name.replace(/\.[^.]+$/, "");
+      }
+
+      function formatMeta(mime) {
+        if (mime === "image/png") return { ext: "png", label: "PNG" };
+        if (mime === "image/webp") return { ext: "webp", label: "WebP" };
+        return { ext: "jpg", label: "JPG" };
+      }
+
+      function setStatus(msg, type) {
+        if (!msg) {
+          statusEl.className = "status-msg";
+          statusEl.textContent = "";
+          return;
+        }
+        statusEl.className = `status-msg is-visible is-${type || "info"}`;
+        statusEl.textContent = msg;
+      }
+
+      function setProgress(current, total, label) {
+        if (!total) {
+          progressWrap.classList.remove("is-visible");
+          progressFill.style.width = "0%";
+          progressPct.textContent = "0%";
+          return;
+        }
+        const pct = Math.min(100, Math.round((current / total) * 100));
+        progressWrap.classList.add("is-visible");
+        progressLabel.textContent = label || `Rendering page ${current} of ${total}...`;
+        progressPct.textContent = `${pct}%`;
+        progressFill.style.width = `${pct}%`;
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function clearRenderedGallery() {
+        for (const item of renderedItems) {
+          if (item.url) URL.revokeObjectURL(item.url);
+        }
+        renderedItems = [];
+        galleryEl.innerHTML = "";
+        zipBtn.disabled = true;
+        valOutput.textContent = "—";
+      }
+
+      function updateQualityUI() {
+        const isPng = formatSel.value === "image/png";
+        qualityInput.disabled = isPng;
+        if (isPng) {
+          qualityVal.textContent = "Lossless (PNG)";
+        } else {
+          const q = parseFloat(qualityInput.value);
+          qualityVal.textContent = `${q.toFixed(2)} (${Math.round(q * 100)}%)`;
+        }
+      }
+
+      formatSel.addEventListener("change", updateQualityUI);
+      qualityInput.addEventListener("input", updateQualityUI);
+      updateQualityUI();
+
+      function parsePageSelection(rawText, maxPages) {
+        const cleaned = (rawText || "").trim().toLowerCase();
+        if (!cleaned || cleaned === "all") {
+          const all = [];
+          for (let i = 1; i <= maxPages; i++) all.push(i);
+          return all;
+        }
+        const pages = [];
+        const seen = new Set();
+        const parts = cleaned.split(",").map((s) => s.trim()).filter(Boolean);
+        if (!parts.length) {
+          throw new Error('Enter "all" or a valid page range such as "1-3, 5".');
+        }
+        for (const part of parts) {
+          if (/^\d+$/.test(part)) {
+            const p = parseInt(part, 10);
+            if (p < 1 || p > maxPages) {
+              throw new Error(`Page ${p} is out of bounds for this ${maxPages}-page PDF.`);
+            }
+            if (!seen.has(p)) {
+              seen.add(p);
+              pages.push(p);
+            }
+          } else if (/^\d+\s*-\s*\d+$/.test(part)) {
+            const [sStr, eStr] = part.split("-").map((s) => s.trim());
+            const start = parseInt(sStr, 10);
+            const end = parseInt(eStr, 10);
+            if (start < 1 || end > maxPages || start > end) {
+              throw new Error(`Invalid range "${part}" for a ${maxPages}-page PDF.`);
+            }
+            for (let p = start; p <= end; p++) {
+              if (!seen.has(p)) {
+                seen.add(p);
+                pages.push(p);
+              }
+            }
+          } else {
+            throw new Error(`Invalid page syntax "${part}". Use "all" or formats like "1-3, 5".`);
+          }
+        }
+        return pages;
+      }
+
+      function canvasToBlob(canvas, mime, quality) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) {
+                reject(new Error(`Browser could not encode ${mime}. Try JPG or PNG.`));
+                return;
+              }
+              resolve(blob);
+            },
+            mime,
+            mime === "image/png" ? undefined : quality
+          );
+        });
+      }
+
+      function setBusy(busy) {
+        isRendering = busy;
+        const hasDoc = Boolean(pdfDoc);
+        convertBtn.disabled = busy || !hasDoc;
+        clearBtn.disabled = busy || !hasDoc;
+        sampleBtn.disabled = busy;
+        zipBtn.disabled = busy || renderedItems.length === 0;
+      }
+
+      function appendThumbCard(item) {
+        const card = document.createElement("div");
+        card.className = "thumb-card";
+
+        const preview = document.createElement("div");
+        preview.className = "thumb-preview";
+        const img = document.createElement("img");
+        img.src = item.url;
+        img.alt = `Rendered preview of page ${item.pageNum}`;
+        img.loading = "lazy";
+        preview.appendChild(img);
+
+        const body = document.createElement("div");
+        body.className = "thumb-body";
+
+        const header = document.createElement("div");
+        header.className = "thumb-header";
+
+        const title = document.createElement("span");
+        title.className = "thumb-title";
+        title.textContent = `Page ${item.pageNum}`;
+
+        const badge = document.createElement("span");
+        badge.className = "badge badge-info";
+        badge.textContent = item.formatLabel;
+
+        header.appendChild(title);
+        header.appendChild(badge);
+
+        const meta = document.createElement("div");
+        meta.className = "thumb-meta";
+        meta.textContent = `${item.width} × ${item.height} px · ${formatBytes(item.blob.size)}`;
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "btn btn-secondary btn-sm";
+        dlBtn.textContent = `Download ${item.formatLabel}`;
+        dlBtn.addEventListener("click", () => {
+          downloadBlob(item.blob, item.filename);
+        });
+
+        body.appendChild(header);
+        body.appendChild(meta);
+        body.appendChild(dlBtn);
+
+        card.appendChild(preview);
+        card.appendChild(body);
+        galleryEl.appendChild(card);
+      }
+
+      async function renderSelectedPages() {
+        if (!pdfDoc || isRendering) return;
+        let pages;
+        try {
+          pages = parsePageSelection(rangeInput.value, totalPages);
+        } catch (err) {
+          setStatus(err.message, "error");
+          return;
+        }
+
+        const mime = formatSel.value;
+        const { ext, label } = formatMeta(mime);
+        const quality = parseFloat(qualityInput.value);
+        const scale = parseFloat(scaleSel.value) || 2;
+        const base = stripExt(pdfName || "document");
+        const pad = Math.max(2, String(totalPages).length);
+
+        clearRenderedGallery();
+        setBusy(true);
+        setProgress(0, pages.length, `Starting render of ${pages.length} page${pages.length === 1 ? "" : "s"}...`);
+        setStatus(`Rendering ${pages.length} page${pages.length === 1 ? "" : "s"} to ${label} at ${scale}x (${Math.round(scale * 72)} DPI) locally...`, "info");
+
+        let totalOutputBytes = 0;
+
+        try {
+          for (let idx = 0; idx < pages.length; idx++) {
+            const pageNum = pages[idx];
+            setProgress(idx, pages.length, `Rendering page ${pageNum} (${idx + 1} of ${pages.length})...`);
+
+            const page = await pdfDoc.getPage(pageNum);
+            const viewport = page.getViewport({ scale });
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.floor(viewport.width));
+            canvas.height = Math.max(1, Math.floor(viewport.height));
+
+            const ctx = canvas.getContext("2d", { alpha: false });
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            const blob = await canvasToBlob(canvas, mime, quality);
+            const url = URL.createObjectURL(blob);
+            const filename = `${base}-page-${String(pageNum).padStart(pad, "0")}.${ext}`;
+
+            const item = {
+              pageNum,
+              width: canvas.width,
+              height: canvas.height,
+              blob,
+              url,
+              filename,
+              formatLabel: label
+            };
+            renderedItems.push(item);
+            totalOutputBytes += blob.size;
+            appendThumbCard(item);
+
+            // Free canvas backing store promptly
+            canvas.width = 0;
+            canvas.height = 0;
+            if (typeof page.cleanup === "function") page.cleanup();
+
+            setProgress(idx + 1, pages.length, `Rendered ${idx + 1} of ${pages.length} page${pages.length === 1 ? "" : "s"}`);
+          }
+
+          valOutput.textContent = `${renderedItems.length} ${label} (${formatBytes(totalOutputBytes)})`;
+          setStatus(
+            `Converted ${renderedItems.length} page${renderedItems.length === 1 ? "" : "s"} to ${label} (${formatBytes(totalOutputBytes)} total) locally in your browser. Download individual pages below or click "Download All as ZIP".`,
+            "success"
+          );
+        } catch (err) {
+          setStatus(`Rendering failed: ${err.message}`, "error");
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function loadPdfBytes(bytes, name, autoRender) {
+        if (!window.pdfjsLib) {
+          setStatus("PDF.js failed to load. Check your connection to jsDelivr.", "error");
+          return;
+        }
+        if (window.pdfjsLib.GlobalWorkerOptions) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_SRC;
+        }
+
+        clearRenderedGallery();
+        setProgress(0, 0);
+        setStatus(`Loading "${name}" locally in browser RAM...`, "info");
+
+        try {
+          if (pdfDoc && typeof pdfDoc.destroy === "function") {
+            await pdfDoc.destroy();
+          }
+          const copy = new Uint8Array(bytes.slice ? bytes.slice(0) : bytes);
+          const loadingTask = window.pdfjsLib.getDocument({ data: copy });
+          pdfDoc = await loadingTask.promise;
+          pdfName = name;
+          pdfByteLength = copy.byteLength;
+          totalPages = pdfDoc.numPages;
+
+          valName.textContent = pdfName;
+          valPages.textContent = `${totalPages} page${totalPages === 1 ? "" : "s"}`;
+          valSize.textContent = formatBytes(pdfByteLength);
+          valOutput.textContent = "Ready";
+          metaCards.style.display = "grid";
+          dropHint.textContent = `Loaded "${pdfName}" (${totalPages} pages, ${formatBytes(pdfByteLength)}) — drop another PDF to replace`;
+          rangeInput.value = "all";
+          setBusy(false);
+
+          if (autoRender) {
+            await renderSelectedPages();
+          } else {
+            setStatus(`Loaded "${pdfName}" (${totalPages} pages) locally. Adjust format, quality, or DPI below and click "Convert Pages to Images".`, "success");
+          }
+        } catch (err) {
+          pdfDoc = null;
+          totalPages = 0;
+          setBusy(false);
+          setStatus(`Could not open PDF: ${err.message}`, "error");
+        }
+      }
+
+      async function buildSampleTwoPagePdf() {
+        if (!window.PDFLib) {
+          throw new Error("pdf-lib failed to load. Check your connection to jsDelivr.");
+        }
+        const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
+        const doc = await PDFDocument.create();
+        const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
+        const fontReg = await doc.embedFont(StandardFonts.Helvetica);
+
+        // Page 1: Executive Summary Card
+        const p1 = doc.addPage([595, 842]);
+        p1.drawRectangle({ x: 0, y: 720, width: 595, height: 122, color: rgb(0.05, 0.11, 0.23) });
+        p1.drawText("LOCALVAULT SAMPLE DOCUMENT", { x: 48, y: 786, size: 22, font: fontBold, color: rgb(1, 1, 1) });
+        p1.drawText("Page 1 of 2 — Offline PDF to JPG / PNG / WebP Rendering Test", { x: 48, y: 754, size: 12, font: fontReg, color: rgb(0.58, 0.78, 0.96) });
+
+        p1.drawRectangle({ x: 48, y: 580, width: 499, height: 105, color: rgb(0.95, 0.97, 0.99), borderColor: rgb(0.8, 0.86, 0.93), borderWidth: 1 });
+        p1.drawText("Zero-Upload Client-Side Verification", { x: 66, y: 654, size: 15, font: fontBold, color: rgb(0.08, 0.14, 0.25) });
+        p1.drawText("This 2-page PDF was generated dynamically inside your browser RAM using pdf-lib.", { x: 66, y: 628, size: 11, font: fontReg, color: rgb(0.25, 0.33, 0.45) });
+        p1.drawText("Each page is rasterized locally on HTML5 Canvas via PDF.js with zero server calls.", { x: 66, y: 608, size: 11, font: fontReg, color: rgb(0.25, 0.33, 0.45) });
+
+        const rows = [
+          ["Output Formats", "JPG, PNG (Lossless), WebP"],
+          ["Resolution Presets", "72 DPI (1x), 108 DPI (1.5x), 144 DPI (2x), 216 DPI (3x)"],
+          ["Batch Export", "Individual per-page downloads + 1-click ZIP archive"],
+          ["Privacy Model", "100% Browser-Local — Zero File Uploads"]
+        ];
+        let y = 520;
+        p1.drawText("Feature Checklist", { x: 48, y: y + 26, size: 14, font: fontBold, color: rgb(0.08, 0.14, 0.25) });
+        for (const [k, v] of rows) {
+          p1.drawRectangle({ x: 48, y: y - 10, width: 499, height: 30, color: rgb(0.98, 0.99, 1), borderColor: rgb(0.88, 0.91, 0.95), borderWidth: 1 });
+          p1.drawText(k, { x: 60, y: y, size: 11, font: fontBold, color: rgb(0.1, 0.2, 0.35) });
+          p1.drawText(v, { x: 210, y: y, size: 11, font: fontReg, color: rgb(0.28, 0.35, 0.46) });
+          y -= 36;
+        }
+        p1.drawText("LocalVault Tools · Sample Page 1", { x: 48, y: 42, size: 10, font: fontReg, color: rgb(0.45, 0.52, 0.62) });
+
+        // Page 2: Visual Color & Sharpness Chart
+        const p2 = doc.addPage([595, 842]);
+        p2.drawRectangle({ x: 0, y: 740, width: 595, height: 102, color: rgb(0.02, 0.42, 0.65) });
+        p2.drawText("DPI & FORMAT SHARPNESS TEST", { x: 48, y: 794, size: 22, font: fontBold, color: rgb(1, 1, 1) });
+        p2.drawText("Page 2 of 2 — Compare JPG, PNG, and WebP clarity across DPI presets", { x: 48, y: 764, size: 12, font: fontReg, color: rgb(0.86, 0.95, 1) });
+
+        const swatches = [
+          { label: "Sky Accent", color: rgb(0.22, 0.74, 0.97) },
+          { label: "Success Green", color: rgb(0.13, 0.77, 0.37) },
+          { label: "Amber Alert", color: rgb(0.96, 0.62, 0.04) },
+          { label: "Deep Slate", color: rgb(0.09, 0.15, 0.28) }
+        ];
+        swatches.forEach((s, i) => {
+          const sx = 48 + i * 128;
+          p2.drawRectangle({ x: sx, y: 600, width: 112, height: 96, color: s.color });
+          p2.drawText(s.label, { x: sx + 4, y: 580, size: 10, font: fontBold, color: rgb(0.12, 0.18, 0.28) });
+        });
+
+        p2.drawText("Fine Typography Check:", { x: 48, y: 525, size: 14, font: fontBold, color: rgb(0.08, 0.14, 0.25) });
+        p2.drawText("18 pt: The quick brown fox jumps over the lazy dog 0123456789", { x: 48, y: 492, size: 18, font: fontReg, color: rgb(0.1, 0.15, 0.22) });
+        p2.drawText("12 pt: Switch between 1x (72 DPI) and 3x (216 DPI) to inspect edge crispness.", { x: 48, y: 462, size: 12, font: fontReg, color: rgb(0.2, 0.26, 0.35) });
+        p2.drawText("9 pt: Small table footnotes and serial numbers stay readable at 2x (144 DPI) or higher.", { x: 48, y: 438, size: 9, font: fontReg, color: rgb(0.3, 0.37, 0.48) });
+        p2.drawText("LocalVault Tools · Sample Page 2", { x: 48, y: 42, size: 10, font: fontReg, color: rgb(0.45, 0.52, 0.62) });
+
+        return await doc.save();
+      }
+
+      sampleBtn.addEventListener("click", async () => {
+        if (isRendering) return;
+        setStatus("Generating sample 2-page PDF in browser memory...", "info");
+        try {
+          const bytes = await buildSampleTwoPagePdf();
+          await loadPdfBytes(bytes, "localvault-sample-2page.pdf", true);
+        } catch (err) {
+          setStatus(`Could not build sample PDF: ${err.message}`, "error");
+        }
+      });
+
+      ["dragenter", "dragover"].forEach((evt) => {
+        zoneEl.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zoneEl.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        zoneEl.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zoneEl.classList.remove("is-dragover");
+        });
+      });
+      zoneEl.addEventListener("drop", async (e) => {
+        if (e.dataTransfer && e.dataTransfer.files.length) {
+          const file = e.dataTransfer.files[0];
+          const bytes = await file.arrayBuffer();
+          loadPdfBytes(bytes, file.name, false);
+        }
+      });
+      inputEl.addEventListener("change", async () => {
+        if (inputEl.files && inputEl.files.length) {
+          const file = inputEl.files[0];
+          const bytes = await file.arrayBuffer();
+          loadPdfBytes(bytes, file.name, false);
+        }
+        inputEl.value = "";
+      });
+
+      convertBtn.addEventListener("click", renderSelectedPages);
+
+      zipBtn.addEventListener("click", async () => {
+        if (!renderedItems.length || isRendering) return;
+        if (!window.JSZip) {
+          setStatus("JSZip failed to load. Check your connection to jsDelivr.", "error");
+          return;
+        }
+        setBusy(true);
+        setStatus(`Packaging ${renderedItems.length} rendered image${renderedItems.length === 1 ? "" : "s"} into ZIP locally...`, "info");
+        try {
+          const zip = new window.JSZip();
+          for (const item of renderedItems) {
+            zip.file(item.filename, item.blob);
+          }
+          const zipBlob = await zip.generateAsync({ type: "blob" });
+          const zipName = `${stripExt(pdfName || "pdf")}-images.zip`;
+          downloadBlob(zipBlob, zipName);
+          setStatus(`Created "${zipName}" (${formatBytes(zipBlob.size)}) with ${renderedItems.length} image${renderedItems.length === 1 ? "" : "s"} — download started.`, "success");
+        } catch (err) {
+          setStatus(`ZIP export failed: ${err.message}`, "error");
+        } finally {
+          setBusy(false);
+        }
+      });
+
+      clearBtn.addEventListener("click", async () => {
+        if (isRendering) return;
+        if (pdfDoc && typeof pdfDoc.destroy === "function") {
+          await pdfDoc.destroy();
+        }
+        pdfDoc = null;
+        pdfName = "";
+        pdfByteLength = 0;
+        totalPages = 0;
+        clearRenderedGallery();
+        metaCards.style.display = "none";
+        dropHint.textContent = "Powered by client-side PDF.js + HTML5 Canvas + JSZip — files never leave your device";
+        rangeInput.value = "all";
+        setProgress(0, 0);
+        setStatus("");
+        setBusy(false);
+      });
+    });
+  </script>
+</body>
+</html>

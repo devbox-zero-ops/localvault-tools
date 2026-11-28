@@ -24,12 +24,14 @@ const guideFiles = [
 ];
 
 const newUtilityPages = [
+  "pdf-to-jpg-offline.html",
   "remove-exif-metadata-offline.html",
   "split-pdf-offline.html"
 ];
 
 const htmlFiles = [
   "index.html",
+  "pdf-to-jpg-offline.html",
   "merge-pdf-offline.html",
   "split-pdf-offline.html",
   "images-to-pdf-private.html",
@@ -43,6 +45,7 @@ const htmlFiles = [
 
 const toolPages = [
   "index.html",
+  "pdf-to-jpg-offline.html",
   "merge-pdf-offline.html",
   "split-pdf-offline.html",
   "images-to-pdf-private.html",
@@ -149,14 +152,18 @@ check("All relative internal links across docs/ HTML files resolve cleanly", () 
   }
 });
 
-// 3d. Verify sitemap.xml contains all 12 live URLs
-check("sitemap.xml contains all 12 live GitHub Pages URLs", () => {
+// 3d. Verify sitemap.xml contains all 13 live URLs
+check("sitemap.xml contains all 13 live GitHub Pages URLs", () => {
   const xml = fs.readFileSync(path.join(docsDir, "sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1]);
-  assert.equal(locs.length, 12, `Expected 12 URLs in sitemap.xml, found ${locs.length}`);
+  assert.equal(locs.length, 13, `Expected 13 URLs in sitemap.xml, found ${locs.length}`);
   for (const url of locs) {
     assert.ok(url.startsWith("https://devbox-zero-ops.github.io/localvault-tools/"), `Unexpected sitemap host: ${url}`);
   }
+  assert.ok(
+    locs.includes("https://devbox-zero-ops.github.io/localvault-tools/pdf-to-jpg-offline.html"),
+    "Missing pdf-to-jpg-offline.html in sitemap.xml"
+  );
   assert.ok(
     locs.includes("https://devbox-zero-ops.github.io/localvault-tools/remove-exif-metadata-offline.html"),
     "Missing remove-exif-metadata-offline.html in sitemap.xml"
@@ -165,6 +172,20 @@ check("sitemap.xml contains all 12 live GitHub Pages URLs", () => {
     locs.includes("https://devbox-zero-ops.github.io/localvault-tools/split-pdf-offline.html"),
     "Missing split-pdf-offline.html in sitemap.xml"
   );
+});
+
+// 3e. Verify pdf-to-jpg-offline.html specific engine, controls & SEO guide
+check("pdf-to-jpg-offline.html includes pinned pdfjs-dist 3.11.174 + worker, JSZip, sample PDF & 450+ word guide", () => {
+  const html = fs.readFileSync(path.join(docsDir, "pdf-to-jpg-offline.html"), "utf8");
+  assert.ok(html.includes("pdfjs-dist@3.11.174/build/pdf.min.js"), "Missing pinned pdfjs-dist 3.11.174 script");
+  assert.ok(html.includes("pdfjs-dist@3.11.174/build/pdf.worker.min.js"), "Missing matching pdf.worker.min.js");
+  assert.ok(html.includes("jszip@3.10.1/dist/jszip.min.js"), "Missing JSZip 3.10.1");
+  assert.ok(html.includes("Load Sample 2-Page PDF"), "Missing Load Sample 2-Page PDF button");
+  assert.ok(html.includes("Download All as ZIP"), "Missing Download All as ZIP button");
+  const proseMatch = html.match(/<article class="prose">([\s\S]*?)<\/article>/i);
+  assert.ok(proseMatch, "Missing <article class=\"prose\"> guide");
+  const words = proseMatch[1].replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  assert.ok(words >= 450, `Expected >=450 words in prose guide, found ${words}`);
 });
 
 // 4. Test STL ASCII parser, volume/surface math, print estimator & binary compression
