@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Invoice Generator No Sign Up No Watermark — Offline PDF Invoice Maker | LocalVault Tools</title>
+  <meta name="description" content="Free invoice generator with no sign up and no watermark. Use this offline PDF invoice maker in your browser as a private freelance invoice creator with live preview, multi-currency totals, local business defaults, and instant A4 or US Letter PDF export." />
+  <link rel="canonical" href="https://devbox-zero-ops.github.io/localvault-tools/free-invoice-generator-offline.html" />
+  <meta property="og:title" content="Free Offline Invoice PDF Generator — No Sign-Up, No Watermark | LocalVault Tools" />
+  <meta property="og:description" content="Create clean, watermark-free A4 and US Letter PDF invoices 100% locally in your browser. Zero uploads, zero accounts, real-time preview, and localStorage business defaults." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://devbox-zero-ops.github.io/localvault-tools/free-invoice-generator-offline.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocalVault Free Offline Invoice PDF Generator",
+    "url": "https://devbox-zero-ops.github.io/localvault-tools/free-invoice-generator-offline.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free invoice generator with no sign up and no watermark. Offline PDF invoice maker running 100% locally in your browser for freelancers and small businesses.",
+    "featureList": [
+      "Generate crisp A4 and US Letter PDF invoices locally via client-side pdf-lib with zero watermarks",
+      "Real-time HTML invoice preview card with automatic subtotal, discount, tax, and total calculation",
+      "Multi-currency formatting supporting USD, EUR, GBP, CAD, AUD, and JPY",
+      "Dynamic itemized line items table with instant add and remove controls",
+      "Save and load business defaults locally in browser localStorage with zero cloud sync"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this free invoice generator really no sign up and no watermark?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You never need to create an account, enter a credit card, or verify an email address. Every downloaded PDF invoice is completely clean and carries zero watermarks or promotional footers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my client names, billing rates, or invoice PDFs ever uploaded to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. All calculations, live previews, and PDF generation run strictly inside your browser's local memory using client-side pdf-lib. Nothing is transmitted to any remote server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Save My Business Defaults work without cloud storage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When you click Save My Business Defaults, your business name, address, email, preferred currency, default tax rate, and payment terms are stored strictly in your own browser's localStorage on your device. No cloud database is involved, and you can clear browser storage at any time."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which currencies and paper sizes are supported for PDF export?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can bill in USD ($), EUR (€), GBP (£), CAD ($), AUD ($), or JPY (¥), and export publication-grade vector PDFs sized for either international A4 or US Letter paper."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this offline PDF invoice maker after disconnecting from the internet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Once the page and its client-side pdf-lib script have loaded in your browser tab, you can turn off Wi-Fi and generate unlimited private freelance invoices completely offline."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>(function(s){s.dataset.zone='12368902',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">LV</span>
+        <span>LocalVault Tools</span>
+      </a>
+      <div class="header-right">
+        <span class="trust-badge">
+          <span class="trust-dot" aria-hidden="true"></span>
+          100% Browser-Local — Zero File Uploads
+        </span>
+        <button id="theme-toggle" class="theme-toggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Free Offline Invoice PDF Generator</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Free Offline Invoice PDF Generator</h1>
+      <p class="hero-sub">
+        A fast, free invoice generator with no sign up and no watermark. Build clean, publication-grade A4 or US Letter PDF invoices directly inside your browser—ideal as a private freelance invoice creator where client rates and billing details never touch a cloud server.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">No Sign-Up Required</span>
+        <span class="pill">Zero Watermarks</span>
+        <span class="pill">A4 &amp; US Letter PDF</span>
+        <span class="pill">Local Business Defaults</span>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="top-banner" aria-label="Advertisement"></div>
+
+    <section class="tool-panel is-active" aria-label="Free Offline Invoice PDF Generator">
+      <div class="panel-header">
+        <div>
+          <h2>Build Your Private PDF Invoice Locally</h2>
+          <p>Edit any field below to watch the live invoice preview update immediately, then export a clean vector PDF via client-side <code>pdf-lib</code>.</p>
+        </div>
+        <div class="quick-actions" style="margin-top: 0;">
+          <button id="inv-sample-btn" class="btn btn-secondary btn-sm" type="button">Load Sample Freelance Invoice</button>
+          <button id="inv-save-defaults-btn" class="btn btn-secondary btn-sm" type="button">Save My Business Defaults</button>
+          <button id="inv-load-defaults-btn" class="btn btn-secondary btn-sm" type="button">Load My Business Defaults</button>
+        </div>
+      </div>
+
+      <!-- Invoice Metadata -->
+      <div class="controls-grid" style="margin-top: 6px;">
+        <div class="field">
+          <label for="inv-number">Invoice #</label>
+          <input id="inv-number" type="text" value="INV-2026-001" placeholder="INV-2026-001" />
+        </div>
+        <div class="field">
+          <label for="inv-issue-date">Issue Date</label>
+          <input id="inv-issue-date" type="date" />
+        </div>
+        <div class="field">
+          <label for="inv-due-date">Due Date</label>
+          <input id="inv-due-date" type="date" />
+        </div>
+        <div class="field">
+          <label for="inv-currency">Currency</label>
+          <select id="inv-currency">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="CAD">CAD ($)</option>
+            <option value="AUD">AUD ($)</option>
+            <option value="JPY">JPY (¥)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inv-pagesize">PDF Page Size</label>
+          <select id="inv-pagesize">
+            <option value="a4">A4 (210 × 297 mm)</option>
+            <option value="letter">US Letter (8.5 × 11 in)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- From & Bill To -->
+      <div class="invoice-grid-2">
+        <div class="invoice-box">
+          <h3 class="invoice-box-title">From (Your Business / Freelancer)</h3>
+          <div class="field">
+            <label for="inv-from-name">Business or Freelancer Name</label>
+            <input id="inv-from-name" type="text" placeholder="e.g. Northstar Digital Studio LLC" />
+          </div>
+          <div class="field">
+            <label for="inv-from-email">Email</label>
+            <input id="inv-from-email" type="email" placeholder="billing@yourdomain.com" />
+          </div>
+          <div class="field">
+            <label for="inv-from-address">Address</label>
+            <textarea id="inv-from-address" rows="3" placeholder="123 Market Street, Suite 400&#10;Austin, TX 78701, USA"></textarea>
+          </div>
+        </div>
+
+        <div class="invoice-box">
+          <h3 class="invoice-box-title">Bill To (Client)</h3>
+          <div class="field">
+            <label for="inv-to-name">Client Name or Company</label>
+            <input id="inv-to-name" type="text" placeholder="e.g. Acme Commerce Inc." />
+          </div>
+          <div class="field">
+            <label for="inv-to-email">Client Email</label>
+            <input id="inv-to-email" type="email" placeholder="accounts@clientcompany.com" />
+          </div>
+          <div class="field">
+            <label for="inv-to-address">Client Address</label>
+            <textarea id="inv-to-address" rows="3" placeholder="450 Mission Street, Floor 9&#10;San Francisco, CA 94105, USA"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Line Items -->
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+        <h3 style="margin: 0; font-size: 1rem;">Line Items</h3>
+        <button id="inv-add-item-btn" class="btn btn-secondary btn-sm" type="button">+ Add Line Item</button>
+      </div>
+
+      <div class="invoice-items-wrap">
+        <table class="invoice-items-table" aria-label="Invoice Line Items">
+          <thead>
+            <tr>
+              <th style="width: 48%;">Description</th>
+              <th class="num-col" style="width: 13%;">Qty</th>
+              <th class="num-col" style="width: 17%;">Rate</th>
+              <th class="num-col" style="width: 15%;">Amount</th>
+              <th style="width: 7%; text-align: center;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="inv-items-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Tax, Discount & Notes -->
+      <div class="controls-grid">
+        <div class="field">
+          <label for="inv-discount">Discount (%)</label>
+          <input id="inv-discount" type="number" min="0" max="100" step="0.1" value="0" />
+        </div>
+        <div class="field">
+          <label for="inv-tax">Tax (%)</label>
+          <input id="inv-tax" type="number" min="0" max="100" step="0.1" value="0" />
+        </div>
+      </div>
+
+      <div class="field" style="margin-top: 8px;">
+        <label for="inv-notes">Notes / Payment Terms</label>
+        <textarea id="inv-notes" rows="3" placeholder="Payment due within 14 days via ACH or wire transfer. Thank you for your business!"></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="inv-download-btn" class="btn btn-primary" type="button">Download Clean PDF Invoice (Zero Watermark)</button>
+        <button id="inv-reset-btn" class="btn btn-secondary" type="button">Clear Form</button>
+      </div>
+
+      <div id="inv-status" class="status-msg" role="status"></div>
+
+      <!-- Live HTML Preview Card -->
+      <div class="invoice-preview-wrap">
+        <div class="invoice-preview-header">
+          <h3>Live Invoice Preview</h3>
+          <span class="badge badge-success">Updates in Real Time • 100% Local</span>
+        </div>
+
+        <div id="inv-preview-sheet" class="invoice-sheet" aria-label="Live Invoice Preview">
+          <div class="invoice-sheet-banner">
+            <div>
+              <div id="pv-from-banner-name" class="invoice-sheet-brand">Your Business Name</div>
+              <div id="pv-from-banner-email" class="invoice-sheet-brand-sub">billing@yourdomain.com</div>
+            </div>
+            <div class="invoice-sheet-label">
+              <div class="invoice-sheet-label-title">INVOICE</div>
+              <div id="pv-number" class="invoice-sheet-label-num">#INV-2026-001</div>
+            </div>
+          </div>
+
+          <div class="invoice-sheet-body">
+            <div class="invoice-sheet-meta">
+              <div>
+                <div class="invoice-sheet-meta-label">Issue Date</div>
+                <div id="pv-issue-date" class="invoice-sheet-meta-val">—</div>
+              </div>
+              <div>
+                <div class="invoice-sheet-meta-label">Due Date</div>
+                <div id="pv-due-date" class="invoice-sheet-meta-val">—</div>
+              </div>
+              <div>
+                <div class="invoice-sheet-meta-label">Currency</div>
+                <div id="pv-currency" class="invoice-sheet-meta-val">USD ($)</div>
+              </div>
+              <div>
+                <div class="invoice-sheet-meta-label">Total Due</div>
+                <div id="pv-total-top" class="invoice-sheet-meta-val">$0.00</div>
+              </div>
+            </div>
+
+            <div class="invoice-sheet-parties">
+              <div class="invoice-sheet-party">
+                <h4>From</h4>
+                <div id="pv-from-name" class="invoice-sheet-party-name">Your Business Name</div>
+                <div id="pv-from-details" class="invoice-sheet-party-lines">Add your address and email above.</div>
+              </div>
+              <div class="invoice-sheet-party">
+                <h4>Bill To</h4>
+                <div id="pv-to-name" class="invoice-sheet-party-name">Client Name</div>
+                <div id="pv-to-details" class="invoice-sheet-party-lines">Add your client's address and email above.</div>
+              </div>
+            </div>
+
+            <table class="invoice-sheet-table">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Rate</th>
+                  <th class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="pv-items-tbody"></tbody>
+            </table>
+
+            <div class="invoice-sheet-totals">
+              <div class="invoice-sheet-total-row">
+                <span>Subtotal</span>
+                <span id="pv-subtotal">$0.00</span>
+              </div>
+              <div id="pv-discount-row" class="invoice-sheet-total-row" style="display: none;">
+                <span id="pv-discount-label">Discount (0%)</span>
+                <span id="pv-discount-val">-$0.00</span>
+              </div>
+              <div id="pv-tax-row" class="invoice-sheet-total-row" style="display: none;">
+                <span id="pv-tax-label">Tax (0%)</span>
+                <span id="pv-tax-val">$0.00</span>
+              </div>
+              <div class="invoice-sheet-total-row is-grand">
+                <span>Total Due</span>
+                <span id="pv-grand-total">$0.00</span>
+              </div>
+            </div>
+
+            <div id="pv-notes-wrap" class="invoice-sheet-notes" style="display: none;">
+              <h4>Notes &amp; Payment Terms</h4>
+              <p id="pv-notes"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="mid-native" aria-label="Advertisement"></div>
+
+    <article class="prose">
+      <h2>Why Freelancers &amp; Small Businesses Need a Private Offline PDF Invoice Maker</h2>
+      <p>
+        Every invoice you send contains sensitive commercial information: your client's legal entity name, billing contact email, street address, project scope, hourly or milestone rates, bank transfer instructions, and tax IDs. Yet most "free" web-based invoice builders force you to create an account, submit all of those client billing records to a third-party SaaS database, and then stamp a loud promotional watermark across the bottom of the PDF unless you upgrade to a monthly subscription.
+      </p>
+      <p>
+        LocalVault Tools solves both problems at once. This <strong>free invoice generator with no sign up and no watermark</strong> runs 100% inside your browser tab using client-side JavaScript and <code>pdf-lib</code>. Because it is a true <strong>offline PDF invoice maker in your browser</strong>, neither your client directory nor your revenue figures ever leave your device. Even if you work under strict NDA or enterprise vendor-security clauses, you can generate polished client bills locally with zero cloud exposure.
+      </p>
+
+      <h2>How This Private Freelance Invoice Creator Works Locally</h2>
+      <ul>
+        <li><strong>Instant Live Preview &amp; Exact Totals:</strong> Add as many line items as your project requires. Quantities, unit rates, line totals, percentage discounts, and sales/VAT tax calculations update immediately in the live preview sheet so you can proofread every figure before exporting.</li>
+        <li><strong>Save Business Defaults in Local Browser Storage:</strong> Tired of retyping your LLC name, street address, preferred currency, and wire/ACH payment instructions every month? Click <em>Save My Business Defaults</em> to store those fields in your browser's own <code>localStorage</code>. On your next visit, click <em>Load My Business Defaults</em>—still with zero sign-up and zero remote servers.</li>
+        <li><strong>Multi-Currency &amp; International Paper Formats:</strong> Bill domestic or overseas clients in USD ($), EUR (€), GBP (£), CAD ($), AUD ($), or JPY (¥), and switch between A4 and US Letter dimensions with a single dropdown.</li>
+        <li><strong>Publication-Grade Vector PDF (Zero Watermark):</strong> Clicking <em>Download Clean PDF Invoice (Zero Watermark)</em> builds a crisp, selectable-text vector PDF in browser RAM with a structured dark header bar, clean itemized table, shaded summary box, automatic multi-page continuation for long invoices, and zero branding stamps.</li>
+      </ul>
+
+      <h2>Best Practices for Faster Client Invoice Payments</h2>
+      <p>
+        Clear, well-structured invoices get paid faster by accounts-payable teams. Always include a unique sequential invoice number (such as <code>INV-2026-042</code>), explicit Issue Date and Due Date fields, itemized deliverables rather than vague lump sums, and unmistakable payment instructions in the Notes section (for example, Net 14 or Net 30 terms, ACH routing details, IBAN/SWIFT, or preferred payment link).
+      </p>
+      <p>
+        Want to verify that LocalVault truly never uploads your billing data? Open your browser's DevTools Network tab, click <em>Load Sample Freelance Invoice</em>, and click <em>Download Clean PDF Invoice (Zero Watermark)</em>—you will see zero outbound network requests carrying your invoice content. You can even combine your exported invoice with receipts or signed statements of work using our <a href="merge-pdf-offline.html">Offline PDF Merger</a> completely locally.
+      </p>
+    </article>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Is this free invoice generator really no sign up and no watermark?</summary>
+          <p>Yes. You never need to register an account, log in, or pay to remove branding. Every PDF exported by LocalVault is completely clean and free of watermarks.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are my client names, billing rates, or invoice PDFs ever uploaded to a server?</summary>
+          <p>Never. All totals, live previews, and PDF generation execute strictly in your browser's local memory via client-side <code>pdf-lib</code>. Zero invoice data is ever sent over the network.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does Save My Business Defaults work without cloud storage?</summary>
+          <p>Your business name, email, address, currency, page size, default tax rate, and payment terms are saved locally in your browser's <code>localStorage</code> on your own device. Nothing is synced to any server, and you can overwrite or clear it anytime.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which currencies and paper sizes are supported for PDF export?</summary>
+          <p>You can format invoices in USD ($), EUR (€), GBP (£), CAD ($), AUD ($), or JPY (¥), and export crisp vector PDFs sized for either A4 or US Letter paper.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use this offline PDF invoice maker after disconnecting from the internet?</summary>
+          <p>Yes. Once this page and its client-side <code>pdf-lib</code> script have loaded in your browser tab, you can disconnect Wi-Fi and create unlimited private freelance invoices completely offline.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>More Private Browser-Local Tools</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Merge PDFs Offline</h3>
+          <p>Combine your generated PDF invoice with expense receipts or signed contracts in one click without uploading.</p>
+          <a class="guide-card-link" href="merge-pdf-offline.html">Open PDF Merger &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Offline PDF Splitter</h3>
+          <p>Extract specific pages, delete unwanted sheets, or burst multi-invoice PDFs into a ZIP locally.</p>
+          <a class="guide-card-link" href="split-pdf-offline.html">Open PDF Splitter &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Offline PDF to JPG / PNG / WebP</h3>
+          <p>Render invoice or contract PDF pages into high-DPI images locally with batch ZIP export.</p>
+          <a class="guide-card-link" href="pdf-to-jpg-offline.html">Open PDF to JPG Converter &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="footer-banner" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; 2026 LocalVault Tools. 100% client-side utilities.</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">All Tools</a>
+        <a href="free-invoice-generator-offline.html">Offline Invoice Generator</a>
+        <a href="pdf-to-jpg-offline.html">PDF to JPG Offline</a>
+        <a href="merge-pdf-offline.html">Merge PDF Offline</a>
+        <a href="split-pdf-offline.html">Split PDF Offline</a>
+        <a href="images-to-pdf-private.html">Images to PDF</a>
+        <a href="batch-image-compressor.html">Batch Image Compressor</a>
+        <a href="remove-exif-metadata-offline.html">Remove EXIF Metadata</a>
+        <a href="stl-analyzer-compressor.html">STL Analyzer</a>
+        <a href="guides/merge-pdf-offline-no-upload.html">Offline PDF Guide</a>
+        <a href="guides/batch-compress-images-to-webp-zip.html">WebP Batch Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ads-config.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const DEFAULTS_KEY = "localvault_invoice_defaults_v1";
+
+      const CURRENCIES = {
+        USD: { code: "USD", symbol: "$", label: "USD ($)", decimals: 2 },
+        EUR: { code: "EUR", symbol: "\u20AC", label: "EUR (\u20AC)", decimals: 2 },
+        GBP: { code: "GBP", symbol: "\u00A3", label: "GBP (\u00A3)", decimals: 2 },
+        CAD: { code: "CAD", symbol: "CA$", label: "CAD ($)", decimals: 2 },
+        AUD: { code: "AUD", symbol: "A$", label: "AUD ($)", decimals: 2 },
+        JPY: { code: "JPY", symbol: "\u00A5", label: "JPY (\u00A5)", decimals: 0 }
+      };
+
+      const elNumber = document.getElementById("inv-number");
+      const elIssueDate = document.getElementById("inv-issue-date");
+      const elDueDate = document.getElementById("inv-due-date");
+      const elCurrency = document.getElementById("inv-currency");
+      const elPageSize = document.getElementById("inv-pagesize");
+      const elFromName = document.getElementById("inv-from-name");
+      const elFromEmail = document.getElementById("inv-from-email");
+      const elFromAddress = document.getElementById("inv-from-address");
+      const elToName = document.getElementById("inv-to-name");
+      const elToEmail = document.getElementById("inv-to-email");
+      const elToAddress = document.getElementById("inv-to-address");
+      const elItemsTbody = document.getElementById("inv-items-tbody");
+      const elDiscount = document.getElementById("inv-discount");
+      const elTax = document.getElementById("inv-tax");
+      const elNotes = document.getElementById("inv-notes");
+      const elStatus = document.getElementById("inv-status");
+
+      const btnAddItem = document.getElementById("inv-add-item-btn");
+      const btnSample = document.getElementById("inv-sample-btn");
+      const btnSaveDefaults = document.getElementById("inv-save-defaults-btn");
+      const btnLoadDefaults = document.getElementById("inv-load-defaults-btn");
+      const btnDownload = document.getElementById("inv-download-btn");
+      const btnReset = document.getElementById("inv-reset-btn");
+
+      // Preview elements
+      const pvFromBannerName = document.getElementById("pv-from-banner-name");
+      const pvFromBannerEmail = document.getElementById("pv-from-banner-email");
+      const pvNumber = document.getElementById("pv-number");
+      const pvIssueDate = document.getElementById("pv-issue-date");
+      const pvDueDate = document.getElementById("pv-due-date");
+      const pvCurrency = document.getElementById("pv-currency");
+      const pvTotalTop = document.getElementById("pv-total-top");
+      const pvFromName = document.getElementById("pv-from-name");
+      const pvFromDetails = document.getElementById("pv-from-details");
+      const pvToName = document.getElementById("pv-to-name");
+      const pvToDetails = document.getElementById("pv-to-details");
+      const pvItemsTbody = document.getElementById("pv-items-tbody");
+      const pvSubtotal = document.getElementById("pv-subtotal");
+      const pvDiscountRow = document.getElementById("pv-discount-row");
+      const pvDiscountLabel = document.getElementById("pv-discount-label");
+      const pvDiscountVal = document.getElementById("pv-discount-val");
+      const pvTaxRow = document.getElementById("pv-tax-row");
+      const pvTaxLabel = document.getElementById("pv-tax-label");
+      const pvTaxVal = document.getElementById("pv-tax-val");
+      const pvGrandTotal = document.getElementById("pv-grand-total");
+      const pvNotesWrap = document.getElementById("pv-notes-wrap");
+      const pvNotes = document.getElementById("pv-notes");
+
+      let lineItems = [
+        { description: "Consulting & Project Delivery", qty: 1, rate: 0 }
+      ];
+
+      function formatDateISO(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function setDefaultDates() {
+        const today = new Date();
+        const due = new Date(today.getTime() + 14 * 86400000);
+        elIssueDate.value = formatDateISO(today);
+        elDueDate.value = formatDateISO(due);
+      }
+
+      function setStatus(msg, type) {
+        if (!msg) {
+          elStatus.className = "status-msg";
+          elStatus.textContent = "";
+          return;
+        }
+        elStatus.className = `status-msg is-visible is-${type || "info"}`;
+        elStatus.textContent = msg;
+      }
+
+      function getCurrency() {
+        return CURRENCIES[elCurrency.value] || CURRENCIES.USD;
+      }
+
+      function formatMoney(amount, currencyObj) {
+        const cur = currencyObj || getCurrency();
+        const safe = Number.isFinite(amount) ? amount : 0;
+        const absVal = Math.abs(safe);
+        const formatted = absVal.toLocaleString("en-US", {
+          minimumFractionDigits: cur.decimals,
+          maximumFractionDigits: cur.decimals
+        });
+        return `${safe < 0 ? "-" : ""}${cur.symbol}${formatted}`;
+      }
+
+      function computeTotals() {
+        let subtotal = 0;
+        for (const item of lineItems) {
+          const qty = Math.max(0, parseFloat(item.qty) || 0);
+          const rate = Math.max(0, parseFloat(item.rate) || 0);
+          subtotal += qty * rate;
+        }
+        const discountPct = Math.min(100, Math.max(0, parseFloat(elDiscount.value) || 0));
+        const taxPct = Math.min(100, Math.max(0, parseFloat(elTax.value) || 0));
+        const discountAmt = subtotal * (discountPct / 100);
+        const taxableBase = Math.max(0, subtotal - discountAmt);
+        const taxAmt = taxableBase * (taxPct / 100);
+        const total = taxableBase + taxAmt;
+        return { subtotal, discountPct, discountAmt, taxPct, taxAmt, total };
+      }
+
+      function renderItemsEditor() {
+        elItemsTbody.innerHTML = "";
+        const cur = getCurrency();
+
+        lineItems.forEach((item, idx) => {
+          const tr = document.createElement("tr");
+          const amount = (Math.max(0, parseFloat(item.qty) || 0)) * (Math.max(0, parseFloat(item.rate) || 0));
+
+          const tdDesc = document.createElement("td");
+          const inpDesc = document.createElement("input");
+          inpDesc.type = "text";
+          inpDesc.value = item.description;
+          inpDesc.placeholder = "Service or deliverable description";
+          inpDesc.setAttribute("aria-label", `Item ${idx + 1} description`);
+          inpDesc.addEventListener("input", () => {
+            lineItems[idx].description = inpDesc.value;
+            renderPreview();
+          });
+          tdDesc.appendChild(inpDesc);
+
+          const tdQty = document.createElement("td");
+          tdQty.className = "num-col";
+          const inpQty = document.createElement("input");
+          inpQty.type = "number";
+          inpQty.min = "0";
+          inpQty.step = "any";
+          inpQty.value = item.qty;
+          inpQty.setAttribute("aria-label", `Item ${idx + 1} quantity`);
+          tdQty.appendChild(inpQty);
+
+          const tdRate = document.createElement("td");
+          tdRate.className = "num-col";
+          const inpRate = document.createElement("input");
+          inpRate.type = "number";
+          inpRate.min = "0";
+          inpRate.step = "any";
+          inpRate.value = item.rate;
+          inpRate.setAttribute("aria-label", `Item ${idx + 1} rate`);
+          tdRate.appendChild(inpRate);
+
+          const tdAmt = document.createElement("td");
+          tdAmt.className = "num-col";
+          tdAmt.style.fontWeight = "600";
+          tdAmt.textContent = formatMoney(amount, cur);
+
+          const updateRowCalc = () => {
+            lineItems[idx].qty = inpQty.value;
+            lineItems[idx].rate = inpRate.value;
+            const rowAmt = (Math.max(0, parseFloat(inpQty.value) || 0)) * (Math.max(0, parseFloat(inpRate.value) || 0));
+            tdAmt.textContent = formatMoney(rowAmt, getCurrency());
+            renderPreview();
+          };
+          inpQty.addEventListener("input", updateRowCalc);
+          inpRate.addEventListener("input", updateRowCalc);
+
+          const tdAct = document.createElement("td");
+          tdAct.style.textAlign = "center";
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger btn-sm";
+          delBtn.textContent = "\u00D7";
+          delBtn.title = "Remove line item";
+          delBtn.disabled = lineItems.length <= 1;
+          delBtn.addEventListener("click", () => {
+            if (lineItems.length <= 1) return;
+            lineItems.splice(idx, 1);
+            renderItemsEditor();
+            renderPreview();
+          });
+          tdAct.appendChild(delBtn);
+
+          tr.append(tdDesc, tdQty, tdRate, tdAmt, tdAct);
+          elItemsTbody.appendChild(tr);
+        });
+      }
+
+      function renderPreview() {
+        const cur = getCurrency();
+        const totals = computeTotals();
+
+        const fromName = elFromName.value.trim() || "Your Business Name";
+        const fromEmail = elFromEmail.value.trim();
+        const fromAddr = elFromAddress.value.trim();
+        const toName = elToName.value.trim() || "Client Name";
+        const toEmail = elToEmail.value.trim();
+        const toAddr = elToAddress.value.trim();
+        const invNum = elNumber.value.trim() || "INV-001";
+
+        pvFromBannerName.textContent = fromName;
+        pvFromBannerEmail.textContent = fromEmail || "Private Local Invoice";
+        pvNumber.textContent = `#${invNum}`;
+        pvIssueDate.textContent = elIssueDate.value || "\u2014";
+        pvDueDate.textContent = elDueDate.value || "\u2014";
+        pvCurrency.textContent = cur.label;
+        pvTotalTop.textContent = formatMoney(totals.total, cur);
+
+        pvFromName.textContent = fromName;
+        const fromLines = [fromAddr, fromEmail].filter(Boolean).join("\n");
+        pvFromDetails.textContent = fromLines || "Add your address and email above.";
+
+        pvToName.textContent = toName;
+        const toLines = [toAddr, toEmail].filter(Boolean).join("\n");
+        pvToDetails.textContent = toLines || "Add your client's address and email above.";
+
+        pvItemsTbody.innerHTML = "";
+        lineItems.forEach((item) => {
+          const tr = document.createElement("tr");
+          const qty = Math.max(0, parseFloat(item.qty) || 0);
+          const rate = Math.max(0, parseFloat(item.rate) || 0);
+          const amt = qty * rate;
+
+          const td1 = document.createElement("td");
+          td1.textContent = item.description.trim() || "(Untitled item)";
+          const td2 = document.createElement("td");
+          td2.className = "num";
+          td2.textContent = String(qty);
+          const td3 = document.createElement("td");
+          td3.className = "num";
+          td3.textContent = formatMoney(rate, cur);
+          const td4 = document.createElement("td");
+          td4.className = "num";
+          td4.style.fontWeight = "600";
+          td4.textContent = formatMoney(amt, cur);
+
+          tr.append(td1, td2, td3, td4);
+          pvItemsTbody.appendChild(tr);
+        });
+
+        pvSubtotal.textContent = formatMoney(totals.subtotal, cur);
+        if (totals.discountPct > 0) {
+          pvDiscountRow.style.display = "flex";
+          pvDiscountLabel.textContent = `Discount (${totals.discountPct}%)`;
+          pvDiscountVal.textContent = `-${formatMoney(totals.discountAmt, cur)}`;
+        } else {
+          pvDiscountRow.style.display = "none";
+        }
+
+        if (totals.taxPct > 0) {
+          pvTaxRow.style.display = "flex";
+          pvTaxLabel.textContent = `Tax (${totals.taxPct}%)`;
+          pvTaxVal.textContent = formatMoney(totals.taxAmt, cur);
+        } else {
+          pvTaxRow.style.display = "none";
+        }
+
+        pvGrandTotal.textContent = formatMoney(totals.total, cur);
+
+        const notesText = elNotes.value.trim();
+        if (notesText) {
+          pvNotesWrap.style.display = "block";
+          pvNotes.textContent = notesText;
+        } else {
+          pvNotesWrap.style.display = "none";
+          pvNotes.textContent = "";
+        }
+      }
+
+      // Sanitize strings to WinAnsi-safe characters for pdf-lib StandardFonts
+      function sanitizePdfText(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/[\u2013\u2014]/g, "-")
+          .replace(/\u2022/g, "*")
+          .replace(/\u00A0/g, " ")
+          .replace(/[^\x20-\x7E\xA0-\xFF\u20AC]/g, "?");
+      }
+
+      function wrapText(text, font, fontSize, maxWidth) {
+        const clean = sanitizePdfText(text);
+        const paragraphs = clean.split(/\r?\n/);
+        const lines = [];
+        for (const para of paragraphs) {
+          if (!para.trim()) {
+            lines.push("");
+            continue;
+          }
+          const words = para.split(/\s+/);
+          let current = "";
+          for (const word of words) {
+            const candidate = current ? `${current} ${word}` : word;
+            if (font.widthOfTextAtSize(candidate, fontSize) <= maxWidth) {
+              current = candidate;
+            } else {
+              if (current) lines.push(current);
+              if (font.widthOfTextAtSize(word, fontSize) <= maxWidth) {
+                current = word;
+              } else {
+                // Hard break long token
+                let chunk = "";
+                for (const ch of word) {
+                  if (font.widthOfTextAtSize(chunk + ch, fontSize) <= maxWidth) {
+                    chunk += ch;
+                  } else {
+                    if (chunk) lines.push(chunk);
+                    chunk = ch;
+                  }
+                }
+                current = chunk;
+              }
+            }
+          }
+          if (current) lines.push(current);
+        }
+        return lines.length ? lines : [""];
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      async function generateInvoicePdf() {
+        if (!window.PDFLib) {
+          setStatus("PDF engine failed to load. Check your connection to jsDelivr.", "error");
+          return;
+        }
+        btnDownload.disabled = true;
+        setStatus("Generating clean vector PDF invoice locally in browser RAM...", "info");
+
+        try {
+          const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
+          const doc = await PDFDocument.create();
+          const fontRegular = await doc.embedFont(StandardFonts.Helvetica);
+          const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
+
+          const isLetter = elPageSize.value === "letter";
+          const pageW = isLetter ? 612 : 595.28;
+          const pageH = isLetter ? 792 : 841.89;
+          const margin = 44;
+          const contentW = pageW - margin * 2;
+
+          // Color palette
+          const navy = rgb(0.059, 0.090, 0.165);     // #0f172a
+          const slate = rgb(0.278, 0.333, 0.412);    // #475569
+          const muted = rgb(0.392, 0.455, 0.545);    // #64748b
+          const sky = rgb(0.008, 0.518, 0.780);      // #0284c7
+          const skyLight = rgb(0.220, 0.741, 0.973); // #38bdf8
+          const lightBg = rgb(0.973, 0.980, 0.988);  // #f8fafc
+          const rowAlt = rgb(0.945, 0.961, 0.976);   // #f1f5f9
+          const border = rgb(0.847, 0.878, 0.914);   // #d8e0e9
+          const white = rgb(1, 1, 1);
+
+          const cur = getCurrency();
+          const totals = computeTotals();
+          const invNum = sanitizePdfText(elNumber.value.trim() || "INV-001");
+          const fromName = sanitizePdfText(elFromName.value.trim() || "Your Business Name");
+          const fromEmail = sanitizePdfText(elFromEmail.value.trim());
+          const fromAddr = sanitizePdfText(elFromAddress.value.trim());
+          const toName = sanitizePdfText(elToName.value.trim() || "Client Name");
+          const toEmail = sanitizePdfText(elToEmail.value.trim());
+          const toAddr = sanitizePdfText(elToAddress.value.trim());
+
+          doc.setTitle(`Invoice ${invNum}`);
+          doc.setAuthor(fromName);
+          doc.setSubject(`Invoice ${invNum} for ${toName}`);
+
+          let page = doc.addPage([pageW, pageH]);
+          const pages = [page];
+
+          // 1. Top Header Bar
+          const bannerH = 82;
+          page.drawRectangle({ x: 0, y: pageH - bannerH, width: pageW, height: bannerH, color: navy });
+
+          page.drawText(fromName, {
+            x: margin,
+            y: pageH - 38,
+            size: 17,
+            font: fontBold,
+            color: white
+          });
+          if (fromEmail) {
+            page.drawText(fromEmail, {
+              x: margin,
+              y: pageH - 56,
+              size: 9.5,
+              font: fontRegular,
+              color: rgb(0.796, 0.835, 0.882)
+            });
+          }
+
+          const titleLabel = "INVOICE";
+          const titleW = fontBold.widthOfTextAtSize(titleLabel, 20);
+          page.drawText(titleLabel, {
+            x: pageW - margin - titleW,
+            y: pageH - 38,
+            size: 20,
+            font: fontBold,
+            color: skyLight
+          });
+
+          const numText = `#${invNum}`;
+          const numW = fontBold.widthOfTextAtSize(numText, 10.5);
+          page.drawText(numText, {
+            x: pageW - margin - numW,
+            y: pageH - 56,
+            size: 10.5,
+            font: fontBold,
+            color: white
+          });
+
+          // 2. Metadata Strip
+          let y = pageH - bannerH - 22;
+          const stripH = 44;
+          page.drawRectangle({
+            x: margin,
+            y: y - stripH,
+            width: contentW,
+            height: stripH,
+            color: lightBg,
+            borderColor: border,
+            borderWidth: 0.8
+          });
+
+          const metaCols = [
+            { label: "ISSUE DATE", val: sanitizePdfText(elIssueDate.value || "-") },
+            { label: "DUE DATE", val: sanitizePdfText(elDueDate.value || "-") },
+            { label: "CURRENCY", val: sanitizePdfText(cur.code) },
+            { label: "AMOUNT DUE", val: sanitizePdfText(formatMoney(totals.total, cur)), highlight: true }
+          ];
+          const colW = contentW / metaCols.length;
+          metaCols.forEach((mc, i) => {
+            const cx = margin + i * colW + 12;
+            page.drawText(mc.label, { x: cx, y: y - 16, size: 7.5, font: fontBold, color: muted });
+            page.drawText(mc.val, {
+              x: cx,
+              y: y - 32,
+              size: 10.5,
+              font: fontBold,
+              color: mc.highlight ? sky : navy
+            });
+          });
+
+          // 3. From / Bill To Columns
+          y -= stripH + 24;
+          const partyColW = (contentW - 24) / 2;
+          const rightColX = margin + partyColW + 24;
+
+          page.drawText("FROM", { x: margin, y, size: 8, font: fontBold, color: sky });
+          page.drawText("BILL TO", { x: rightColX, y, size: 8, font: fontBold, color: sky });
+
+          const fromYStart = y - 15;
+          page.drawText(fromName, { x: margin, y: fromYStart, size: 11, font: fontBold, color: navy });
+          page.drawText(toName, { x: rightColX, y: fromYStart, size: 11, font: fontBold, color: navy });
+
+          const fromBody = [fromAddr, fromEmail].filter(Boolean).join("\n");
+          const toBody = [toAddr, toEmail].filter(Boolean).join("\n");
+          const fromLines = fromBody ? wrapText(fromBody, fontRegular, 9.2, partyColW) : [];
+          const toLines = toBody ? wrapText(toBody, fontRegular, 9.2, partyColW) : [];
+
+          let fromEndY = fromYStart - 14;
+          for (const line of fromLines) {
+            if (line) {
+              page.drawText(line, { x: margin, y: fromEndY, size: 9.2, font: fontRegular, color: slate });
+            }
+            fromEndY -= 13;
+          }
+
+          let toEndY = fromYStart - 14;
+          for (const line of toLines) {
+            if (line) {
+              page.drawText(line, { x: rightColX, y: toEndY, size: 9.2, font: fontRegular, color: slate });
+            }
+            toEndY -= 13;
+          }
+
+          y = Math.min(fromEndY, toEndY) - 16;
+
+          // 4. Itemized Table
+          const colDescW = contentW * 0.50;
+          const colQtyX = margin + colDescW + contentW * 0.12;
+          const colRateX = margin + colDescW + contentW * 0.30;
+          const colAmtX = margin + contentW - 8;
+
+          function drawTableHeader(targetPage, headerY) {
+            targetPage.drawRectangle({
+              x: margin,
+              y: headerY - 22,
+              width: contentW,
+              height: 22,
+              color: navy
+            });
+            targetPage.drawText("DESCRIPTION", { x: margin + 8, y: headerY - 14.5, size: 8, font: fontBold, color: white });
+
+            const qLbl = "QTY";
+            targetPage.drawText(qLbl, {
+              x: colQtyX - fontBold.widthOfTextAtSize(qLbl, 8),
+              y: headerY - 14.5,
+              size: 8,
+              font: fontBold,
+              color: white
+            });
+            const rLbl = "RATE";
+            targetPage.drawText(rLbl, {
+              x: colRateX - fontBold.widthOfTextAtSize(rLbl, 8),
+              y: headerY - 14.5,
+              size: 8,
+              font: fontBold,
+              color: white
+            });
+            const aLbl = "AMOUNT";
+            targetPage.drawText(aLbl, {
+              x: colAmtX - fontBold.widthOfTextAtSize(aLbl, 8),
+              y: headerY - 14.5,
+              size: 8,
+              font: fontBold,
+              color: white
+            });
+            return headerY - 22;
+          }
+
+          function ensureSpace(neededHeight, withTableHeader) {
+            if (y - neededHeight < 64) {
+              page = doc.addPage([pageW, pageH]);
+              pages.push(page);
+              y = pageH - margin;
+              if (withTableHeader) {
+                y = drawTableHeader(page, y);
+              }
+            }
+          }
+
+          y = drawTableHeader(page, y);
+
+          lineItems.forEach((item, idx) => {
+            const desc = sanitizePdfText(item.description.trim() || "(Untitled item)");
+            const descLines = wrapText(desc, fontRegular, 9.5, colDescW - 14);
+            const rowH = Math.max(24, descLines.length * 13 + 12);
+
+            ensureSpace(rowH + 8, true);
+
+            if (idx % 2 === 1) {
+              page.drawRectangle({ x: margin, y: y - rowH, width: contentW, height: rowH, color: rowAlt });
+            }
+            page.drawLine({
+              start: { x: margin, y: y - rowH },
+              end: { x: margin + contentW, y: y - rowH },
+              thickness: 0.5,
+              color: border
+            });
+
+            let lineY = y - 15;
+            for (const dl of descLines) {
+              page.drawText(dl, { x: margin + 8, y: lineY, size: 9.5, font: fontRegular, color: navy });
+              lineY -= 13;
+            }
+
+            const qty = Math.max(0, parseFloat(item.qty) || 0);
+            const rate = Math.max(0, parseFloat(item.rate) || 0);
+            const amt = qty * rate;
+
+            const qtyStr = sanitizePdfText(String(qty));
+            const rateStr = sanitizePdfText(formatMoney(rate, cur));
+            const amtStr = sanitizePdfText(formatMoney(amt, cur));
+
+            page.drawText(qtyStr, {
+              x: colQtyX - fontRegular.widthOfTextAtSize(qtyStr, 9.5),
+              y: y - 15,
+              size: 9.5,
+              font: fontRegular,
+              color: slate
+            });
+            page.drawText(rateStr, {
+              x: colRateX - fontRegular.widthOfTextAtSize(rateStr, 9.5),
+              y: y - 15,
+              size: 9.5,
+              font: fontRegular,
+              color: slate
+            });
+            page.drawText(amtStr, {
+              x: colAmtX - fontBold.widthOfTextAtSize(amtStr, 9.5),
+              y: y - 15,
+              size: 9.5,
+              font: fontBold,
+              color: navy
+            });
+
+            y -= rowH;
+          });
+
+          // 5. Summary Box
+          y -= 18;
+          const summaryRows = [
+            { label: "Subtotal", val: sanitizePdfText(formatMoney(totals.subtotal, cur)) }
+          ];
+          if (totals.discountPct > 0) {
+            summaryRows.push({
+              label: `Discount (${totals.discountPct}%)`,
+              val: sanitizePdfText(`-${formatMoney(totals.discountAmt, cur)}`)
+            });
+          }
+          if (totals.taxPct > 0) {
+            summaryRows.push({
+              label: `Tax (${totals.taxPct}%)`,
+              val: sanitizePdfText(formatMoney(totals.taxAmt, cur))
+            });
+          }
+          const summaryBoxH = summaryRows.length * 22 + 30;
+          ensureSpace(summaryBoxH + 10, false);
+
+          const sumW = 225;
+          const sumX = margin + contentW - sumW;
+
+          page.drawRectangle({
+            x: sumX,
+            y: y - summaryBoxH,
+            width: sumW,
+            height: summaryBoxH,
+            color: lightBg,
+            borderColor: border,
+            borderWidth: 0.8
+          });
+
+          let sy = y - 15;
+          for (const sr of summaryRows) {
+            page.drawText(sr.label, { x: sumX + 12, y: sy, size: 9.2, font: fontRegular, color: slate });
+            page.drawText(sr.val, {
+              x: sumX + sumW - 12 - fontBold.widthOfTextAtSize(sr.val, 9.2),
+              y: sy,
+              size: 9.2,
+              font: fontBold,
+              color: navy
+            });
+            sy -= 22;
+          }
+
+          // Grand total bar
+          const totalBarY = y - summaryBoxH;
+          page.drawRectangle({ x: sumX, y: totalBarY, width: sumW, height: 28, color: navy });
+          page.drawText("TOTAL DUE", { x: sumX + 12, y: totalBarY + 10, size: 9.5, font: fontBold, color: white });
+          const grandStr = sanitizePdfText(formatMoney(totals.total, cur));
+          page.drawText(grandStr, {
+            x: sumX + sumW - 12 - fontBold.widthOfTextAtSize(grandStr, 11),
+            y: totalBarY + 9.5,
+            size: 11,
+            font: fontBold,
+            color: skyLight
+          });
+
+          y = totalBarY - 24;
+
+          // 6. Notes / Payment Terms
+          const notesRaw = elNotes.value.trim();
+          if (notesRaw) {
+            const noteLines = wrapText(notesRaw, fontRegular, 9.2, contentW);
+            const needed = 20 + noteLines.length * 13;
+            ensureSpace(needed, false);
+
+            page.drawLine({
+              start: { x: margin, y: y + 6 },
+              end: { x: margin + contentW, y: y + 6 },
+              thickness: 0.6,
+              color: border
+            });
+            page.drawText("NOTES & PAYMENT TERMS", {
+              x: margin,
+              y: y - 10,
+              size: 8,
+              font: fontBold,
+              color: sky
+            });
+
+            let ny = y - 24;
+            for (const nl of noteLines) {
+              if (ny < 52) {
+                page = doc.addPage([pageW, pageH]);
+                pages.push(page);
+                ny = pageH - margin;
+              }
+              if (nl) {
+                page.drawText(nl, { x: margin, y: ny, size: 9.2, font: fontRegular, color: slate });
+              }
+              ny -= 13;
+            }
+          }
+
+          // 7. Clean Page Numbers (Zero Watermark)
+          const totalPages = pages.length;
+          pages.forEach((p, idx) => {
+            const footerLeft = `Invoice #${invNum}`;
+            const footerRight = `Page ${idx + 1} of ${totalPages}`;
+            p.drawText(footerLeft, { x: margin, y: 24, size: 8, font: fontRegular, color: muted });
+            p.drawText(footerRight, {
+              x: pageW - margin - fontRegular.widthOfTextAtSize(footerRight, 8),
+              y: 24,
+              size: 8,
+              font: fontRegular,
+              color: muted
+            });
+          });
+
+          const pdfBytes = await doc.save();
+          const safeSlug = invNum.replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "invoice";
+          const fileName = `invoice-${safeSlug}.pdf`;
+          downloadBlob(new Blob([pdfBytes], { type: "application/pdf" }), fileName);
+          setStatus(
+            `Generated clean watermark-free "${fileName}" (${(pdfBytes.byteLength / 1024).toFixed(1)} KB, ${totalPages} page${totalPages === 1 ? "" : "s"}) locally — download started.`,
+            "success"
+          );
+        } catch (err) {
+          setStatus(`Could not generate PDF invoice: ${err.message}`, "error");
+        } finally {
+          btnDownload.disabled = false;
+        }
+      }
+
+      // LocalStorage Save / Load Business Defaults
+      btnSaveDefaults.addEventListener("click", () => {
+        try {
+          const payload = {
+            fromName: elFromName.value,
+            fromEmail: elFromEmail.value,
+            fromAddress: elFromAddress.value,
+            currency: elCurrency.value,
+            pageSize: elPageSize.value,
+            tax: elTax.value,
+            notes: elNotes.value
+          };
+          localStorage.setItem(DEFAULTS_KEY, JSON.stringify(payload));
+          setStatus("Saved your business defaults locally in this browser (zero cloud sync).", "success");
+        } catch (err) {
+          setStatus(`Could not save defaults to localStorage: ${err.message}`, "error");
+        }
+      });
+
+      btnLoadDefaults.addEventListener("click", () => {
+        try {
+          const raw = localStorage.getItem(DEFAULTS_KEY);
+          if (!raw) {
+            setStatus("No saved business defaults found in this browser yet. Fill out your From details and click Save My Business Defaults first.", "info");
+            return;
+          }
+          const d = JSON.parse(raw);
+          if (typeof d.fromName === "string") elFromName.value = d.fromName;
+          if (typeof d.fromEmail === "string") elFromEmail.value = d.fromEmail;
+          if (typeof d.fromAddress === "string") elFromAddress.value = d.fromAddress;
+          if (d.currency && CURRENCIES[d.currency]) elCurrency.value = d.currency;
+          if (d.pageSize === "a4" || d.pageSize === "letter") elPageSize.value = d.pageSize;
+          if (d.tax !== undefined) elTax.value = d.tax;
+          if (typeof d.notes === "string") elNotes.value = d.notes;
+          renderItemsEditor();
+          renderPreview();
+          setStatus("Loaded your saved business defaults from local browser storage.", "success");
+        } catch (err) {
+          setStatus(`Could not load saved defaults: ${err.message}`, "error");
+        }
+      });
+
+      // Load Sample Freelance Invoice
+      btnSample.addEventListener("click", () => {
+        const today = new Date();
+        const due = new Date(today.getTime() + 14 * 86400000);
+        elNumber.value = "INV-2026-104";
+        elIssueDate.value = formatDateISO(today);
+        elDueDate.value = formatDateISO(due);
+        elCurrency.value = "USD";
+        elPageSize.value = "a4";
+        elFromName.value = "Northstar Web Engineering LLC";
+        elFromEmail.value = "billing@northstareng.example";
+        elFromAddress.value = "410 Congress Ave, Suite 320\nAustin, TX 78701, USA";
+        elToName.value = "Harborline SaaS Inc.";
+        elToEmail.value = "ap@harborlinesaas.example";
+        elToAddress.value = "780 Market Street, Floor 6\nSan Francisco, CA 94102, USA";
+        lineItems = [
+          { description: "Frontend Architecture & Performance Audit (Core Web Vitals)", qty: 12, rate: 135 },
+          { description: "TypeScript API Integration & Automated Test Suite", qty: 16, rate: 125 },
+          { description: "Production Deployment Checklist & Team Handoff Session", qty: 3, rate: 125 }
+        ];
+        elDiscount.value = "5";
+        elTax.value = "8.25";
+        elNotes.value = "Payment due within 14 days (Net 14) via ACH or domestic wire transfer.\nPlease reference Invoice #INV-2026-104 on your remittance advice. Thank you for your business!";
+        renderItemsEditor();
+        renderPreview();
+        setStatus("Loaded sample freelance invoice. Edit any field or click Download Clean PDF Invoice (Zero Watermark).", "info");
+      });
+
+      btnAddItem.addEventListener("click", () => {
+        lineItems.push({ description: "", qty: 1, rate: 0 });
+        renderItemsEditor();
+        renderPreview();
+      });
+
+      btnReset.addEventListener("click", () => {
+        elNumber.value = "INV-2026-001";
+        setDefaultDates();
+        elCurrency.value = "USD";
+        elPageSize.value = "a4";
+        elFromName.value = "";
+        elFromEmail.value = "";
+        elFromAddress.value = "";
+        elToName.value = "";
+        elToEmail.value = "";
+        elToAddress.value = "";
+        lineItems = [{ description: "Consulting & Project Delivery", qty: 1, rate: 0 }];
+        elDiscount.value = "0";
+        elTax.value = "0";
+        elNotes.value = "";
+        renderItemsEditor();
+        renderPreview();
+        setStatus("Cleared invoice form.", "info");
+      });
+
+      btnDownload.addEventListener("click", generateInvoicePdf);
+
+      [
+        elNumber, elIssueDate, elDueDate, elCurrency, elPageSize,
+        elFromName, elFromEmail, elFromAddress,
+        elToName, elToEmail, elToAddress,
+        elDiscount, elTax, elNotes
+      ].forEach((input) => {
+        const evt = input.tagName === "SELECT" ? "change" : "input";
+        input.addEventListener(evt, () => {
+          if (input === elCurrency) renderItemsEditor();
+          renderPreview();
+        });
+      });
+
+      setDefaultDates();
+      renderItemsEditor();
+      renderPreview();
+    });
+  </script>
+</body>
+</html>

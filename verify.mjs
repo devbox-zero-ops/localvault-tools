@@ -24,6 +24,7 @@ const guideFiles = [
 ];
 
 const newUtilityPages = [
+  "free-invoice-generator-offline.html",
   "pdf-to-jpg-offline.html",
   "remove-exif-metadata-offline.html",
   "split-pdf-offline.html"
@@ -31,6 +32,7 @@ const newUtilityPages = [
 
 const htmlFiles = [
   "index.html",
+  "free-invoice-generator-offline.html",
   "pdf-to-jpg-offline.html",
   "merge-pdf-offline.html",
   "split-pdf-offline.html",
@@ -45,6 +47,7 @@ const htmlFiles = [
 
 const toolPages = [
   "index.html",
+  "free-invoice-generator-offline.html",
   "pdf-to-jpg-offline.html",
   "merge-pdf-offline.html",
   "split-pdf-offline.html",
@@ -152,14 +155,18 @@ check("All relative internal links across docs/ HTML files resolve cleanly", () 
   }
 });
 
-// 3d. Verify sitemap.xml contains all 13 live URLs
-check("sitemap.xml contains all 13 live GitHub Pages URLs", () => {
+// 3d. Verify sitemap.xml contains all 14 live URLs
+check("sitemap.xml contains all 14 live GitHub Pages URLs", () => {
   const xml = fs.readFileSync(path.join(docsDir, "sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1]);
-  assert.equal(locs.length, 13, `Expected 13 URLs in sitemap.xml, found ${locs.length}`);
+  assert.equal(locs.length, 14, `Expected 14 URLs in sitemap.xml, found ${locs.length}`);
   for (const url of locs) {
     assert.ok(url.startsWith("https://devbox-zero-ops.github.io/localvault-tools/"), `Unexpected sitemap host: ${url}`);
   }
+  assert.ok(
+    locs.includes("https://devbox-zero-ops.github.io/localvault-tools/free-invoice-generator-offline.html"),
+    "Missing free-invoice-generator-offline.html in sitemap.xml"
+  );
   assert.ok(
     locs.includes("https://devbox-zero-ops.github.io/localvault-tools/pdf-to-jpg-offline.html"),
     "Missing pdf-to-jpg-offline.html in sitemap.xml"
@@ -186,6 +193,43 @@ check("pdf-to-jpg-offline.html includes pinned pdfjs-dist 3.11.174 + worker, JSZ
   assert.ok(proseMatch, "Missing <article class=\"prose\"> guide");
   const words = proseMatch[1].replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
   assert.ok(words >= 450, `Expected >=450 words in prose guide, found ${words}`);
+});
+
+// 3f. Verify free-invoice-generator-offline.html engine, controls, inline JS syntax, 450+ word guide & footer links
+check("free-invoice-generator-offline.html includes pdf-lib 1.17.1, controls, live preview, valid inline JS & 450+ word guide", () => {
+  const html = fs.readFileSync(path.join(docsDir, "free-invoice-generator-offline.html"), "utf8");
+  assert.ok(html.includes('<meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">'), "Missing Monetag meta tag");
+  assert.ok(html.includes("pdf-lib@1.17.1/dist/pdf-lib.min.js"), "Missing pinned pdf-lib 1.17.1 script");
+  assert.ok(html.includes("Load Sample Freelance Invoice"), "Missing Load Sample Freelance Invoice button");
+  assert.ok(html.includes("Save My Business Defaults"), "Missing Save My Business Defaults button");
+  assert.ok(html.includes("Load My Business Defaults"), "Missing Load My Business Defaults button");
+  assert.ok(html.includes("Download Clean PDF Invoice (Zero Watermark)"), "Missing Download Clean PDF Invoice button");
+  assert.ok(html.includes('id="inv-preview-sheet"'), "Missing live invoice preview sheet");
+  assert.ok(html.includes("localStorage"), "Missing localStorage defaults logic");
+  for (const cur of ["USD", "EUR", "GBP", "CAD", "AUD", "JPY"]) {
+    assert.ok(html.includes(`value="${cur}"`), `Missing currency option ${cur}`);
+  }
+
+  const proseMatch = html.match(/<article class="prose">([\s\S]*?)<\/article>/i);
+  assert.ok(proseMatch, 'Missing <article class="prose"> guide');
+  const words = proseMatch[1].replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  assert.ok(words >= 450, `Expected >=450 words in invoice prose guide, found ${words}`);
+
+  // Validate inline JS syntax for all non-JSON-LD, non-src <script> blocks
+  const inlineScripts = [...html.matchAll(/<script(?![^>]*(?:\bsrc=|type="application\/ld\+json"))[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert.ok(inlineScripts.length >= 2, "Expected Monetag + app inline <script> blocks");
+  for (const m of inlineScripts) {
+    new Function(m[1]);
+  }
+
+  // Confirm all HTML pages include footer link to free-invoice-generator-offline.html
+  for (const f of htmlFiles) {
+    const pageHtml = fs.readFileSync(path.join(docsDir, f), "utf8");
+    assert.ok(
+      pageHtml.includes("free-invoice-generator-offline.html"),
+      `Missing internal link to free-invoice-generator-offline.html in docs/${f}`
+    );
+  }
 });
 
 // 4. Test STL ASCII parser, volume/surface math, print estimator & binary compression
