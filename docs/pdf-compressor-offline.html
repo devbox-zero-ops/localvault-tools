@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compress PDF Offline Free — No Upload, 100% Private PDF Size Reducer | LocalVault Tools</title>
+  <meta name="description" content="Compress PDF files and reduce PDF size 100% offline in your browser without uploading to any server. Choose Balanced or Maximum page re-encoding (150/120/96 DPI + Grayscale) or Lossless Structure Cleanup that preserves selectable text." />
+  <link rel="canonical" href="https://devbox-zero-ops.github.io/localvault-tools/pdf-compressor-offline.html" />
+  <meta property="og:title" content="Free Offline PDF Compressor &amp; Size Reducer — Zero Uploads | LocalVault Tools" />
+  <meta property="og:description" content="Shrink sensitive PDFs (passports, tax forms, contracts, resumes) 100% locally in browser memory. Supports DPI/quality re-encoding, grayscale mode, and text-preserving lossless cleanup." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://devbox-zero-ops.github.io/localvault-tools/pdf-compressor-offline.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocalVault Offline PDF Compressor & Size Reducer",
+    "url": "https://devbox-zero-ops.github.io/localvault-tools/pdf-compressor-offline.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free 100% browser-local PDF compressor and size reducer. Shrink PDF documents offline without uploading files using either DPI/JPEG page re-encoding with optional grayscale or text-preserving lossless structure cleanup.",
+    "featureList": [
+      "Compress PDF files 100% locally in browser memory with zero server uploads",
+      "Balanced / Strong page re-encoding mode with 3 DPI presets: Light (150 DPI / 85%), Balanced (120 DPI / 72%), and Maximum (96 DPI / 55%)",
+      "Optional Grayscale conversion toggle for maximum shrinkage on scanned forms and documents",
+      "Lossless Structure Cleanup mode that strips metadata and re-saves with PDF object streams while keeping text selectable",
+      "Live before/after file size comparison with percentage saved badge and 1-click download"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can I compress a PDF offline without uploading it to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drop your PDF into LocalVault's Offline PDF Compressor. All page rendering, grayscale filtering, metadata stripping, and PDF re-assembly run inside your browser tab's local RAM using client-side PDF.js and pdf-lib, so zero bytes ever leave your computer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between Re-encode Pages mode and Lossless Structure Cleanup mode?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Re-encode Pages renders each page at your chosen DPI (150, 120, or 96 DPI) and JPEG quality, producing the biggest file size reduction (often 50% to 85%) on scanned PDFs and image-heavy documents. Lossless Structure Cleanup strips document metadata and compacts PDF object streams without rasterizing pages, keeping all vector fonts and selectable text intact."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which compression preset should I choose for email attachments or upload portals?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start with Balanced (120 DPI / 72%) for contracts, resumes, and application portals with strict 2 MB or 5 MB limits. Choose Light (150 DPI / 85%) when fine charts or small footnotes matter, or Maximum (96 DPI / 55%) with Grayscale enabled for long black-and-white scans."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to compress passports, tax returns, or signed contracts here?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Because LocalVault processes files exclusively in client-side JavaScript memory and never transmits document data over the internet, confidential records stay on your device. You can verify zero uploads in your browser's DevTools Network tab or disconnect Wi-Fi after the page loads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did a tiny text-only PDF stay almost the same size or grow in Re-encode mode?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pure text PDFs that already contain no embedded photos are stored as compact vector instructions, so rasterizing them into JPEG images can make them larger. For text-only documents, switch to Lossless Structure Cleanup mode to strip metadata and compact object streams while preserving selectable text."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>(function(s){s.dataset.zone='12368902',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">LV</span>
+        <span>LocalVault Tools</span>
+      </a>
+      <div class="header-right">
+        <span class="trust-badge">
+          <span class="trust-dot" aria-hidden="true"></span>
+          100% Browser-Local — Zero File Uploads
+        </span>
+        <button id="theme-toggle" class="theme-toggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Offline PDF Compressor &amp; Size Reducer</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Free Offline PDF Compressor &amp; Size Reducer</h1>
+      <p class="hero-sub">
+        Shrink oversized PDFs without uploading a single byte to any cloud server. Re-encode heavy scans and image-rich PDFs at custom DPI and JPEG quality with optional grayscale, or run Lossless Structure Cleanup to strip metadata and compact object streams while keeping text selectable.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">Zero Server Uploads</span>
+        <span class="pill">Re-encode &amp; Lossless Modes</span>
+        <span class="pill">Optional Grayscale Shrink</span>
+        <span class="pill">Live Before/After Savings</span>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="top-banner" aria-label="Advertisement"></div>
+
+    <section class="tool-panel is-active" aria-label="Offline PDF Compressor">
+      <div class="panel-header">
+        <div>
+          <h2>Compress PDF Locally in Browser Memory</h2>
+          <p>Drop any PDF below or click <strong>Load Sample PDF</strong> to test instant client-side compression and see live byte savings.</p>
+        </div>
+        <button id="pdfc-sample-btn" class="btn btn-secondary btn-sm" type="button">Load Sample PDF</button>
+      </div>
+
+      <div id="pdfc-zone" class="dropzone">
+        <input id="pdfc-input" type="file" accept=".pdf,application/pdf" />
+        <div class="dropzone-title">Drop a PDF file here or click to browse</div>
+        <div id="pdfc-drop-hint" class="dropzone-hint">Powered by client-side PDF.js + pdf-lib — your documents never leave your device</div>
+      </div>
+
+      <div class="subtabs" role="tablist" aria-label="Compression Mode" style="margin-top: 18px;">
+        <button class="subtab is-active" role="tab" aria-selected="true" data-pdfc-mode="reencode" type="button">Balanced / Strong (Re-encode Pages)</button>
+        <button class="subtab" role="tab" aria-selected="false" data-pdfc-mode="lossless" type="button">Lossless Structure Cleanup (Text-Preserving)</button>
+      </div>
+
+      <div id="pdfc-reencode-controls" class="controls-grid">
+        <div class="field">
+          <label for="pdfc-preset">Compression Preset (DPI / JPEG Quality)</label>
+          <select id="pdfc-preset">
+            <option value="light">Light — 150 DPI / 85% (Crisp Text &amp; Charts)</option>
+            <option value="balanced" selected>Balanced — 120 DPI / 72% (Best All-Around)</option>
+            <option value="maximum">Maximum — 96 DPI / 55% (Smallest File Size)</option>
+          </select>
+        </div>
+        <div class="field" style="justify-content: center;">
+          <label for="pdfc-grayscale">Color Mode</label>
+          <label style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-input); color: var(--text); font-weight: 500; cursor: pointer;">
+            <input id="pdfc-grayscale" type="checkbox" />
+            <span>Convert pages to Grayscale (extra size reduction)</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="pdfc-lossless-controls" style="display: none; margin: 16px 0; padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-input); font-size: 0.9rem; color: var(--text-muted);">
+        <strong style="color: var(--text);">Lossless Structure Cleanup:</strong> Strips embedded metadata (<code>Title</code>, <code>Author</code>, <code>Subject</code>, <code>Creator</code>, <code>Producer</code>, <code>Keywords</code>) and re-saves the PDF using <code>pdf-lib</code> compressed object streams (<code>useObjectStreams: true</code>) without rasterizing pages—preserving 100% crisp vector fonts, hyperlinks, and selectable text.
+      </div>
+
+      <div id="pdfc-metrics" class="metrics-grid" style="display: none;">
+        <div class="metric-card">
+          <div class="metric-label">Document</div>
+          <div id="pdfc-val-doc" class="metric-value" style="font-size: 0.96rem; word-break: break-word;">—</div>
+          <div id="pdfc-val-pages" class="file-sub">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Original Size</div>
+          <div id="pdfc-val-orig" class="metric-value">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Compressed Size</div>
+          <div id="pdfc-val-comp" class="metric-value">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Space Saved</div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span id="pdfc-val-saved" class="metric-value">—</span>
+            <span id="pdfc-saved-badge" class="badge badge-info" style="display: none;">0% Saved</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="pdfc-compress-btn" class="btn btn-primary" type="button" disabled>Compress PDF Locally</button>
+        <button id="pdfc-download-btn" class="btn btn-secondary" type="button" disabled>Download Compressed PDF</button>
+        <button id="pdfc-clear-btn" class="btn btn-secondary" type="button" disabled>Clear</button>
+      </div>
+
+      <div id="pdfc-progress-wrap" class="progress-wrap" aria-live="polite">
+        <div class="progress-meta">
+          <span id="pdfc-progress-label">Compressing page 0 of 0...</span>
+          <span id="pdfc-progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="pdfc-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="pdfc-status" class="status-msg" role="status"></div>
+    </section>
+
+    <div class="ad-slot" data-slot="mid-native" aria-label="Advertisement"></div>
+
+    <article class="prose">
+      <h2>Why Compress Sensitive PDFs Offline Instead of Uploading to Cloud Tools?</h2>
+      <p>
+        Almost everyone hits a strict file-size cap at the worst possible time: a visa or passport renewal portal that rejects files over 2 MB, a job application system that limits resumes and portfolios to 5 MB, an accounting platform that blocks scanned tax returns, or an email server that bounces a 28 MB signed lease agreement. The fastest reflex is searching for an online PDF compressor—yet almost every mainstream web tool uploads your entire file to a remote cloud server before returning a smaller download link.
+      </p>
+      <p>
+        When your PDF contains passport scans, Social Security or national ID numbers, W-2 and 1099 tax filings, bank statements, medical records, NDAs, or unannounced client contracts, uploading it to an unfamiliar third-party server creates an unnecessary privacy exposure. Even services promising automatic deletion still transmit and temporarily store sensitive records on external infrastructure outside your control. LocalVault's <strong>offline PDF compressor</strong> eliminates that risk completely: both page rasterization (via Mozilla's <code>PDF.js</code>) and PDF reconstruction (via <code>pdf-lib</code>) execute strictly inside your browser's local RAM. Zero bytes are uploaded, no account is required, and no watermarks are ever added.
+      </p>
+
+      <h2>Choosing Between Page Re-Encoding and Lossless Structure Cleanup</h2>
+      <p>
+        Not all oversized PDFs are bloated for the same reason. Scanned documents, phone photos converted to PDF, and slide decks with uncompressed PNG graphics are huge because of raw image pixel data, whereas digital invoices, resumes, and exported reports often carry redundant metadata and uncompressed internal object tables. LocalVault gives you two dedicated local engines so you can match the method to your file:
+      </p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Compression Mode / Preset</th>
+              <th>How It Works</th>
+              <th>Best For</th>
+              <th>Selectable Text</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Light — 150 DPI / 85%</strong></td>
+              <td>Re-encodes pages as high-clarity JPEG and packs with object streams</td>
+              <td>Portfolios, color brochures, detailed tables, and high-legibility scans</td>
+              <td>Rasterized</td>
+            </tr>
+            <tr>
+              <td><strong>Balanced — 120 DPI / 72%</strong></td>
+              <td>Re-encodes pages at crisp web/email resolution with compact JPEG</td>
+              <td>Scanned contracts, receipts, tax packets, and 2–5 MB upload portals</td>
+              <td>Rasterized</td>
+            </tr>
+            <tr>
+              <td><strong>Maximum — 96 DPI / 55%</strong></td>
+              <td>Aggressive pixel downsampling + strong JPEG compression</td>
+              <td>Long multi-page scans, archiving, and strict attachment limits</td>
+              <td>Rasterized</td>
+            </tr>
+            <tr>
+              <td><strong>Lossless Structure Cleanup</strong></td>
+              <td>Strips Title/Author/Creator/Producer/Keywords &amp; enables PDF object streams</td>
+              <td>Text resumes, digital invoices, legal drafts, and ATS-friendly PDFs</td>
+              <td>100% Preserved</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Practical Tips for Maximum PDF Size Reduction</h2>
+      <ul>
+        <li><strong>Enable Grayscale for black-and-white paperwork:</strong> Signed contracts, tax forms, receipts, and government paperwork rarely need full RGB color. Toggling <strong>Convert pages to Grayscale</strong> before compressing typically cuts an additional 15% to 35% off the final JPEG payload while keeping dark ink crisp against a clean white page.</li>
+        <li><strong>Keep resumes ATS-friendly with Lossless mode:</strong> Applicant Tracking Systems (ATS) parse selectable text directly from your PDF. Use <em>Lossless Structure Cleanup</em> for text resumes so recruiters and hiring software can still highlight and index every keyword while stripping private author/software metadata.</li>
+        <li><strong>Verify zero uploads yourself:</strong> Open your browser's Developer Tools (<code>F12</code> &rarr; <em>Network</em> tab) or disconnect from Wi-Fi after this page finishes loading. Click <em>Load Sample PDF</em> or drop your own document—you will see instant local compression with zero outbound file requests.</li>
+      </ul>
+    </article>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How can I compress a PDF offline without uploading it to a server?</summary>
+          <p>Drop your PDF into the workspace above. All page rendering, optional grayscale conversion, metadata stripping, and PDF re-assembly run inside your browser tab's local memory using client-side PDF.js and pdf-lib, so zero bytes ever leave your computer.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the difference between Re-encode Pages mode and Lossless Structure Cleanup mode?</summary>
+          <p><strong>Re-encode Pages</strong> renders each page at your chosen DPI (150, 120, or 96 DPI) and JPEG quality, delivering the largest size reduction (often 50%–85%) on scanned PDFs and image-heavy files. <strong>Lossless Structure Cleanup</strong> removes metadata and compacts PDF object streams without rasterizing pages, preserving vector fonts and selectable text.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which compression preset should I choose for email attachments or upload portals?</summary>
+          <p>Start with <strong>Balanced (120 DPI / 72%)</strong> for contracts, forms, and portals with 2 MB or 5 MB limits. Choose <strong>Light (150 DPI / 85%)</strong> for color charts or fine print, or <strong>Maximum (96 DPI / 55%)</strong> with Grayscale checked for long black-and-white scans.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is it safe to compress passports, tax returns, or signed contracts here?</summary>
+          <p>Yes. Every step runs in client-side JavaScript memory with zero network uploads. You can verify this anytime in your browser's DevTools Network tab or by turning off Wi-Fi after loading the page.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why did a tiny text-only PDF stay almost the same size or grow in Re-encode mode?</summary>
+          <p>Pure vector text PDFs without embedded photos are already compact, so turning vector glyphs into JPEG bitmaps can increase byte size. For text-only PDFs, switch to <strong>Lossless Structure Cleanup</strong> mode to strip metadata and compact object streams cleanly.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>More Private Browser-Local PDF &amp; Image Tools</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Merge PDFs Offline</h3>
+          <p>Combine multiple confidential contracts, receipts, or tax forms in custom order directly inside browser RAM.</p>
+          <a class="guide-card-link" href="merge-pdf-offline.html">Open PDF Merger &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Offline PDF Splitter</h3>
+          <p>Extract specific page ranges (<code>1-3, 5</code>), remove sensitive pages, or burst every page into a ZIP.</p>
+          <a class="guide-card-link" href="split-pdf-offline.html">Open PDF Splitter &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Offline PDF to JPG Converter</h3>
+          <p>Render PDF pages locally to crisp JPG, PNG, or WebP images at up to 216 DPI with 1-click ZIP download.</p>
+          <a class="guide-card-link" href="pdf-to-jpg-offline.html">Open PDF to JPG Converter &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="footer-banner" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; 2026 LocalVault Tools. 100% client-side utilities.</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">All Tools</a>
+        <a href="pdf-compressor-offline.html">Compress PDF Offline</a>
+        <a href="qr-code-generator-offline.html">Offline QR Code Generator</a>
+        <a href="svg-to-png-offline.html">SVG to PNG &amp; Favicon</a>
+        <a href="free-invoice-generator-offline.html">Offline Invoice Generator</a>
+        <a href="pdf-to-jpg-offline.html">PDF to JPG Offline</a>
+        <a href="merge-pdf-offline.html">Merge PDF Offline</a>
+        <a href="split-pdf-offline.html">Split PDF Offline</a>
+        <a href="images-to-pdf-private.html">Images to PDF</a>
+        <a href="batch-image-compressor.html">Batch Image Compressor</a>
+        <a href="remove-exif-metadata-offline.html">Remove EXIF Metadata</a>
+        <a href="stl-analyzer-compressor.html">STL Analyzer</a>
+        <a href="guides/merge-pdf-offline-no-upload.html">Offline PDF Guide</a>
+        <a href="guides/batch-compress-images-to-webp-zip.html">WebP Batch Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ads-config.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const PDFJS_WORKER_SRC = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+
+      const PRESETS = {
+        light: { dpi: 150, quality: 0.85, label: "Light (150 DPI / 85%)" },
+        balanced: { dpi: 120, quality: 0.72, label: "Balanced (120 DPI / 72%)" },
+        maximum: { dpi: 96, quality: 0.55, label: "Maximum (96 DPI / 55%)" }
+      };
+
+      const zoneEl = document.getElementById("pdfc-zone");
+      const inputEl = document.getElementById("pdfc-input");
+      const dropHint = document.getElementById("pdfc-drop-hint");
+      const sampleBtn = document.getElementById("pdfc-sample-btn");
+      const modeTabs = [...document.querySelectorAll("[data-pdfc-mode]")];
+      const reencodeControls = document.getElementById("pdfc-reencode-controls");
+      const losslessControls = document.getElementById("pdfc-lossless-controls");
+      const presetSel = document.getElementById("pdfc-preset");
+      const grayscaleChk = document.getElementById("pdfc-grayscale");
+      const metricsWrap = document.getElementById("pdfc-metrics");
+      const valDoc = document.getElementById("pdfc-val-doc");
+      const valPages = document.getElementById("pdfc-val-pages");
+      const valOrig = document.getElementById("pdfc-val-orig");
+      const valComp = document.getElementById("pdfc-val-comp");
+      const valSaved = document.getElementById("pdfc-val-saved");
+      const savedBadge = document.getElementById("pdfc-saved-badge");
+      const compressBtn = document.getElementById("pdfc-compress-btn");
+      const downloadBtn = document.getElementById("pdfc-download-btn");
+      const clearBtn = document.getElementById("pdfc-clear-btn");
+      const progressWrap = document.getElementById("pdfc-progress-wrap");
+      const progressLabel = document.getElementById("pdfc-progress-label");
+      const progressPct = document.getElementById("pdfc-progress-pct");
+      const progressFill = document.getElementById("pdfc-progress-fill");
+      const statusEl = document.getElementById("pdfc-status");
+
+      let activeMode = "reencode";
+      let sourceBytes = null;
+      let sourceName = "";
+      let sourcePageCount = 0;
+      let compressedBlob = null;
+      let compressedFilename = "";
+      let isWorking = false;
+
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_SRC;
+      }
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes < 0) return "0 B";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function stripExt(name) {
+        return name.replace(/\.[^.]+$/, "");
+      }
+
+      function setStatus(msg, type) {
+        if (!msg) {
+          statusEl.className = "status-msg";
+          statusEl.textContent = "";
+          return;
+        }
+        statusEl.className = `status-msg is-visible is-${type || "info"}`;
+        statusEl.textContent = msg;
+      }
+
+      function setProgress(current, total, label) {
+        if (!total) {
+          progressWrap.classList.remove("is-visible");
+          progressFill.style.width = "0%";
+          progressPct.textContent = "0%";
+          return;
+        }
+        const pct = Math.min(100, Math.round((current / total) * 100));
+        progressWrap.classList.add("is-visible");
+        progressLabel.textContent = label || `Processing page ${current} of ${total}...`;
+        progressPct.textContent = `${pct}%`;
+        progressFill.style.width = `${pct}%`;
+      }
+
+      function setBusy(busy) {
+        isWorking = busy;
+        const hasSrc = Boolean(sourceBytes);
+        compressBtn.disabled = busy || !hasSrc;
+        clearBtn.disabled = busy || !hasSrc;
+        sampleBtn.disabled = busy;
+        downloadBtn.disabled = busy || !compressedBlob;
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function canvasToJpegBytes(canvas, quality) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob(
+            async (blob) => {
+              if (!blob) {
+                reject(new Error("Browser failed to encode JPEG image."));
+                return;
+              }
+              try {
+                const buf = await blob.arrayBuffer();
+                resolve(new Uint8Array(buf));
+              } catch (err) {
+                reject(err);
+              }
+            },
+            "image/jpeg",
+            quality
+          );
+        });
+      }
+
+      function applyGrayscale(ctx, width, height) {
+        const imgData = ctx.getImageData(0, 0, width, height);
+        const data = imgData.data;
+        for (let i = 0; i < data.length; i += 4) {
+          const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+          data[i] = lum;
+          data[i + 1] = lum;
+          data[i + 2] = lum;
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      function stripPdfMetadata(pdfDoc) {
+        pdfDoc.setTitle("");
+        pdfDoc.setAuthor("");
+        pdfDoc.setSubject("");
+        pdfDoc.setKeywords([]);
+        pdfDoc.setProducer("");
+        pdfDoc.setCreator("");
+      }
+
+      function resetOutputMetrics() {
+        compressedBlob = null;
+        compressedFilename = "";
+        valComp.textContent = "—";
+        valSaved.textContent = "—";
+        savedBadge.style.display = "none";
+        downloadBtn.disabled = true;
+      }
+
+      function updateSavingsDisplay(origSize, compSize) {
+        valOrig.textContent = formatBytes(origSize);
+        valComp.textContent = formatBytes(compSize);
+        const diff = origSize - compSize;
+        const pct = origSize > 0 ? (diff / origSize) * 100 : 0;
+
+        savedBadge.style.display = "inline-flex";
+        if (diff > 0) {
+          valSaved.textContent = `${formatBytes(diff)}`;
+          savedBadge.className = "badge badge-success";
+          savedBadge.textContent = `${pct.toFixed(1)}% Saved`;
+        } else if (diff === 0) {
+          valSaved.textContent = "0 B";
+          savedBadge.className = "badge badge-info";
+          savedBadge.textContent = "0% Change";
+        } else {
+          valSaved.textContent = `+${formatBytes(Math.abs(diff))}`;
+          savedBadge.className = "badge badge-warning";
+          savedBadge.textContent = `+${Math.abs(pct).toFixed(1)}% Larger`;
+        }
+      }
+
+      function setMode(mode) {
+        activeMode = mode === "lossless" ? "lossless" : "reencode";
+        for (const tab of modeTabs) {
+          const isMatch = tab.dataset.pdfcMode === activeMode;
+          tab.classList.toggle("is-active", isMatch);
+          tab.setAttribute("aria-selected", isMatch ? "true" : "false");
+        }
+        reencodeControls.style.display = activeMode === "reencode" ? "grid" : "none";
+        losslessControls.style.display = activeMode === "lossless" ? "block" : "none";
+      }
+
+      for (const tab of modeTabs) {
+        tab.addEventListener("click", () => {
+          if (isWorking) return;
+          setMode(tab.dataset.pdfcMode);
+        });
+      }
+
+      async function loadSourcePdf(bytes, name, autoCompress) {
+        if (!window.PDFLib) {
+          setStatus("pdf-lib failed to load. Check your connection to jsDelivr.", "error");
+          return;
+        }
+        resetOutputMetrics();
+        setProgress(0, 0);
+        setStatus(`Inspecting "${name}" locally in browser memory...`, "info");
+
+        try {
+          const copy = new Uint8Array(bytes.slice ? bytes.slice(0) : bytes);
+          const inspected = await window.PDFLib.PDFDocument.load(copy, { ignoreEncryption: true });
+          sourceBytes = copy;
+          sourceName = name;
+          sourcePageCount = inspected.getPageCount();
+
+          valDoc.textContent = sourceName;
+          valPages.textContent = `${sourcePageCount} page${sourcePageCount === 1 ? "" : "s"}`;
+          valOrig.textContent = formatBytes(sourceBytes.byteLength);
+          metricsWrap.style.display = "grid";
+          dropHint.textContent = `Loaded "${sourceName}" (${sourcePageCount} pages, ${formatBytes(sourceBytes.byteLength)}) — drop another PDF to replace`;
+          setBusy(false);
+
+          if (autoCompress) {
+            await runCompression();
+          } else {
+            setStatus(`Loaded "${sourceName}" (${sourcePageCount} pages, ${formatBytes(sourceBytes.byteLength)}). Choose a mode and click "Compress PDF Locally".`, "success");
+          }
+        } catch (err) {
+          sourceBytes = null;
+          sourceName = "";
+          sourcePageCount = 0;
+          setBusy(false);
+          setStatus(`Could not read PDF: ${err.message}`, "error");
+        }
+      }
+
+      async function compressReencode() {
+        if (!window.pdfjsLib || !window.PDFLib) {
+          throw new Error("PDF.js or pdf-lib failed to load. Check your connection to jsDelivr.");
+        }
+        if (window.pdfjsLib.GlobalWorkerOptions) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_SRC;
+        }
+
+        const preset = PRESETS[presetSel.value] || PRESETS.balanced;
+        const useGrayscale = Boolean(grayscaleChk.checked);
+        const renderScale = preset.dpi / 72;
+
+        const loadingTask = window.pdfjsLib.getDocument({ data: sourceBytes.slice(0) });
+        const pdfJsDoc = await loadingTask.promise;
+        const total = pdfJsDoc.numPages;
+        const outDoc = await window.PDFLib.PDFDocument.create();
+
+        try {
+          for (let pageNum = 1; pageNum <= total; pageNum++) {
+            setProgress(pageNum - 1, total, `Re-encoding page ${pageNum} of ${total} (${preset.dpi} DPI${useGrayscale ? ", Grayscale" : ""})...`);
+
+            const page = await pdfJsDoc.getPage(pageNum);
+            const baseViewport = page.getViewport({ scale: 1 });
+            const renderViewport = page.getViewport({ scale: renderScale });
+
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.floor(renderViewport.width));
+            canvas.height = Math.max(1, Math.floor(renderViewport.height));
+
+            const ctx = canvas.getContext("2d", { alpha: false, willReadFrequently: useGrayscale });
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
+            if (useGrayscale) {
+              applyGrayscale(ctx, canvas.width, canvas.height);
+            }
+
+            const jpgBytes = await canvasToJpegBytes(canvas, preset.quality);
+            const embeddedJpg = await outDoc.embedJpg(jpgBytes);
+            const outPage = outDoc.addPage([baseViewport.width, baseViewport.height]);
+            outPage.drawImage(embeddedJpg, {
+              x: 0,
+              y: 0,
+              width: baseViewport.width,
+              height: baseViewport.height
+            });
+
+            canvas.width = 0;
+            canvas.height = 0;
+            if (typeof page.cleanup === "function") page.cleanup();
+
+            setProgress(pageNum, total, `Re-encoded ${pageNum} of ${total} page${total === 1 ? "" : "s"}`);
+          }
+        } finally {
+          if (pdfJsDoc && typeof pdfJsDoc.destroy === "function") {
+            await pdfJsDoc.destroy();
+          }
+        }
+
+        stripPdfMetadata(outDoc);
+        const savedBytes = await outDoc.save({ useObjectStreams: true });
+        return {
+          bytes: savedBytes,
+          summary: `${preset.label}${useGrayscale ? " + Grayscale" : ""}`
+        };
+      }
+
+      async function compressLossless() {
+        if (!window.PDFLib) {
+          throw new Error("pdf-lib failed to load. Check your connection to jsDelivr.");
+        }
+        setProgress(1, 2, "Stripping metadata and compacting PDF object streams...");
+        const doc = await window.PDFLib.PDFDocument.load(sourceBytes.slice(0), { ignoreEncryption: true });
+        stripPdfMetadata(doc);
+        const savedBytes = await doc.save({ useObjectStreams: true });
+        setProgress(2, 2, "Lossless cleanup complete");
+        return {
+          bytes: savedBytes,
+          summary: "Lossless Structure Cleanup (Text-Preserving)"
+        };
+      }
+
+      async function runCompression() {
+        if (!sourceBytes || isWorking) return;
+        resetOutputMetrics();
+        setBusy(true);
+        setProgress(0, sourcePageCount || 1, "Starting local PDF compression...");
+        setStatus("Compressing PDF locally in browser memory...", "info");
+
+        try {
+          const result = activeMode === "lossless"
+            ? await compressLossless()
+            : await compressReencode();
+
+          const origSize = sourceBytes.byteLength;
+          const compSize = result.bytes.byteLength;
+          compressedBlob = new Blob([result.bytes], { type: "application/pdf" });
+          const suffix = activeMode === "lossless" ? "cleaned" : "compressed";
+          compressedFilename = `${stripExt(sourceName || "document")}-${suffix}.pdf`;
+
+          updateSavingsDisplay(origSize, compSize);
+
+          const diff = origSize - compSize;
+          const pct = origSize > 0 ? ((diff / origSize) * 100).toFixed(1) : "0.0";
+          if (diff > 0) {
+            setStatus(
+              `Done (${result.summary}): ${formatBytes(origSize)} -> ${formatBytes(compSize)} (${pct}% saved). Click "Download Compressed PDF" to save locally.`,
+              "success"
+            );
+          } else {
+            setStatus(
+              `Finished (${result.summary}): ${formatBytes(origSize)} -> ${formatBytes(compSize)}. This PDF is already tightly packed—try a lower DPI preset, Grayscale, or Lossless Structure Cleanup.`,
+              "info"
+            );
+          }
+        } catch (err) {
+          setStatus(`Compression failed: ${err.message}`, "error");
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function createCanvasPngBytes(drawFn, width, height) {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        drawFn(ctx, width, height);
+        const blob = await new Promise((resolve, reject) => {
+          canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Canvas PNG encoding failed"))), "image/png");
+        });
+        canvas.width = 0;
+        canvas.height = 0;
+        return new Uint8Array(await blob.arrayBuffer());
+      }
+
+      async function buildSamplePdf() {
+        if (!window.PDFLib) {
+          throw new Error("pdf-lib failed to load. Check your connection to jsDelivr.");
+        }
+        const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
+        const doc = await PDFDocument.create();
+        doc.setTitle("LocalVault Sample Multi-Page Scan Report (Uncompressed)");
+        doc.setAuthor("LocalVault Document Pipeline — Internal Metadata Example");
+        doc.setSubject("Sample high-resolution embedded graphics for offline PDF size reduction testing");
+        doc.setCreator("LocalVault Client-Side Sample Builder");
+        doc.setProducer("LocalVault Uncompressed PDF Fixture");
+        doc.setKeywords(["sample", "compression", "offline", "privacy", "metadata-strip"]);
+
+        const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
+        const fontReg = await doc.embedFont(StandardFonts.Helvetica);
+
+        // Build rich high-res PNG raster blocks so compression shows dramatic real savings
+        const heroPngBytes = await createCanvasPngBytes((ctx, w, h) => {
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, "#0f172a");
+          grad.addColorStop(0.5, "#0369a1");
+          grad.addColorStop(1, "#0ea5e9");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          for (let i = 0; i < 180; i++) {
+            ctx.fillStyle = `rgba(255,255,255,${(i % 7) * 0.025 + 0.03})`;
+            ctx.beginPath();
+            ctx.arc((i * 73) % w, (i * 47) % h, 14 + (i % 40), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 44px sans-serif";
+          ctx.fillText("CONFIDENTIAL SCANNED REPORT", 48, 120);
+          ctx.font = "24px sans-serif";
+          ctx.fillStyle = "#bae6fd";
+          ctx.fillText("High-resolution embedded PNG raster (ideal test for offline PDF compression)", 48, 170);
+        }, 1200, 520);
+
+        const chartPngBytes = await createCanvasPngBytes((ctx, w, h) => {
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillRect(0, 0, w, h);
+          const bars = [
+            { label: "Q1", val: 0.62, color: "#0284c7" },
+            { label: "Q2", val: 0.78, color: "#0ea5e9" },
+            { label: "Q3", val: 0.71, color: "#38bdf8" },
+            { label: "Q4", val: 0.92, color: "#16a34a" }
+          ];
+          bars.forEach((b, idx) => {
+            const x = 90 + idx * 260;
+            const bh = Math.round(b.val * 340);
+            const y = h - 80 - bh;
+            const g = ctx.createLinearGradient(x, y, x, y + bh);
+            g.addColorStop(0, b.color);
+            g.addColorStop(1, "#0f172a");
+            ctx.fillStyle = g;
+            ctx.fillRect(x, y, 160, bh);
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 28px sans-serif";
+            ctx.fillText(b.label, x + 58, h - 32);
+          });
+          // Subtle scan grain texture
+          for (let i = 0; i < 2400; i++) {
+            ctx.fillStyle = `rgba(15,23,42,${(i % 5) * 0.015})`;
+            ctx.fillRect((i * 97) % w, (i * 53) % h, 2, 2);
+          }
+        }, 1200, 540);
+
+        const heroImg = await doc.embedPng(heroPngBytes);
+        const chartImg = await doc.embedPng(chartPngBytes);
+
+        // Page 1
+        const p1 = doc.addPage([595, 842]);
+        p1.drawImage(heroImg, { x: 40, y: 560, width: 515, height: 223 });
+        p1.drawText("Offline PDF Compression Benchmark (Page 1 of 2)", { x: 40, y: 520, size: 16, font: fontBold, color: rgb(0.08, 0.14, 0.25) });
+        p1.drawText("This sample multi-page PDF contains uncompressed PNG graphics and verbose document metadata.", { x: 40, y: 492, size: 11, font: fontReg, color: rgb(0.25, 0.33, 0.45) });
+        p1.drawText("Compare Balanced / Maximum Re-encode mode against Lossless Structure Cleanup locally.", { x: 40, y: 472, size: 11, font: fontReg, color: rgb(0.25, 0.33, 0.45) });
+        p1.drawImage(chartImg, { x: 40, y: 180, width: 515, height: 232 });
+        p1.drawText("LocalVault Tools · 100% Browser-Local Sample PDF · Page 1", { x: 40, y: 42, size: 10, font: fontReg, color: rgb(0.45, 0.52, 0.62) });
+
+        // Page 2
+        const p2 = doc.addPage([595, 842]);
+        p2.drawText("Quarterly Financial & Attachment Appendix (Page 2 of 2)", { x: 40, y: 782, size: 16, font: fontBold, color: rgb(0.08, 0.14, 0.25) });
+        p2.drawText("Typical oversized PDFs combine multi-page scans, high-DPI screenshots, and embedded logos.", { x: 40, y: 754, size: 11, font: fontReg, color: rgb(0.25, 0.33, 0.45) });
+        p2.drawImage(chartImg, { x: 40, y: 480, width: 515, height: 232 });
+        p2.drawImage(heroImg, { x: 40, y: 210, width: 515, height: 223 });
+        p2.drawText("LocalVault Tools · 100% Browser-Local Sample PDF · Page 2", { x: 40, y: 42, size: 10, font: fontReg, color: rgb(0.45, 0.52, 0.62) });
+
+        return await doc.save({ useObjectStreams: false });
+      }
+
+      sampleBtn.addEventListener("click", async () => {
+        if (isWorking) return;
+        setStatus("Generating sample 2-page PDF in browser memory...", "info");
+        try {
+          const bytes = await buildSamplePdf();
+          await loadSourcePdf(bytes, "localvault-sample-report.pdf", true);
+        } catch (err) {
+          setStatus(`Could not build sample PDF: ${err.message}`, "error");
+        }
+      });
+
+      ["dragenter", "dragover"].forEach((evt) => {
+        zoneEl.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zoneEl.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        zoneEl.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zoneEl.classList.remove("is-dragover");
+        });
+      });
+      zoneEl.addEventListener("drop", async (e) => {
+        if (e.dataTransfer && e.dataTransfer.files.length) {
+          const file = e.dataTransfer.files[0];
+          const bytes = await file.arrayBuffer();
+          loadSourcePdf(bytes, file.name, false);
+        }
+      });
+
+      inputEl.addEventListener("change", async () => {
+        if (inputEl.files && inputEl.files.length) {
+          const file = inputEl.files[0];
+          const bytes = await file.arrayBuffer();
+          loadSourcePdf(bytes, file.name, false);
+        }
+        inputEl.value = "";
+      });
+
+      compressBtn.addEventListener("click", runCompression);
+
+      downloadBtn.addEventListener("click", () => {
+        if (!compressedBlob || isWorking) return;
+        downloadBlob(compressedBlob, compressedFilename || "compressed.pdf");
+      });
+
+      clearBtn.addEventListener("click", () => {
+        if (isWorking) return;
+        sourceBytes = null;
+        sourceName = "";
+        sourcePageCount = 0;
+        resetOutputMetrics();
+        metricsWrap.style.display = "none";
+        dropHint.textContent = "Powered by client-side PDF.js + pdf-lib — your documents never leave your device";
+        setProgress(0, 0);
+        setStatus("");
+        setBusy(false);
+      });
+    });
+  </script>
+</body>
+</html>

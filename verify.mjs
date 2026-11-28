@@ -25,6 +25,7 @@ const guideFiles = [
 ];
 
 const newUtilityPages = [
+  "pdf-compressor-offline.html",
   "qr-code-generator-offline.html",
   "svg-to-png-offline.html",
   "free-invoice-generator-offline.html",
@@ -35,6 +36,7 @@ const newUtilityPages = [
 
 const htmlFiles = [
   "index.html",
+  "pdf-compressor-offline.html",
   "qr-code-generator-offline.html",
   "svg-to-png-offline.html",
   "free-invoice-generator-offline.html",
@@ -52,6 +54,7 @@ const htmlFiles = [
 
 const toolPages = [
   "index.html",
+  "pdf-compressor-offline.html",
   "qr-code-generator-offline.html",
   "svg-to-png-offline.html",
   "free-invoice-generator-offline.html",
@@ -164,14 +167,18 @@ check("All relative internal links across docs/ HTML files resolve cleanly", () 
   }
 });
 
-// 3d. Verify sitemap.xml contains all 16 live URLs
-check("sitemap.xml contains all 16 live GitHub Pages URLs", () => {
+// 3d. Verify sitemap.xml contains all 17 live URLs
+check("sitemap.xml contains all 17 live GitHub Pages URLs", () => {
   const xml = fs.readFileSync(path.join(docsDir, "sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1]);
-  assert.equal(locs.length, 16, `Expected 16 URLs in sitemap.xml, found ${locs.length}`);
+  assert.equal(locs.length, 17, `Expected 17 URLs in sitemap.xml, found ${locs.length}`);
   for (const url of locs) {
     assert.ok(url.startsWith("https://devbox-zero-ops.github.io/localvault-tools/"), `Unexpected sitemap host: ${url}`);
   }
+  assert.ok(
+    locs.includes("https://devbox-zero-ops.github.io/localvault-tools/pdf-compressor-offline.html"),
+    "Missing pdf-compressor-offline.html in sitemap.xml"
+  );
   assert.ok(
     locs.includes("https://devbox-zero-ops.github.io/localvault-tools/qr-code-generator-offline.html"),
     "Missing qr-code-generator-offline.html in sitemap.xml"
@@ -320,12 +327,51 @@ check("qr-code-generator-offline.html includes offline QR engine, 4 modes, contr
     new Function(m[1]);
   }
 
-  // Confirm all 16 HTML pages include internal link to qr-code-generator-offline.html
+  // Confirm all 17 HTML pages include internal link to qr-code-generator-offline.html
   for (const f of htmlFiles) {
     const pageHtml = fs.readFileSync(path.join(docsDir, f), "utf8");
     assert.ok(
       pageHtml.includes("qr-code-generator-offline.html"),
       `Missing internal link to qr-code-generator-offline.html in docs/${f}`
+    );
+  }
+});
+
+// 3i. Verify pdf-compressor-offline.html engine, 2 modes, presets, grayscale, sample PDF, inline JS syntax, 450+ word guide & site-wide links
+check("pdf-compressor-offline.html includes PDF.js + pdf-lib, 2 modes, presets, grayscale, sample PDF, valid inline JS, 450+ word guide & site-wide links", () => {
+  const html = fs.readFileSync(path.join(docsDir, "pdf-compressor-offline.html"), "utf8");
+  assert.ok(html.includes('<meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">'), "Missing Monetag meta tag");
+  assert.ok(html.includes("pdfjs-dist@3.11.174/build/pdf.min.js"), "Missing pinned pdfjs-dist 3.11.174 script");
+  assert.ok(html.includes("pdfjs-dist@3.11.174/build/pdf.worker.min.js"), "Missing matching pdf.worker.min.js");
+  assert.ok(html.includes("pdf-lib@1.17.1/dist/pdf-lib.min.js"), "Missing pinned pdf-lib 1.17.1 script");
+  assert.ok(html.includes('data-pdfc-mode="reencode"'), "Missing reencode mode tab");
+  assert.ok(html.includes('data-pdfc-mode="lossless"'), "Missing lossless mode tab");
+  assert.ok(html.includes("useObjectStreams: true"), "Missing pdf-lib useObjectStreams: true option");
+  for (const preset of ["light", "balanced", "maximum"]) {
+    assert.ok(html.includes(`value="${preset}"`), `Missing compression preset option ${preset}`);
+  }
+  assert.ok(html.includes('id="pdfc-grayscale"'), "Missing grayscale toggle");
+  assert.ok(html.includes("Load Sample PDF"), "Missing Load Sample PDF button");
+  assert.ok(html.includes("Download Compressed PDF"), "Missing Download Compressed PDF button");
+  assert.ok(html.includes('id="pdfc-saved-badge"'), "Missing % Saved badge");
+
+  const proseMatch = html.match(/<article class="prose">([\s\S]*?)<\/article>/i);
+  assert.ok(proseMatch, 'Missing <article class="prose"> guide');
+  const words = proseMatch[1].replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  assert.ok(words >= 450, `Expected >=450 words in PDF compressor prose guide, found ${words}`);
+
+  const inlineScripts = [...html.matchAll(/<script(?![^>]*(?:\bsrc=|type="application\/ld\+json"))[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert.ok(inlineScripts.length >= 2, "Expected Monetag + app inline <script> blocks");
+  for (const m of inlineScripts) {
+    new Function(m[1]);
+  }
+
+  // Confirm all 17 HTML pages include internal link to pdf-compressor-offline.html
+  for (const f of htmlFiles) {
+    const pageHtml = fs.readFileSync(path.join(docsDir, f), "utf8");
+    assert.ok(
+      pageHtml.includes("pdf-compressor-offline.html"),
+      `Missing internal link to pdf-compressor-offline.html in docs/${f}`
     );
   }
 });
