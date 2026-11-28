@@ -24,6 +24,7 @@ const guideFiles = [
 ];
 
 const newUtilityPages = [
+  "svg-to-png-offline.html",
   "free-invoice-generator-offline.html",
   "pdf-to-jpg-offline.html",
   "remove-exif-metadata-offline.html",
@@ -32,6 +33,7 @@ const newUtilityPages = [
 
 const htmlFiles = [
   "index.html",
+  "svg-to-png-offline.html",
   "free-invoice-generator-offline.html",
   "pdf-to-jpg-offline.html",
   "merge-pdf-offline.html",
@@ -47,6 +49,7 @@ const htmlFiles = [
 
 const toolPages = [
   "index.html",
+  "svg-to-png-offline.html",
   "free-invoice-generator-offline.html",
   "pdf-to-jpg-offline.html",
   "merge-pdf-offline.html",
@@ -155,14 +158,18 @@ check("All relative internal links across docs/ HTML files resolve cleanly", () 
   }
 });
 
-// 3d. Verify sitemap.xml contains all 14 live URLs
-check("sitemap.xml contains all 14 live GitHub Pages URLs", () => {
+// 3d. Verify sitemap.xml contains all 15 live URLs
+check("sitemap.xml contains all 15 live GitHub Pages URLs", () => {
   const xml = fs.readFileSync(path.join(docsDir, "sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1]);
-  assert.equal(locs.length, 14, `Expected 14 URLs in sitemap.xml, found ${locs.length}`);
+  assert.equal(locs.length, 15, `Expected 15 URLs in sitemap.xml, found ${locs.length}`);
   for (const url of locs) {
     assert.ok(url.startsWith("https://devbox-zero-ops.github.io/localvault-tools/"), `Unexpected sitemap host: ${url}`);
   }
+  assert.ok(
+    locs.includes("https://devbox-zero-ops.github.io/localvault-tools/svg-to-png-offline.html"),
+    "Missing svg-to-png-offline.html in sitemap.xml"
+  );
   assert.ok(
     locs.includes("https://devbox-zero-ops.github.io/localvault-tools/free-invoice-generator-offline.html"),
     "Missing free-invoice-generator-offline.html in sitemap.xml"
@@ -228,6 +235,45 @@ check("free-invoice-generator-offline.html includes pdf-lib 1.17.1, controls, li
     assert.ok(
       pageHtml.includes("free-invoice-generator-offline.html"),
       `Missing internal link to free-invoice-generator-offline.html in docs/${f}`
+    );
+  }
+});
+
+// 3g. Verify svg-to-png-offline.html engine, controls, favicon pack, inline JS syntax, 450+ word guide & footer links
+check("svg-to-png-offline.html includes JSZip 3.10.1, raster & favicon controls, live canvas, valid inline JS, 450+ word guide & site-wide links", () => {
+  const html = fs.readFileSync(path.join(docsDir, "svg-to-png-offline.html"), "utf8");
+  assert.ok(html.includes('<meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">'), "Missing Monetag meta tag");
+  assert.ok(html.includes("jszip@3.10.1/dist/jszip.min.js"), "Missing pinned JSZip 3.10.1 script");
+  assert.ok(html.includes("Load Sample SVG Logo"), "Missing Load Sample SVG Logo button");
+  assert.ok(html.includes("Add Pasted SVG"), "Missing Add Pasted SVG button");
+  assert.ok(html.includes("favicon-pack.zip"), "Missing favicon-pack.zip export");
+  assert.ok(html.includes("site.webmanifest"), "Missing site.webmanifest generation");
+  assert.ok(html.includes("svg-checkerboard"), "Missing checkerboard transparency backdrop");
+  assert.ok(html.includes('id="svg-preview-canvas"'), "Missing live preview canvas");
+  for (const size of ["16x16", "32x32", "48x48", "180x180", "192x192", "512x512"]) {
+    assert.ok(html.includes(size), `Missing favicon size ${size}`);
+  }
+  for (const scale of ["1x", "2x", "4x", "8x"]) {
+    assert.ok(html.includes(scale), `Missing scale preset ${scale}`);
+  }
+
+  const proseMatch = html.match(/<article class="prose">([\s\S]*?)<\/article>/i);
+  assert.ok(proseMatch, 'Missing <article class="prose"> guide');
+  const words = proseMatch[1].replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  assert.ok(words >= 450, `Expected >=450 words in SVG prose guide, found ${words}`);
+
+  const inlineScripts = [...html.matchAll(/<script(?![^>]*(?:\bsrc=|type="application\/ld\+json"))[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert.ok(inlineScripts.length >= 2, "Expected Monetag + app inline <script> blocks");
+  for (const m of inlineScripts) {
+    new Function(m[1]);
+  }
+
+  // Confirm all 15 HTML pages include internal link to svg-to-png-offline.html
+  for (const f of htmlFiles) {
+    const pageHtml = fs.readFileSync(path.join(docsDir, f), "utf8");
+    assert.ok(
+      pageHtml.includes("svg-to-png-offline.html"),
+      `Missing internal link to svg-to-png-offline.html in docs/${f}`
     );
   }
 });

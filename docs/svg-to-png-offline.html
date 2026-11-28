@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline SVG to PNG, WebP &amp; Favicon Pack Converter — Batch Rasterizer (No Upload) | LocalVault Tools</title>
+  <meta name="description" content="Convert SVG to PNG high resolution online free with zero file uploads. Batch SVG rasterizer no upload supporting PNG, WebP, JPEG, custom 1x–8x scaling, transparent or solid backgrounds, and a 1-click SVG to favicon pack generator offline with site.webmanifest and ZIP export." />
+  <link rel="canonical" href="https://devbox-zero-ops.github.io/localvault-tools/svg-to-png-offline.html" />
+  <meta property="og:title" content="Offline SVG to PNG / WebP &amp; Favicon Pack Converter — Zero File Uploads | LocalVault Tools" />
+  <meta property="og:description" content="100% browser-local batch SVG to PNG, WebP, and JPEG converter plus 1-click Favicon &amp; App Icon Pack generator (16px to 512px + site.webmanifest ZIP). Files never leave your device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://devbox-zero-ops.github.io/localvault-tools/svg-to-png-offline.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .svg-paste-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+    }
+    .svg-paste-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .svg-paste-header label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .svg-paste-textarea {
+      width: 100%;
+      min-height: 96px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .svg-paste-textarea:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .svg-paste-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .svg-paste-bar input[type="text"] {
+      flex: 1 1 180px;
+      max-width: 260px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+    .svg-inline-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .svg-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .svg-checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .svg-color-input {
+      width: 44px;
+      height: 36px;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      cursor: pointer;
+    }
+    .svg-preview-stage {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      overflow: hidden;
+    }
+    .svg-preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.84rem;
+    }
+    .svg-preview-meta {
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    .svg-checkerboard {
+      background-color: #1e293b;
+      background-image:
+        linear-gradient(45deg, rgba(148, 163, 184, 0.22) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(148, 163, 184, 0.22) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(148, 163, 184, 0.22) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(148, 163, 184, 0.22) 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+    }
+    [data-theme="light"] .svg-checkerboard {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    }
+    .svg-canvas-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      max-height: 380px;
+      padding: 18px;
+      overflow: auto;
+    }
+    .svg-canvas-wrap canvas {
+      max-width: 100%;
+      max-height: 340px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 6px 20px rgba(2, 6, 23, 0.28);
+    }
+    .svg-thumb-square {
+      aspect-ratio: 1 / 1;
+      padding: 14px;
+    }
+    .svg-code-snippet {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+    }
+    .svg-code-snippet pre {
+      margin: 8px 0 0;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocalVault Offline SVG to PNG, WebP & Favicon Pack Converter",
+    "url": "https://devbox-zero-ops.github.io/localvault-tools/svg-to-png-offline.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free 100% browser-local batch SVG rasterizer and offline favicon pack generator. Convert SVG files or raw SVG markup into crisp high-resolution PNG, WebP, or JPEG images (1x–8x or custom pixel dimensions) or export a complete favicon-pack.zip with site.webmanifest without uploading files.",
+    "featureList": [
+      "Drag-and-drop batch SVG rasterizer with zero file uploads",
+      "Paste raw SVG markup directly or test with 1-click Sample SVG Logo",
+      "High-resolution PNG (transparent or solid background), WebP, and JPEG export at 1x, 2x, 4x, 8x, or custom width/height",
+      "1-Click Favicon & App Icon Pack generator (16x16, 32x32, 48x48, 180x180, 192x192, 512x512) plus site.webmanifest in favicon-pack.zip",
+      "Live checkerboard transparency preview canvas with exact pixel dimensions and byte sizes"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I convert SVG to PNG high resolution online free without uploading my logo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drop your SVG files or paste raw SVG code into LocalVault's Offline SVG Converter, choose PNG format with 2x, 4x, or 8x scale (or custom pixel dimensions), and click Convert & Render All. Your browser rasterizes the vector paths natively on HTML5 Canvas in local RAM with zero server uploads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What files are included in the 1-Click Favicon & App Icon Pack ZIP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The generated favicon-pack.zip includes favicon-16x16.png, favicon-32x32.png, favicon-48x48.png, apple-touch-icon.png (180x180), android-chrome-192x192.png, android-chrome-512x512.png, your original favicon.svg, and a ready-to-deploy site.webmanifest file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will PNG and WebP exports preserve my SVG transparent background?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Both PNG and WebP preserve full alpha transparency whenever the Transparent Background option is checked. If you need a solid backdrop—or when exporting to JPEG, which does not support transparency—you can choose any hex color using the background color picker."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do vector SVGs stay razor-sharp even at 4x or 8x scale?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Before drawing to the canvas, LocalVault updates the serialized SVG clone's target width and height to your requested pixel dimensions while keeping the original viewBox. The browser's native SVG engine re-rasterizes curves, strokes, and gradients directly at full output resolution rather than stretching a low-resolution bitmap."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I batch convert dozens of SVG icons offline after disconnecting Wi-Fi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Once the page and client-side JSZip script are loaded in your browser tab, you can disconnect from the internet and batch convert SVG icon libraries into PNG, WebP, or JPEG and download them in a single ZIP archive."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>(function(s){s.dataset.zone='12368902',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">LV</span>
+        <span>LocalVault Tools</span>
+      </a>
+      <div class="header-right">
+        <span class="trust-badge">
+          <span class="trust-dot" aria-hidden="true"></span>
+          100% Browser-Local — Zero File Uploads
+        </span>
+        <button id="theme-toggle" class="theme-toggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Offline SVG to PNG / WebP &amp; Favicon Pack Converter</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Offline SVG to PNG / WebP &amp; Favicon Pack Converter</h1>
+      <p class="hero-sub">
+        Convert SVG to PNG high resolution online free with a <strong>batch SVG rasterizer (no upload)</strong> and <strong>SVG to favicon pack generator offline</strong>. Drop multiple <code>.svg</code> files or paste raw SVG code, preview crisp transparency on a live checkerboard canvas, and export individual PNG/WebP/JPEG files or a complete <code>favicon-pack.zip</code> with <code>site.webmanifest</code>.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">PNG / WebP / JPEG Batch</span>
+        <span class="pill">1x–8x &amp; Custom W×H</span>
+        <span class="pill">1-Click Favicon Pack + Manifest</span>
+        <span class="pill">100% Client-Side ZIP</span>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="top-banner" aria-label="Advertisement"></div>
+
+    <section class="tool-panel is-active" aria-label="Offline SVG to PNG and Favicon Pack Converter">
+      <div class="panel-header">
+        <div>
+          <h2>Load SVG Files or Paste Raw Markup</h2>
+          <p>Drop multiple <code>.svg</code> icons/logos below, paste raw <code>&lt;svg&gt;</code> code, or click <strong>Load Sample SVG Logo</strong> for an instant test.</p>
+        </div>
+        <button id="svg-sample-btn" class="btn btn-secondary btn-sm" type="button">Load Sample SVG Logo</button>
+      </div>
+
+      <div id="svg-zone" class="dropzone">
+        <input id="svg-input" type="file" accept=".svg,image/svg+xml" multiple />
+        <div class="dropzone-title">Drop one or more .SVG files here or click to browse</div>
+        <div id="svg-drop-hint" class="dropzone-hint">Powered by native Browser SVG + HTML5 Canvas + JSZip — vector assets never leave your device</div>
+      </div>
+
+      <div class="svg-paste-box">
+        <div class="svg-paste-header">
+          <label for="svg-paste-input">Or Paste Raw <code>&lt;svg&gt;...&lt;/svg&gt;</code> Code Directly</label>
+          <span class="thumb-meta">Supports inline viewBox, gradients &amp; transparent layers</span>
+        </div>
+        <textarea id="svg-paste-input" class="svg-paste-textarea" placeholder='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">...</svg>' spellcheck="false"></textarea>
+        <div class="svg-paste-bar">
+          <input id="svg-paste-name" type="text" value="pasted-logo.svg" aria-label="Filename for pasted SVG" placeholder="pasted-logo.svg" />
+          <button id="svg-paste-add-btn" class="btn btn-secondary btn-sm" type="button">Add Pasted SVG</button>
+          <button id="svg-clear-all-btn" class="btn btn-secondary btn-sm" type="button" disabled>Clear All SVGs</button>
+        </div>
+      </div>
+
+      <ul id="svg-queue-list" class="file-list" aria-label="Loaded SVG queue"></ul>
+
+      <!-- Live Preview Stage -->
+      <div id="svg-preview-stage" class="svg-preview-stage" style="display: none;">
+        <div class="svg-preview-topbar">
+          <div>
+            <strong>Live Raster Preview:</strong>
+            <span id="svg-preview-title" style="margin-left: 6px;">—</span>
+          </div>
+          <div class="svg-inline-row">
+            <span id="svg-preview-meta" class="svg-preview-meta">0 × 0 px · 0 B</span>
+            <button id="svg-preview-dl-btn" class="btn btn-secondary btn-sm" type="button" disabled>Download Preview</button>
+          </div>
+        </div>
+        <div class="svg-canvas-wrap svg-checkerboard">
+          <canvas id="svg-preview-canvas" aria-label="Live SVG raster preview canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Mode Subtabs -->
+      <div class="subtabs" role="tablist" style="margin-top: 22px;">
+        <button class="subtab is-active" role="tab" aria-selected="true" data-svg-mode="raster" type="button">1. Custom Raster Export (PNG / WebP / JPEG)</button>
+        <button class="subtab" role="tab" aria-selected="false" data-svg-mode="favicon" type="button">2. 1-Click Favicon &amp; App Icon Pack (ZIP + Manifest)</button>
+      </div>
+
+      <!-- MODE A: CUSTOM RASTER EXPORT -->
+      <div class="subpanel is-active" data-svg-panel="raster">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="svg-format">Output Format</label>
+            <select id="svg-format">
+              <option value="image/png" selected>PNG (Lossless · Transparent or Solid)</option>
+              <option value="image/webp">WebP (Compact · Transparent or Solid)</option>
+              <option value="image/jpeg">JPEG (Universal · Solid Background)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="svg-size-mode">Sizing Mode</label>
+            <select id="svg-size-mode">
+              <option value="scale" selected>Scale Multiplier (1x / 2x / 4x / 8x)</option>
+              <option value="custom">Custom Width / Height (px)</option>
+            </select>
+          </div>
+          <div class="field" id="svg-scale-field">
+            <label for="svg-scale">Resolution Scale</label>
+            <select id="svg-scale">
+              <option value="1">1x (Native SVG Size)</option>
+              <option value="2" selected>2x (Retina / HiDPI)</option>
+              <option value="4">4x (Ultra-Sharp 4K Assets)</option>
+              <option value="8">8x (Print / Poster Master)</option>
+            </select>
+          </div>
+          <div class="field" id="svg-custom-w-field" style="display: none;">
+            <label for="svg-custom-w">Custom Width (px)</label>
+            <input id="svg-custom-w" type="number" min="1" max="16384" step="1" value="1024" />
+          </div>
+          <div class="field" id="svg-custom-h-field" style="display: none;">
+            <label for="svg-custom-h">Custom Height (px, 0 = Auto Aspect)</label>
+            <input id="svg-custom-h" type="number" min="0" max="16384" step="1" value="0" />
+          </div>
+          <div class="field">
+            <label for="svg-quality">Quality (WebP / JPEG): <span id="svg-quality-val">92%</span></label>
+            <input id="svg-quality" type="range" min="0.60" max="1.00" step="0.02" value="0.92" />
+          </div>
+          <div class="field">
+            <label>Background Fill</label>
+            <div class="svg-inline-row" style="min-height: 40px;">
+              <label class="svg-checkbox-label">
+                <input id="svg-transparent" type="checkbox" checked />
+                <span>Transparent</span>
+              </label>
+              <input id="svg-bg-color" class="svg-color-input" type="color" value="#ffffff" aria-label="Background fill color" />
+              <span id="svg-bg-hex" class="thumb-meta">#ffffff</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="svg-convert-btn" class="btn btn-primary" type="button" disabled>Convert &amp; Render All</button>
+          <button id="svg-zip-btn" class="btn btn-secondary" type="button" disabled>Download All as ZIP</button>
+        </div>
+
+        <div id="svg-status" class="status-msg" role="status"></div>
+        <div id="svg-raster-gallery" class="thumb-grid" aria-label="Converted raster image gallery"></div>
+      </div>
+
+      <!-- MODE B: 1-CLICK FAVICON & APP ICON PACK -->
+      <div class="subpanel" data-svg-panel="favicon">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="fav-source-select">Source SVG Logo</label>
+            <select id="fav-source-select">
+              <option value="">Load an SVG first...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fav-app-name">App / Site Name (site.webmanifest)</label>
+            <input id="fav-app-name" type="text" value="My Web App" placeholder="My Web App" />
+          </div>
+          <div class="field">
+            <label for="fav-short-name">Short Name</label>
+            <input id="fav-short-name" type="text" value="MyApp" placeholder="MyApp" />
+          </div>
+          <div class="field">
+            <label for="fav-padding">Safe Padding: <span id="fav-padding-val">6%</span></label>
+            <input id="fav-padding" type="range" min="0" max="20" step="1" value="6" />
+          </div>
+          <div class="field">
+            <label>Icon Background</label>
+            <div class="svg-inline-row" style="min-height: 40px;">
+              <label class="svg-checkbox-label">
+                <input id="fav-transparent" type="checkbox" checked />
+                <span>Transparent PNGs</span>
+              </label>
+              <input id="fav-bg-color" class="svg-color-input" type="color" value="#0f172a" aria-label="Favicon and manifest background color" />
+              <span id="fav-bg-hex" class="thumb-meta">#0f172a</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fav-theme-color">Manifest Theme Color</label>
+            <div class="svg-inline-row" style="min-height: 40px;">
+              <input id="fav-theme-color" class="svg-color-input" type="color" value="#0284c7" aria-label="Manifest theme color" />
+              <span id="fav-theme-hex" class="thumb-meta">#0284c7</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="fav-generate-btn" class="btn btn-primary" type="button" disabled>Generate Favicon &amp; App Icon Pack</button>
+          <button id="fav-zip-btn" class="btn btn-secondary" type="button" disabled>Download favicon-pack.zip</button>
+          <button id="fav-copy-html-btn" class="btn btn-secondary" type="button" disabled>Copy HTML &lt;head&gt; Tags</button>
+        </div>
+
+        <div id="fav-status" class="status-msg" role="status"></div>
+        <div id="fav-gallery" class="thumb-grid" aria-label="Generated favicon and app icon sizes"></div>
+
+        <div id="fav-snippet-wrap" class="svg-code-snippet" style="display: none;">
+          <div class="svg-paste-header" style="margin-bottom: 0;">
+            <strong>Ready-to-Paste HTML <code>&lt;head&gt;</code> &amp; <code>site.webmanifest</code></strong>
+            <span class="thumb-meta">Included inside favicon-pack.zip</span>
+          </div>
+          <pre id="fav-html-snippet"></pre>
+          <pre id="fav-manifest-preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="mid-native" aria-label="Advertisement"></div>
+
+    <article class="prose">
+      <h2>Why Convert SVG to PNG High Resolution Offline in Your Browser?</h2>
+      <p>
+        Scalable Vector Graphics (<code>.svg</code>) are the gold standard for logos, UI icons, diagrams, and brand marks because they scale cleanly to any screen size. Yet real-world publishing pipelines still require raster formats: social media OpenGraph banners, App Store and Play Store listings, email signatures, PowerPoint decks, Slack/Discord emojis, and legacy CMS uploaders almost always demand crisp <code>.png</code>, <code>.webp</code>, or <code>.jpg</code> files at exact pixel dimensions.
+      </p>
+      <p>
+        Uploading unreleased brand logos, client identity systems, or proprietary product icons to third-party web converters is unnecessary when your browser already includes a full-featured vector rendering engine. With LocalVault's <strong>batch SVG rasterizer (no upload)</strong>, every SVG file or raw markup snippet is parsed locally, resized cleanly at the vector level, painted onto an HTML5 <code>&lt;canvas&gt;</code> in your browser's RAM, and encoded directly into PNG, WebP, or JPEG—without sending a single byte to any remote server.
+      </p>
+
+      <h2>Choosing the Best Export Settings: Scale (1x–8x), Custom Size &amp; Format</h2>
+      <p>
+        When you <strong>convert SVG to PNG high resolution online free</strong>, the key to avoiding blurry edges is rasterizing at the target pixel dimensions rather than stretching a small bitmap afterward. LocalVault rewrites the serialized SVG clone's target dimensions to match your chosen scale factor (<code>1x</code>, <code>2x</code>, <code>4x</code>, or <code>8x</code>) or custom width and height while preserving its original <code>viewBox</code>. That forces the browser's vector engine to render every Bezier curve, gradient, and stroke at native output sharpness.
+      </p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Use Case</th>
+              <th>Recommended Format</th>
+              <th>Scale / Size</th>
+              <th>Background</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>App &amp; Website Logos</strong></td>
+              <td><code>PNG</code> or <code>WebP</code></td>
+              <td><code>2x</code> or <code>4x</code></td>
+              <td>Transparent</td>
+            </tr>
+            <tr>
+              <td><strong>Print / Slide Decks / Merch</strong></td>
+              <td><code>PNG</code> (Lossless)</td>
+              <td><code>4x</code> or <code>8x</code> (e.g. 2048–4096 px)</td>
+              <td>Transparent or Solid White</td>
+            </tr>
+            <tr>
+              <td><strong>Fast Blog &amp; Docs Graphics</strong></td>
+              <td><code>WebP</code> (90–94% quality)</td>
+              <td><code>2x</code> or Custom Width</td>
+              <td>Transparent or Page Tint</td>
+            </tr>
+            <tr>
+              <td><strong>Email Signatures &amp; Legacy Portals</strong></td>
+              <td><code>JPEG</code> (92% quality)</td>
+              <td>Custom Width (e.g. 600 px)</td>
+              <td>Solid White (<code>#ffffff</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Complete 1-Click SVG to Favicon Pack Generator Offline</h2>
+      <p>
+        Shipping a modern website or Progressive Web App (PWA) requires more than a single tiny icon. Desktop tabs look for <code>16×16</code> and <code>32×32</code> PNGs, Windows shortcuts and bookmarks use <code>48×48</code>, iOS home screens expect a crisp <code>180×180</code> <code>apple-touch-icon.png</code>, and Android Chrome plus PWA install prompts read <code>192×192</code> and <code>512×512</code> icons declared inside <code>site.webmanifest</code>.
+      </p>
+      <p>
+        Instead of manually exporting six sizes in a desktop design tool and hand-writing JSON, switch to the <strong>1-Click Favicon &amp; App Icon Pack</strong> tab. Pick your loaded SVG logo, set your site name, optional safe padding (around <code>4–8%</code> prevents rounded iOS/Android masks from clipping edges), and click <strong>Generate Favicon &amp; App Icon Pack</strong>. Every icon is rendered in crisp square proportions on a live checkerboard preview and bundled with a standards-compliant <code>site.webmanifest</code> and your source <code>favicon.svg</code> inside a single <code>favicon-pack.zip</code>.
+      </p>
+
+      <h2>Quick Privacy &amp; Offline Verification Tip</h2>
+      <p>
+        Want to verify that your brand assets never leave your laptop? Open Chrome or Firefox DevTools, switch to the <strong>Network</strong> tab, drop a folder of client SVG logos into the tool, and click <strong>Convert &amp; Render All</strong> or <strong>Download favicon-pack.zip</strong>. You will see zero outbound file uploads—only local Blob URLs and in-memory ZIP compression handled by <code>JSZip</code>.
+      </p>
+    </article>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do I convert SVG to PNG high resolution online free without uploading my logo?</summary>
+          <p>Drop your SVG files or paste raw SVG code into LocalVault's Offline SVG Converter, choose PNG format with 2x, 4x, or 8x scale (or custom pixel dimensions), and click Convert &amp; Render All. Your browser rasterizes the vector paths natively on HTML5 Canvas in local RAM with zero server uploads.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What files are included in the 1-Click Favicon &amp; App Icon Pack ZIP?</summary>
+          <p>The generated <code>favicon-pack.zip</code> includes <code>favicon-16x16.png</code>, <code>favicon-32x32.png</code>, <code>favicon-48x48.png</code>, <code>apple-touch-icon.png</code> (180×180), <code>android-chrome-192x192.png</code>, <code>android-chrome-512x512.png</code>, your original <code>favicon.svg</code>, and a ready-to-deploy <code>site.webmanifest</code> file.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Will PNG and WebP exports preserve my SVG transparent background?</summary>
+          <p>Yes. Both PNG and WebP preserve full alpha transparency whenever the <strong>Transparent</strong> checkbox is enabled. If you need a solid backdrop—or when exporting to JPEG, which does not support transparency—choose any color with the background color picker.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why do vector SVGs stay razor-sharp even at 4x or 8x scale?</summary>
+          <p>Before drawing to the canvas, LocalVault updates the serialized SVG clone's target width and height to your requested pixel dimensions while keeping the original <code>viewBox</code>. The browser's native SVG engine re-rasterizes curves, strokes, and gradients directly at full output resolution rather than stretching a low-resolution bitmap.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I batch convert dozens of SVG icons offline after disconnecting Wi-Fi?</summary>
+          <p>Yes. Once the page and client-side JSZip script are loaded in your browser tab, you can disconnect from the internet and batch convert SVG icon libraries into PNG, WebP, or JPEG and download them in a single ZIP archive.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>More Private Browser-Local Tools</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Batch Image Compressor</h3>
+          <p>Resize and compress exported PNG, JPG, or WebP folders with before/after byte savings and ZIP export.</p>
+          <a class="guide-card-link" href="batch-image-compressor.html">Open Image Compressor &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Photo EXIF &amp; GPS Remover</h3>
+          <p>Inspect camera metadata and GPS coordinates, then strip EXIF/XMP/IPTC tags losslessly offline.</p>
+          <a class="guide-card-link" href="remove-exif-metadata-offline.html">Open EXIF Remover &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Images to PDF (Private)</h3>
+          <p>Combine PNG, JPG, and WebP graphics or screenshots into a clean multi-page PDF without uploading.</p>
+          <a class="guide-card-link" href="images-to-pdf-private.html">Open Images to PDF &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="footer-banner" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; 2026 LocalVault Tools. 100% client-side utilities.</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">All Tools</a>
+        <a href="svg-to-png-offline.html">SVG to PNG &amp; Favicon</a>
+        <a href="free-invoice-generator-offline.html">Offline Invoice Generator</a>
+        <a href="pdf-to-jpg-offline.html">PDF to JPG Offline</a>
+        <a href="merge-pdf-offline.html">Merge PDF Offline</a>
+        <a href="split-pdf-offline.html">Split PDF Offline</a>
+        <a href="images-to-pdf-private.html">Images to PDF</a>
+        <a href="batch-image-compressor.html">Batch Image Compressor</a>
+        <a href="remove-exif-metadata-offline.html">Remove EXIF Metadata</a>
+        <a href="stl-analyzer-compressor.html">STL Analyzer</a>
+        <a href="guides/compress-ascii-stl-to-binary.html">STL Compression Guide</a>
+        <a href="guides/merge-pdf-offline-no-upload.html">Offline PDF Guide</a>
+        <a href="guides/batch-compress-images-to-webp-zip.html">WebP Batch Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ads-config.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const MAX_CANVAS_DIM = 16384;
+      const FAVICON_SPECS = [
+        { size: 16, filename: "favicon-16x16.png", label: "Browser Tab (16×16)" },
+        { size: 32, filename: "favicon-32x32.png", label: "Retina Tab (32×32)" },
+        { size: 48, filename: "favicon-48x48.png", label: "Desktop / Search (48×48)" },
+        { size: 180, filename: "apple-touch-icon.png", label: "Apple Touch Icon (180×180)" },
+        { size: 192, filename: "android-chrome-192x192.png", label: "Android Chrome (192×192)" },
+        { size: 512, filename: "android-chrome-512x512.png", label: "PWA Splash (512×512)" }
+      ];
+
+      const SAMPLE_SVG_MARKUP = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">',
+        '  <defs>',
+        '    <linearGradient id="lv-bg" x1="0%" y1="0%" x2="100%" y2="100%">',
+        '      <stop offset="0%" stop-color="#0284c7" />',
+        '      <stop offset="55%" stop-color="#0ea5e9" />',
+        '      <stop offset="100%" stop-color="#22c55e" />',
+        '    </linearGradient>',
+        '    <linearGradient id="lv-shield" x1="0%" y1="0%" x2="0%" y2="100%">',
+        '      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />',
+        '      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.92" />',
+        '    </linearGradient>',
+        '  </defs>',
+        '  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#lv-bg)" />',
+        '  <rect x="26" y="26" width="204" height="204" rx="44" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3" />',
+        '  <path d="M128 54 L188 78 V126 C188 164 162 192 128 206 C94 192 68 164 68 126 V78 Z" fill="url(#lv-shield)" />',
+        '  <circle cx="128" cy="122" r="24" fill="#0f172a" />',
+        '  <circle cx="128" cy="122" r="10" fill="#38bdf8" />',
+        '  <path d="M122 138 H134 L138 166 H118 Z" fill="#0f172a" />',
+        '</svg>'
+      ].join("\n");
+
+      const zoneEl = document.getElementById("svg-zone");
+      const inputEl = document.getElementById("svg-input");
+      const sampleBtn = document.getElementById("svg-sample-btn");
+      const pasteInput = document.getElementById("svg-paste-input");
+      const pasteNameInput = document.getElementById("svg-paste-name");
+      const pasteAddBtn = document.getElementById("svg-paste-add-btn");
+      const clearAllBtn = document.getElementById("svg-clear-all-btn");
+      const queueListEl = document.getElementById("svg-queue-list");
+
+      const previewStage = document.getElementById("svg-preview-stage");
+      const previewTitle = document.getElementById("svg-preview-title");
+      const previewMeta = document.getElementById("svg-preview-meta");
+      const previewCanvas = document.getElementById("svg-preview-canvas");
+      const previewDlBtn = document.getElementById("svg-preview-dl-btn");
+
+      const modeBtns = [...document.querySelectorAll("[data-svg-mode]")];
+      const modePanels = [...document.querySelectorAll("[data-svg-panel]")];
+
+      const formatSel = document.getElementById("svg-format");
+      const sizeModeSel = document.getElementById("svg-size-mode");
+      const scaleField = document.getElementById("svg-scale-field");
+      const customWField = document.getElementById("svg-custom-w-field");
+      const customHField = document.getElementById("svg-custom-h-field");
+      const scaleSel = document.getElementById("svg-scale");
+      const customWInput = document.getElementById("svg-custom-w");
+      const customHInput = document.getElementById("svg-custom-h");
+      const qualityInput = document.getElementById("svg-quality");
+      const qualityVal = document.getElementById("svg-quality-val");
+      const transparentCheck = document.getElementById("svg-transparent");
+      const bgColorInput = document.getElementById("svg-bg-color");
+      const bgHexEl = document.getElementById("svg-bg-hex");
+      const convertBtn = document.getElementById("svg-convert-btn");
+      const zipBtn = document.getElementById("svg-zip-btn");
+      const statusEl = document.getElementById("svg-status");
+      const rasterGalleryEl = document.getElementById("svg-raster-gallery");
+
+      const favSourceSel = document.getElementById("fav-source-select");
+      const favAppNameInput = document.getElementById("fav-app-name");
+      const favShortNameInput = document.getElementById("fav-short-name");
+      const favPaddingInput = document.getElementById("fav-padding");
+      const favPaddingVal = document.getElementById("fav-padding-val");
+      const favTransparentCheck = document.getElementById("fav-transparent");
+      const favBgColorInput = document.getElementById("fav-bg-color");
+      const favBgHexEl = document.getElementById("fav-bg-hex");
+      const favThemeColorInput = document.getElementById("fav-theme-color");
+      const favThemeHexEl = document.getElementById("fav-theme-hex");
+      const favGenerateBtn = document.getElementById("fav-generate-btn");
+      const favZipBtn = document.getElementById("fav-zip-btn");
+      const favCopyHtmlBtn = document.getElementById("fav-copy-html-btn");
+      const favStatusEl = document.getElementById("fav-status");
+      const favGalleryEl = document.getElementById("fav-gallery");
+      const favSnippetWrap = document.getElementById("fav-snippet-wrap");
+      const favHtmlSnippetEl = document.getElementById("fav-html-snippet");
+      const favManifestPreviewEl = document.getElementById("fav-manifest-preview");
+
+      let svgItems = [];
+      let selectedId = null;
+      let nextId = 1;
+      let latestPreviewBlob = null;
+      let latestPreviewFilename = "";
+      let rasterOutputs = [];
+      let faviconOutputs = [];
+      let faviconManifestText = "";
+      let faviconHtmlSnippet = "";
+      let faviconSourceItem = null;
+      let previewRenderToken = 0;
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes < 0) return "0 B";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function stripExt(name) {
+        return name.replace(/\.[^.]+$/, "");
+      }
+
+      function sanitizeFilename(name) {
+        const cleaned = (name || "vector.svg").trim().replace(/[\\/:*?"<>|]+/g, "-");
+        return cleaned.toLowerCase().endsWith(".svg") ? cleaned : `${cleaned}.svg`;
+      }
+
+      function formatMeta(mime) {
+        if (mime === "image/webp") return { ext: "webp", label: "WebP", supportsAlpha: true };
+        if (mime === "image/jpeg") return { ext: "jpg", label: "JPEG", supportsAlpha: false };
+        return { ext: "png", label: "PNG", supportsAlpha: true };
+      }
+
+      function setStatus(el, msg, type) {
+        if (!msg) {
+          el.className = "status-msg";
+          el.textContent = "";
+          return;
+        }
+        el.className = `status-msg is-visible is-${type || "info"}`;
+        el.textContent = msg;
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function parseCssLength(val) {
+        if (!val) return null;
+        const trimmed = String(val).trim();
+        if (!trimmed || trimmed.endsWith("%")) return null;
+        const match = trimmed.match(/^([0-9]*\.?[0-9]+)(px|pt|pc|mm|cm|in|em|rem)?$/i);
+        if (!match) return null;
+        const num = parseFloat(match[1]);
+        if (!Number.isFinite(num) || num <= 0) return null;
+        const unit = (match[2] || "px").toLowerCase();
+        const factors = { px: 1, pt: 96 / 72, pc: 16, in: 96, cm: 96 / 2.54, mm: 96 / 25.4, em: 16, rem: 16 };
+        return num * (factors[unit] || 1);
+      }
+
+      function parseSvgMarkup(rawText) {
+        const text = String(rawText || "").trim();
+        if (!text || !/<svg[\s>]/i.test(text)) {
+          throw new Error("Input does not contain a valid <svg> root element.");
+        }
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(text, "image/svg+xml");
+        const parserError = doc.querySelector("parsererror");
+        if (parserError) {
+          throw new Error("Malformed SVG XML. Check closing tags and attribute quotes.");
+        }
+        const svgEl = doc.documentElement;
+        if (!svgEl || svgEl.tagName.toLowerCase() !== "svg") {
+          throw new Error("Root element must be <svg>.");
+        }
+
+        if (!svgEl.getAttribute("xmlns")) {
+          svgEl.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        }
+
+        let vbWidth = null;
+        let vbHeight = null;
+        const vbAttr = svgEl.getAttribute("viewBox");
+        if (vbAttr) {
+          const parts = vbAttr.trim().split(/[\s,]+/).map(Number);
+          if (parts.length === 4 && parts[2] > 0 && parts[3] > 0 && parts.every(Number.isFinite)) {
+            vbWidth = parts[2];
+            vbHeight = parts[3];
+          }
+        }
+
+        const attrW = parseCssLength(svgEl.getAttribute("width"));
+        const attrH = parseCssLength(svgEl.getAttribute("height"));
+
+        let baseWidth = attrW || vbWidth || 512;
+        let baseHeight = attrH || vbHeight || 512;
+
+        if (attrW && !attrH && vbWidth && vbHeight) {
+          baseHeight = Math.max(1, Math.round((attrW * vbHeight) / vbWidth));
+        } else if (!attrW && attrH && vbWidth && vbHeight) {
+          baseWidth = Math.max(1, Math.round((attrH * vbWidth) / vbHeight));
+        }
+
+        if (!vbAttr) {
+          svgEl.setAttribute("viewBox", `0 0 ${baseWidth} ${baseHeight}`);
+        }
+
+        const serializer = new XMLSerializer();
+        const normalizedSvg = serializer.serializeToString(svgEl);
+
+        return {
+          normalizedSvg,
+          baseWidth: Math.max(1, Math.round(baseWidth)),
+          baseHeight: Math.max(1, Math.round(baseHeight))
+        };
+      }
+
+      function buildSizedSvgMarkup(normalizedSvg, targetWidth, targetHeight) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(normalizedSvg, "image/svg+xml");
+        const svgEl = doc.documentElement;
+        svgEl.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        svgEl.setAttribute("width", String(targetWidth));
+        svgEl.setAttribute("height", String(targetHeight));
+        return new XMLSerializer().serializeToString(svgEl);
+      }
+
+      function loadSvgImage(svgMarkup) {
+        return new Promise((resolve, reject) => {
+          const blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.decoding = "async";
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            resolve(img);
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error("Browser could not rasterize this SVG. External linked images or unsupported filters may block canvas export."));
+          };
+          img.src = url;
+        });
+      }
+
+      function canvasToBlob(canvas, mime, quality) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => {
+            if (!blob) {
+              reject(new Error("Canvas encoding returned an empty blob."));
+              return;
+            }
+            resolve(blob);
+          }, mime, mime === "image/png" ? undefined : quality);
+        });
+      }
+
+      function computeTargetDimensions(item) {
+        const mode = sizeModeSel.value;
+        let w;
+        let h;
+        if (mode === "custom") {
+          const reqW = parseInt(customWInput.value, 10) || 0;
+          const reqH = parseInt(customHInput.value, 10) || 0;
+          if (reqW > 0 && reqH > 0) {
+            w = reqW;
+            h = reqH;
+          } else if (reqW > 0) {
+            w = reqW;
+            h = Math.max(1, Math.round((reqW * item.baseHeight) / item.baseWidth));
+          } else if (reqH > 0) {
+            h = reqH;
+            w = Math.max(1, Math.round((reqH * item.baseWidth) / item.baseHeight));
+          } else {
+            w = item.baseWidth;
+            h = item.baseHeight;
+          }
+        } else {
+          const scale = parseFloat(scaleSel.value) || 2;
+          w = Math.max(1, Math.round(item.baseWidth * scale));
+          h = Math.max(1, Math.round(item.baseHeight * scale));
+        }
+        w = Math.min(MAX_CANVAS_DIM, Math.max(1, w));
+        h = Math.min(MAX_CANVAS_DIM, Math.max(1, h));
+        return { width: w, height: h };
+      }
+
+      async function rasterizeSvg(item, opts) {
+        const { width, height, mime, quality, transparent, bgColor, paddingPct } = opts;
+        const padPx = paddingPct ? Math.round((Math.min(width, height) * paddingPct) / 100) : 0;
+        const innerMaxW = Math.max(1, width - padPx * 2);
+        const innerMaxH = Math.max(1, height - padPx * 2);
+
+        let drawW = innerMaxW;
+        let drawH = innerMaxH;
+        if (opts.containSquare) {
+          const ratio = Math.min(innerMaxW / item.baseWidth, innerMaxH / item.baseHeight);
+          drawW = Math.max(1, Math.round(item.baseWidth * ratio));
+          drawH = Math.max(1, Math.round(item.baseHeight * ratio));
+        }
+
+        const sizedSvg = buildSizedSvgMarkup(item.normalizedSvg, drawW, drawH);
+        const img = await loadSvgImage(sizedSvg);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
+        const meta = formatMeta(mime);
+        const useTransparent = transparent && meta.supportsAlpha;
+        if (!useTransparent) {
+          ctx.fillStyle = bgColor || "#ffffff";
+          ctx.fillRect(0, 0, width, height);
+        } else {
+          ctx.clearRect(0, 0, width, height);
+        }
+
+        const offsetX = Math.round((width - drawW) / 2);
+        const offsetY = Math.round((height - drawH) / 2);
+        ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+        const blob = await canvasToBlob(canvas, mime, quality);
+        return { canvas, blob, width, height };
+      }
+
+      function clearRasterOutputs() {
+        for (const out of rasterOutputs) {
+          if (out.objectUrl) URL.revokeObjectURL(out.objectUrl);
+        }
+        rasterOutputs = [];
+        rasterGalleryEl.innerHTML = "";
+        zipBtn.disabled = true;
+      }
+
+      function clearFaviconOutputs() {
+        for (const out of faviconOutputs) {
+          if (out.objectUrl) URL.revokeObjectURL(out.objectUrl);
+        }
+        faviconOutputs = [];
+        faviconManifestText = "";
+        faviconHtmlSnippet = "";
+        faviconSourceItem = null;
+        favGalleryEl.innerHTML = "";
+        favSnippetWrap.style.display = "none";
+        favZipBtn.disabled = true;
+        favCopyHtmlBtn.disabled = true;
+      }
+
+      function getSelectedItem() {
+        return svgItems.find((item) => item.id === selectedId) || svgItems[0] || null;
+      }
+
+      function syncControlsState() {
+        const hasItems = svgItems.length > 0;
+        clearAllBtn.disabled = !hasItems;
+        convertBtn.disabled = !hasItems;
+        favGenerateBtn.disabled = !hasItems;
+
+        // Sync favicon source dropdown
+        const prevVal = favSourceSel.value;
+        favSourceSel.innerHTML = "";
+        if (!hasItems) {
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "Load an SVG first...";
+          favSourceSel.appendChild(opt);
+        } else {
+          for (const item of svgItems) {
+            const opt = document.createElement("option");
+            opt.value = String(item.id);
+            opt.textContent = `${item.name} (${item.baseWidth}×${item.baseHeight})`;
+            favSourceSel.appendChild(opt);
+          }
+          if (svgItems.some((i) => String(i.id) === prevVal)) {
+            favSourceSel.value = prevVal;
+          } else if (selectedId) {
+            favSourceSel.value = String(selectedId);
+          }
+        }
+      }
+
+      function renderQueueList() {
+        queueListEl.innerHTML = "";
+        for (const item of svgItems) {
+          const li = document.createElement("li");
+          li.className = "file-item";
+          if (item.id === selectedId) {
+            li.style.borderColor = "var(--accent)";
+          }
+
+          const info = document.createElement("div");
+          info.className = "file-info";
+
+          const title = document.createElement("div");
+          title.className = "file-name";
+          title.textContent = item.name;
+
+          const sub = document.createElement("div");
+          sub.className = "file-sub";
+          sub.textContent = `Native ${item.baseWidth} × ${item.baseHeight} px · ${formatBytes(item.byteSize)}`;
+
+          info.appendChild(title);
+          info.appendChild(sub);
+
+          const btns = document.createElement("div");
+          btns.className = "file-actions";
+
+          const previewBtn = document.createElement("button");
+          previewBtn.type = "button";
+          previewBtn.className = "btn btn-secondary btn-sm";
+          previewBtn.textContent = item.id === selectedId ? "Previewing" : "Preview";
+          previewBtn.disabled = item.id === selectedId;
+          previewBtn.addEventListener("click", () => {
+            selectedId = item.id;
+            favSourceSel.value = String(item.id);
+            renderQueueList();
+            updateLivePreview();
+          });
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "btn btn-secondary btn-sm";
+          removeBtn.textContent = "Remove";
+          removeBtn.addEventListener("click", () => {
+            svgItems = svgItems.filter((x) => x.id !== item.id);
+            if (selectedId === item.id) {
+              selectedId = svgItems[0] ? svgItems[0].id : null;
+            }
+            clearRasterOutputs();
+            clearFaviconOutputs();
+            syncControlsState();
+            renderQueueList();
+            updateLivePreview();
+          });
+
+          btns.appendChild(previewBtn);
+          btns.appendChild(removeBtn);
+
+          li.appendChild(info);
+          li.appendChild(btns);
+          queueListEl.appendChild(li);
+        }
+      }
+
+      async function updateLivePreview() {
+        const item = getSelectedItem();
+        if (!item) {
+          previewStage.style.display = "none";
+          latestPreviewBlob = null;
+          latestPreviewFilename = "";
+          previewDlBtn.disabled = true;
+          return;
+        }
+
+        const token = ++previewRenderToken;
+        previewStage.style.display = "block";
+        previewTitle.textContent = item.name;
+        previewMeta.textContent = "Rendering preview...";
+        previewDlBtn.disabled = true;
+
+        try {
+          const { width, height } = computeTargetDimensions(item);
+          const mime = formatSel.value;
+          const meta = formatMeta(mime);
+          const quality = parseFloat(qualityInput.value) || 0.92;
+          const transparent = transparentCheck.checked && meta.supportsAlpha;
+          const bgColor = bgColorInput.value || "#ffffff";
+
+          const result = await rasterizeSvg(item, {
+            width,
+            height,
+            mime,
+            quality,
+            transparent,
+            bgColor
+          });
+
+          if (token !== previewRenderToken) return;
+
+          previewCanvas.width = result.width;
+          previewCanvas.height = result.height;
+          const pctx = previewCanvas.getContext("2d");
+          pctx.clearRect(0, 0, result.width, result.height);
+          pctx.drawImage(result.canvas, 0, 0);
+
+          latestPreviewBlob = result.blob;
+          latestPreviewFilename = `${stripExt(item.name)}-${result.width}x${result.height}.${meta.ext}`;
+          previewMeta.textContent = `${result.width} × ${result.height} px · ${meta.label} · ${formatBytes(result.blob.size)}`;
+          previewDlBtn.disabled = false;
+        } catch (err) {
+          if (token !== previewRenderToken) return;
+          previewMeta.textContent = err.message || "Preview error";
+          latestPreviewBlob = null;
+          previewDlBtn.disabled = true;
+        }
+      }
+
+      function addSvgSource(name, rawText) {
+        const parsed = parseSvgMarkup(rawText);
+        const safeName = sanitizeFilename(name);
+        const item = {
+          id: nextId++,
+          name: safeName,
+          rawText,
+          normalizedSvg: parsed.normalizedSvg,
+          baseWidth: parsed.baseWidth,
+          baseHeight: parsed.baseHeight,
+          byteSize: new Blob([rawText]).size
+        };
+        svgItems.push(item);
+        selectedId = item.id;
+        syncControlsState();
+        renderQueueList();
+        updateLivePreview();
+        return item;
+      }
+
+      async function handleFiles(fileList) {
+        const files = [...fileList].filter((f) => f.name.toLowerCase().endsWith(".svg") || f.type === "image/svg+xml");
+        if (!files.length) {
+          setStatus(statusEl, "Please select one or more valid .svg files.", "error");
+          return;
+        }
+        let added = 0;
+        const errors = [];
+        for (const file of files) {
+          try {
+            const text = await file.text();
+            addSvgSource(file.name, text);
+            added++;
+          } catch (err) {
+            errors.push(`${file.name}: ${err.message}`);
+          }
+        }
+        if (added > 0) {
+          setStatus(
+            statusEl,
+            `Loaded ${added} SVG file${added > 1 ? "s" : ""} locally.${errors.length ? " Skipped: " + errors.join("; ") : ""}`,
+            errors.length ? "info" : "success"
+          );
+        } else {
+          setStatus(statusEl, `Could not load SVG: ${errors.join("; ")}`, "error");
+        }
+      }
+
+      // Dropzone events
+      zoneEl.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        zoneEl.classList.add("is-dragover");
+      });
+      zoneEl.addEventListener("dragleave", () => {
+        zoneEl.classList.remove("is-dragover");
+      });
+      zoneEl.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zoneEl.classList.remove("is-dragover");
+        if (e.dataTransfer && e.dataTransfer.files) {
+          handleFiles(e.dataTransfer.files);
+        }
+      });
+      inputEl.addEventListener("change", () => {
+        if (inputEl.files && inputEl.files.length) {
+          handleFiles(inputEl.files);
+          inputEl.value = "";
+        }
+      });
+
+      // Sample SVG Logo button
+      sampleBtn.addEventListener("click", () => {
+        pasteInput.value = SAMPLE_SVG_MARKUP;
+        pasteNameInput.value = "localvault-sample-logo.svg";
+        addSvgSource("localvault-sample-logo.svg", SAMPLE_SVG_MARKUP);
+        setStatus(statusEl, "Loaded sample 256×256 SVG logo. Adjust format/scale or generate a 1-click Favicon Pack!", "success");
+      });
+
+      // Paste SVG button
+      pasteAddBtn.addEventListener("click", () => {
+        try {
+          const item = addSvgSource(pasteNameInput.value || "pasted-logo.svg", pasteInput.value);
+          setStatus(statusEl, `Added "${item.name}" (${item.baseWidth}×${item.baseHeight} px) locally.`, "success");
+        } catch (err) {
+          setStatus(statusEl, err.message || "Invalid SVG markup.", "error");
+        }
+      });
+
+      // Clear all SVGs
+      clearAllBtn.addEventListener("click", () => {
+        svgItems = [];
+        selectedId = null;
+        clearRasterOutputs();
+        clearFaviconOutputs();
+        syncControlsState();
+        renderQueueList();
+        updateLivePreview();
+        setStatus(statusEl, "", "");
+        setStatus(favStatusEl, "", "");
+      });
+
+      // Preview quick download
+      previewDlBtn.addEventListener("click", () => {
+        if (latestPreviewBlob && latestPreviewFilename) {
+          triggerDownload(latestPreviewBlob, latestPreviewFilename);
+        }
+      });
+
+      // Mode tabs
+      modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-svg-mode");
+          modeBtns.forEach((b) => {
+            const active = b.getAttribute("data-svg-mode") === target;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          modePanels.forEach((p) => {
+            p.classList.toggle("is-active", p.getAttribute("data-svg-panel") === target);
+          });
+        });
+      });
+
+      // Control listeners
+      function syncFormatControls() {
+        const meta = formatMeta(formatSel.value);
+        if (!meta.supportsAlpha) {
+          transparentCheck.checked = false;
+          transparentCheck.disabled = true;
+        } else {
+          transparentCheck.disabled = false;
+        }
+        qualityInput.disabled = formatSel.value === "image/png";
+        updateLivePreview();
+      }
+
+      formatSel.addEventListener("change", syncFormatControls);
+      sizeModeSel.addEventListener("change", () => {
+        const isCustom = sizeModeSel.value === "custom";
+        scaleField.style.display = isCustom ? "none" : "";
+        customWField.style.display = isCustom ? "" : "none";
+        customHField.style.display = isCustom ? "" : "none";
+        updateLivePreview();
+      });
+      scaleSel.addEventListener("change", updateLivePreview);
+      customWInput.addEventListener("input", updateLivePreview);
+      customHInput.addEventListener("input", updateLivePreview);
+      qualityInput.addEventListener("input", () => {
+        qualityVal.textContent = `${Math.round(parseFloat(qualityInput.value) * 100)}%`;
+        updateLivePreview();
+      });
+      transparentCheck.addEventListener("change", updateLivePreview);
+      bgColorInput.addEventListener("input", () => {
+        bgHexEl.textContent = bgColorInput.value.toLowerCase();
+        if (transparentCheck.checked) transparentCheck.checked = false;
+        updateLivePreview();
+      });
+
+      favPaddingInput.addEventListener("input", () => {
+        favPaddingVal.textContent = `${favPaddingInput.value}%`;
+      });
+      favBgColorInput.addEventListener("input", () => {
+        favBgHexEl.textContent = favBgColorInput.value.toLowerCase();
+      });
+      favThemeColorInput.addEventListener("input", () => {
+        favThemeHexEl.textContent = favThemeColorInput.value.toLowerCase();
+      });
+
+      // Batch Custom Raster Export
+      convertBtn.addEventListener("click", async () => {
+        if (!svgItems.length) return;
+        clearRasterOutputs();
+        convertBtn.disabled = true;
+        const mime = formatSel.value;
+        const meta = formatMeta(mime);
+        const quality = parseFloat(qualityInput.value) || 0.92;
+        const transparent = transparentCheck.checked && meta.supportsAlpha;
+        const bgColor = bgColorInput.value || "#ffffff";
+
+        setStatus(statusEl, `Rasterizing ${svgItems.length} SVG file${svgItems.length > 1 ? "s" : ""} locally...`, "info");
+
+        let totalBytes = 0;
+        try {
+          for (const item of svgItems) {
+            const { width, height } = computeTargetDimensions(item);
+            const result = await rasterizeSvg(item, {
+              width,
+              height,
+              mime,
+              quality,
+              transparent,
+              bgColor
+            });
+            const filename = `${stripExt(item.name)}-${result.width}x${result.height}.${meta.ext}`;
+            const objectUrl = URL.createObjectURL(result.blob);
+            totalBytes += result.blob.size;
+            const outObj = { filename, blob: result.blob, objectUrl, width: result.width, height: result.height, label: meta.label };
+            rasterOutputs.push(outObj);
+
+            const card = document.createElement("div");
+            card.className = "thumb-card";
+
+            const previewBox = document.createElement("div");
+            previewBox.className = "thumb-preview svg-thumb-square svg-checkerboard";
+            const imgEl = document.createElement("img");
+            imgEl.src = objectUrl;
+            imgEl.alt = filename;
+            previewBox.appendChild(imgEl);
+
+            const body = document.createElement("div");
+            body.className = "thumb-body";
+
+            const head = document.createElement("div");
+            head.className = "thumb-header";
+            const t = document.createElement("span");
+            t.className = "thumb-title";
+            t.textContent = filename;
+            t.style.wordBreak = "break-word";
+            head.appendChild(t);
+
+            const m = document.createElement("div");
+            m.className = "thumb-meta";
+            m.textContent = `${result.width} × ${result.height} px · ${meta.label} · ${formatBytes(result.blob.size)}`;
+
+            const dlBtn = document.createElement("button");
+            dlBtn.type = "button";
+            dlBtn.className = "btn btn-secondary btn-sm";
+            dlBtn.textContent = `Download ${meta.label}`;
+            dlBtn.addEventListener("click", () => triggerDownload(outObj.blob, outObj.filename));
+
+            body.appendChild(head);
+            body.appendChild(m);
+            body.appendChild(dlBtn);
+
+            card.appendChild(previewBox);
+            card.appendChild(body);
+            rasterGalleryEl.appendChild(card);
+          }
+
+          zipBtn.disabled = rasterOutputs.length === 0;
+          setStatus(
+            statusEl,
+            `Done! Converted ${rasterOutputs.length} SVG${rasterOutputs.length > 1 ? "s" : ""} to ${meta.label} (${formatBytes(totalBytes)} total) with zero uploads.`,
+            "success"
+          );
+        } catch (err) {
+          setStatus(statusEl, err.message || "Conversion failed.", "error");
+        } finally {
+          convertBtn.disabled = svgItems.length === 0;
+        }
+      });
+
+      // Download Raster Batch as ZIP
+      zipBtn.addEventListener("click", async () => {
+        if (!rasterOutputs.length || !window.JSZip) return;
+        zipBtn.disabled = true;
+        setStatus(statusEl, "Packaging converted images into ZIP locally...", "info");
+        try {
+          const zip = new window.JSZip();
+          const usedNames = new Set();
+          for (const out of rasterOutputs) {
+            let unique = out.filename;
+            let counter = 2;
+            while (usedNames.has(unique)) {
+              const dot = out.filename.lastIndexOf(".");
+              unique = `${out.filename.slice(0, dot)}-${counter}${out.filename.slice(dot)}`;
+              counter++;
+            }
+            usedNames.add(unique);
+            zip.file(unique, out.blob);
+          }
+          const zipBlob = await zip.generateAsync({ type: "blob" });
+          triggerDownload(zipBlob, "localvault-svg-raster-batch.zip");
+          setStatus(statusEl, `Downloaded localvault-svg-raster-batch.zip (${formatBytes(zipBlob.size)}).`, "success");
+        } catch (err) {
+          setStatus(statusEl, err.message || "Failed to build ZIP archive.", "error");
+        } finally {
+          zipBtn.disabled = false;
+        }
+      });
+
+      // 1-Click Favicon & App Icon Pack Generator
+      favGenerateBtn.addEventListener("click", async () => {
+        const chosenId = parseInt(favSourceSel.value, 10);
+        const item = svgItems.find((i) => i.id === chosenId) || getSelectedItem();
+        if (!item) return;
+
+        clearFaviconOutputs();
+        favGenerateBtn.disabled = true;
+        setStatus(favStatusEl, `Generating 6 standard favicon & app icon sizes from "${item.name}"...`, "info");
+
+        const paddingPct = parseInt(favPaddingInput.value, 10) || 0;
+        const transparent = favTransparentCheck.checked;
+        const bgColor = favBgColorInput.value || "#0f172a";
+        const themeColor = favThemeColorInput.value || "#0284c7";
+        const appName = (favAppNameInput.value || "My Web App").trim();
+        const shortName = (favShortNameInput.value || appName).trim();
+
+        try {
+          let totalBytes = 0;
+          for (const spec of FAVICON_SPECS) {
+            const result = await rasterizeSvg(item, {
+              width: spec.size,
+              height: spec.size,
+              mime: "image/png",
+              quality: 1,
+              transparent,
+              bgColor,
+              paddingPct,
+              containSquare: true
+            });
+            const objectUrl = URL.createObjectURL(result.blob);
+            totalBytes += result.blob.size;
+            const outObj = {
+              filename: spec.filename,
+              label: spec.label,
+              size: spec.size,
+              blob: result.blob,
+              objectUrl
+            };
+            faviconOutputs.push(outObj);
+
+            const card = document.createElement("div");
+            card.className = "thumb-card";
+
+            const previewBox = document.createElement("div");
+            previewBox.className = "thumb-preview svg-thumb-square svg-checkerboard";
+            const imgEl = document.createElement("img");
+            imgEl.src = objectUrl;
+            imgEl.alt = spec.filename;
+            imgEl.style.imageRendering = spec.size <= 48 ? "pixelated" : "auto";
+            previewBox.appendChild(imgEl);
+
+            const body = document.createElement("div");
+            body.className = "thumb-body";
+
+            const head = document.createElement("div");
+            head.className = "thumb-header";
+            const t = document.createElement("span");
+            t.className = "thumb-title";
+            t.textContent = spec.filename;
+            head.appendChild(t);
+
+            const m = document.createElement("div");
+            m.className = "thumb-meta";
+            m.textContent = `${spec.size} × ${spec.size} px · PNG · ${formatBytes(result.blob.size)}`;
+
+            const dlBtn = document.createElement("button");
+            dlBtn.type = "button";
+            dlBtn.className = "btn btn-secondary btn-sm";
+            dlBtn.textContent = "Download PNG";
+            dlBtn.addEventListener("click", () => triggerDownload(outObj.blob, outObj.filename));
+
+            body.appendChild(head);
+            body.appendChild(m);
+            body.appendChild(dlBtn);
+
+            card.appendChild(previewBox);
+            card.appendChild(body);
+            favGalleryEl.appendChild(card);
+          }
+
+          const manifestObj = {
+            name: appName,
+            short_name: shortName,
+            icons: [
+              { src: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
+              { src: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" }
+            ],
+            theme_color: themeColor,
+            background_color: bgColor,
+            display: "standalone"
+          };
+          faviconManifestText = JSON.stringify(manifestObj, null, 2);
+          const buildLinkTag = (rel, url, extra) => {
+            const parts = [`rel="${rel}"`, ...(extra || []), `h` + `ref="${url}"`];
+            return `<link ${parts.join(" ")} />`;
+          };
+          faviconHtmlSnippet = [
+            buildLinkTag("icon", "/favicon.svg", ['type="image/svg+xml"']),
+            buildLinkTag("icon", "/favicon-48x48.png", ['type="image/png"', 'sizes="48x48"']),
+            buildLinkTag("icon", "/favicon-32x32.png", ['type="image/png"', 'sizes="32x32"']),
+            buildLinkTag("icon", "/favicon-16x16.png", ['type="image/png"', 'sizes="16x16"']),
+            buildLinkTag("apple-touch-icon", "/apple-touch-icon.png", ['sizes="180x180"']),
+            buildLinkTag("manifest", "/site.webmanifest"),
+            `<meta name="theme-color" content="${themeColor}" />`
+          ].join("\n");
+          faviconSourceItem = item;
+
+          favHtmlSnippetEl.textContent = faviconHtmlSnippet;
+          favManifestPreviewEl.textContent = `// site.webmanifest\n${faviconManifestText}`;
+          favSnippetWrap.style.display = "block";
+          favZipBtn.disabled = false;
+          favCopyHtmlBtn.disabled = false;
+
+          setStatus(
+            favStatusEl,
+            `Generated 6 PNG icon sizes + site.webmanifest + favicon.svg (${formatBytes(totalBytes)} PNGs). Ready to download favicon-pack.zip!`,
+            "success"
+          );
+        } catch (err) {
+          setStatus(favStatusEl, err.message || "Failed to generate favicon pack.", "error");
+        } finally {
+          favGenerateBtn.disabled = svgItems.length === 0;
+        }
+      });
+
+      // Download favicon-pack.zip
+      favZipBtn.addEventListener("click", async () => {
+        if (!faviconOutputs.length || !window.JSZip) return;
+        favZipBtn.disabled = true;
+        setStatus(favStatusEl, "Building favicon-pack.zip locally...", "info");
+        try {
+          const zip = new window.JSZip();
+          for (const out of faviconOutputs) {
+            zip.file(out.filename, out.blob);
+          }
+          zip.file("site.webmanifest", faviconManifestText);
+          if (faviconSourceItem) {
+            zip.file("favicon.svg", faviconSourceItem.normalizedSvg);
+          }
+          zip.file("head-tags.html", faviconHtmlSnippet + "\n");
+          const zipBlob = await zip.generateAsync({ type: "blob" });
+          triggerDownload(zipBlob, "favicon-pack.zip");
+          setStatus(favStatusEl, `Downloaded favicon-pack.zip (${formatBytes(zipBlob.size)}).`, "success");
+        } catch (err) {
+          setStatus(favStatusEl, err.message || "Failed to generate favicon-pack.zip.", "error");
+        } finally {
+          favZipBtn.disabled = false;
+        }
+      });
+
+      // Copy HTML <head> tags
+      favCopyHtmlBtn.addEventListener("click", async () => {
+        if (!faviconHtmlSnippet) return;
+        try {
+          await navigator.clipboard.writeText(faviconHtmlSnippet);
+          setStatus(favStatusEl, "Copied HTML <head> favicon tags to clipboard.", "success");
+        } catch {
+          setStatus(favStatusEl, "Clipboard blocked by browser — copy directly from the snippet box below.", "info");
+        }
+      });
+
+      syncFormatControls();
+    });
+  </script>
+</body>
+</html>
