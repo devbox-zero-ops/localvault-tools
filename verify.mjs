@@ -9,6 +9,7 @@ const docsDir = path.join(__dirname, "docs");
 const require = createRequire(import.meta.url);
 const STL = require("./docs/stl-engine.js");
 const EXIF = require("./docs/exif-engine.js");
+const QR = require("./docs/qr-engine.js");
 
 let passed = 0;
 function check(name, fn) {
@@ -24,6 +25,7 @@ const guideFiles = [
 ];
 
 const newUtilityPages = [
+  "qr-code-generator-offline.html",
   "svg-to-png-offline.html",
   "free-invoice-generator-offline.html",
   "pdf-to-jpg-offline.html",
@@ -33,6 +35,7 @@ const newUtilityPages = [
 
 const htmlFiles = [
   "index.html",
+  "qr-code-generator-offline.html",
   "svg-to-png-offline.html",
   "free-invoice-generator-offline.html",
   "pdf-to-jpg-offline.html",
@@ -49,6 +52,7 @@ const htmlFiles = [
 
 const toolPages = [
   "index.html",
+  "qr-code-generator-offline.html",
   "svg-to-png-offline.html",
   "free-invoice-generator-offline.html",
   "pdf-to-jpg-offline.html",
@@ -65,6 +69,8 @@ const infraFiles = [
   "app.js",
   "stl-engine.js",
   "exif-engine.js",
+  "qrcode.min.js",
+  "qr-engine.js",
   "ads-config.js",
   "sitemap.xml",
   "robots.txt",
@@ -158,14 +164,18 @@ check("All relative internal links across docs/ HTML files resolve cleanly", () 
   }
 });
 
-// 3d. Verify sitemap.xml contains all 15 live URLs
-check("sitemap.xml contains all 15 live GitHub Pages URLs", () => {
+// 3d. Verify sitemap.xml contains all 16 live URLs
+check("sitemap.xml contains all 16 live GitHub Pages URLs", () => {
   const xml = fs.readFileSync(path.join(docsDir, "sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1]);
-  assert.equal(locs.length, 15, `Expected 15 URLs in sitemap.xml, found ${locs.length}`);
+  assert.equal(locs.length, 16, `Expected 16 URLs in sitemap.xml, found ${locs.length}`);
   for (const url of locs) {
     assert.ok(url.startsWith("https://devbox-zero-ops.github.io/localvault-tools/"), `Unexpected sitemap host: ${url}`);
   }
+  assert.ok(
+    locs.includes("https://devbox-zero-ops.github.io/localvault-tools/qr-code-generator-offline.html"),
+    "Missing qr-code-generator-offline.html in sitemap.xml"
+  );
   assert.ok(
     locs.includes("https://devbox-zero-ops.github.io/localvault-tools/svg-to-png-offline.html"),
     "Missing svg-to-png-offline.html in sitemap.xml"
@@ -268,7 +278,7 @@ check("svg-to-png-offline.html includes JSZip 3.10.1, raster & favicon controls,
     new Function(m[1]);
   }
 
-  // Confirm all 15 HTML pages include internal link to svg-to-png-offline.html
+  // Confirm all 16 HTML pages include internal link to svg-to-png-offline.html
   for (const f of htmlFiles) {
     const pageHtml = fs.readFileSync(path.join(docsDir, f), "utf8");
     assert.ok(
@@ -276,6 +286,86 @@ check("svg-to-png-offline.html includes JSZip 3.10.1, raster & favicon controls,
       `Missing internal link to svg-to-png-offline.html in docs/${f}`
     );
   }
+});
+
+// 3h. Verify qr-code-generator-offline.html engine, 4 modes, controls, inline JS syntax, 450+ word guide & site-wide links
+check("qr-code-generator-offline.html includes offline QR engine, 4 modes, controls, valid inline JS, 450+ word guide & site-wide links", () => {
+  const html = fs.readFileSync(path.join(docsDir, "qr-code-generator-offline.html"), "utf8");
+  assert.ok(html.includes('<meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">'), "Missing Monetag meta tag");
+  assert.ok(html.includes('src="qrcode.min.js"'), "Missing local qrcode.min.js script");
+  assert.ok(html.includes('src="qr-engine.js"'), "Missing local qr-engine.js script");
+  for (const mode of ["url", "wifi", "text", "vcard"]) {
+    assert.ok(html.includes(`data-qr-mode="${mode}"`), `Missing QR mode tab: ${mode}`);
+    assert.ok(html.includes(`data-qr-panel="${mode}"`), `Missing QR mode panel: ${mode}`);
+  }
+  for (const size of ["256", "512", "1024", "2048"]) {
+    assert.ok(html.includes(`value="${size}"`), `Missing output size option ${size}`);
+  }
+  for (const ecc of ["L", "M", "Q", "H"]) {
+    assert.ok(html.includes(`value="${ecc}"`), `Missing error correction option ${ecc}`);
+  }
+  assert.ok(html.includes("Download PNG"), "Missing Download PNG button");
+  assert.ok(html.includes("Download SVG"), "Missing Download SVG button");
+  assert.ok(html.includes("Load Sample"), "Missing Load Sample button");
+  assert.ok(html.includes('id="qr-preview-canvas"'), "Missing live preview canvas");
+
+  const proseMatch = html.match(/<article class="prose">([\s\S]*?)<\/article>/i);
+  assert.ok(proseMatch, 'Missing <article class="prose"> guide');
+  const words = proseMatch[1].replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  assert.ok(words >= 450, `Expected >=450 words in QR prose guide, found ${words}`);
+
+  const inlineScripts = [...html.matchAll(/<script(?![^>]*(?:\bsrc=|type="application\/ld\+json"))[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert.ok(inlineScripts.length >= 2, "Expected Monetag + app inline <script> blocks");
+  for (const m of inlineScripts) {
+    new Function(m[1]);
+  }
+
+  // Confirm all 16 HTML pages include internal link to qr-code-generator-offline.html
+  for (const f of htmlFiles) {
+    const pageHtml = fs.readFileSync(path.join(docsDir, f), "utf8");
+    assert.ok(
+      pageHtml.includes("qr-code-generator-offline.html"),
+      `Missing internal link to qr-code-generator-offline.html in docs/${f}`
+    );
+  }
+});
+
+// 4c. Test QR engine payload builders (Wi-Fi, vCard 3.0), matrix encoding (L/M/Q/H), SVG export & contrast ratio
+check("QR engine encodes URL, Wi-Fi, vCard 3.0 matrices across L/M/Q/H and builds valid vector SVG", () => {
+  const wifi = QR.buildWifiPayload({ ssid: "Cafe;Guest:5G", encryption: "WPA", password: "Pass\\word;1", hidden: true });
+  assert.equal(wifi, "WIFI:T:WPA;S:Cafe\\;Guest\\:5G;P:Pass\\\\word\\;1;H:true;;");
+
+  const openWifi = QR.buildWifiPayload({ ssid: "PublicFree", encryption: "nopass", password: "ignored" });
+  assert.equal(openWifi, "WIFI:T:NOPASS;S:PublicFree;;");
+
+  const vcard = QR.buildVcardPayload({
+    firstName: "Alex",
+    lastName: "Rivera",
+    org: "Harbor Roasters Co.",
+    title: "Operations Manager",
+    phone: "+1-555-0194",
+    email: "alex@harborroasters.example",
+    website: "https://harborroasters.example",
+    address: "420 Market St, Seattle, WA"
+  });
+  assert.ok(vcard.startsWith("BEGIN:VCARD\nVERSION:3.0\n"), "Invalid vCard 3.0 header");
+  assert.ok(vcard.includes("FN:Alex Rivera"), "Missing FN in vCard");
+  assert.ok(vcard.includes("TEL;TYPE=CELL:+1-555-0194"), "Missing TEL in vCard");
+  assert.ok(vcard.endsWith("\nEND:VCARD"), "Invalid vCard footer");
+
+  for (const ecc of ["L", "M", "Q", "H"]) {
+    const mat = QR.encodeMatrix("https://devbox-zero-ops.github.io/localvault-tools/qr-code-generator-offline.html", ecc);
+    assert.ok(mat.count >= 21, `Invalid QR module count for ECC ${ecc}: ${mat.count}`);
+    assert.equal(mat.ecc, ecc);
+    const svg = QR.buildQrSvg(mat, { fgColor: "#0f172a", bgColor: "#ffffff", margin: 4, size: 1024 });
+    assert.ok(svg.startsWith("<svg "), "SVG must start with <svg");
+    assert.ok(svg.includes(`viewBox="0 0 ${mat.count + 8} ${mat.count + 8}"`), "SVG viewBox quiet-zone mismatch");
+    assert.ok(svg.includes('width="1024" height="1024"'), "SVG width/height mismatch");
+    assert.ok(svg.includes("<path d=\"M"), "SVG missing QR module path");
+  }
+
+  assert.ok(QR.contrastRatio("#0f172a", "#ffffff") > 15, "Dark-on-white contrast should be > 15");
+  assert.ok(QR.contrastRatio("#e2e8f0", "#ffffff") < 2, "Light-on-white contrast should be < 2");
 });
 
 // 4. Test STL ASCII parser, volume/surface math, print estimator & binary compression

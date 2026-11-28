@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Static QR Code Generator (Offline, Never Expires, No Sign-Up) | LocalVault Tools</title>
+  <meta name="description" content="Create permanent static QR codes offline with zero sign-up, zero tracking redirects, and zero expiration. Generate URL, Wi-Fi, plain text, and vCard 3.0 contact QR codes with custom colors, error correction (L/M/Q/H), and crisp PNG (up to 2048px) or vector SVG download." />
+  <link rel="canonical" href="https://devbox-zero-ops.github.io/localvault-tools/qr-code-generator-offline.html" />
+  <meta property="og:title" content="Free Static QR Code Generator (Offline, Never Expires, No Sign-Up) | LocalVault Tools" />
+  <meta property="og:description" content="100% browser-local static QR code maker for URLs, Wi-Fi networks, plain text, and vCard 3.0 contacts. Instant live preview, custom colors, error correction, and crisp PNG/SVG downloads that never expire." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://devbox-zero-ops.github.io/localvault-tools/qr-code-generator-offline.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .qr-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(290px, 0.9fr);
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .qr-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+    .qr-mode-panel {
+      display: none;
+    }
+    .qr-mode-panel.is-active {
+      display: block;
+    }
+    .qr-textarea {
+      width: 100%;
+      min-height: 112px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .qr-textarea:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .qr-inline-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .qr-color-input {
+      width: 44px;
+      height: 36px;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      cursor: pointer;
+    }
+    .qr-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      min-height: 38px;
+    }
+    .qr-checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .qr-preview-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      overflow: hidden;
+      position: sticky;
+      top: 84px;
+    }
+    .qr-preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.84rem;
+    }
+    .qr-preview-meta {
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+    .qr-canvas-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      min-height: 290px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.08), transparent 65%);
+    }
+    .qr-canvas-stage canvas {
+      width: 248px;
+      height: 248px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.32);
+      image-rendering: pixelated;
+    }
+    .qr-preview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .qr-preview-actions .btn {
+      flex: 1 1 130px;
+      text-align: center;
+    }
+    .qr-payload-box {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-input);
+    }
+    .qr-payload-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .qr-payload-code {
+      margin: 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 112px;
+      overflow-y: auto;
+    }
+    .qr-contrast-warn {
+      display: none;
+      margin: 10px 14px 0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--warning);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .qr-contrast-warn.is-visible {
+      display: block;
+    }
+    .qr-style-section {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .qr-style-section h3 {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocalVault Free Static QR Code Generator (Offline)",
+    "url": "https://devbox-zero-ops.github.io/localvault-tools/qr-code-generator-offline.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free 100% browser-local static QR code generator that never expires and requires no sign-up. Encode URLs, Wi-Fi credentials, plain text, and vCard 3.0 contact cards offline with custom colors, error correction (L/M/Q/H), quiet-zone margins, and crisp PNG or vector SVG downloads.",
+    "featureList": [
+      "4 practical static QR modes: URL / Link, Wi-Fi Network (WIFI:T:WPA), Plain Text / Note, and Contact Card (vCard 3.0)",
+      "100% browser-local QR matrix encoding with zero server calls, zero tracking redirects, and zero expiration",
+      "Custom foreground and background colors with automatic scan-contrast warning",
+      "Configurable error correction levels (L 7%, M 15%, Q 25%, H 30%) and quiet-zone margin",
+      "Instant live preview with 1-click Download PNG (256px, 512px, 1024px, 2048px) and crisp vector Download SVG"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do static QR codes created with this generator ever expire?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Every QR code created here is a true static QR code whose data—your exact URL, Wi-Fi credentials, plain text, or vCard contact—is encoded directly into the black-and-white pattern. There is no third-party redirect server, subscription paywall, or scan limit, so printed QR codes work forever."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my Wi-Fi password or personal contact information sent to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. The QR code encoder runs 100% locally inside your browser using embedded JavaScript. Your Wi-Fi password, vCard phone number, and private links never leave your device, and the tool continues to work even if you disconnect from the internet after loading the page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I download PNG or SVG for printing menus, flyers, and signs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Download SVG for professional print designs, Adobe Illustrator, Figma, Canva, posters, and banners because vector SVG scales to any physical size with razor-sharp edges. Choose 1024px or 2048px PNG if you are pasting the QR code into Word, Google Docs, PowerPoint, or social media posts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which error correction level (L, M, Q, or H) should I pick?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Level M (15% recovery) is the best default for digital screens, flyers, and clean indoor signs. Choose Q (25%) or H (30%) for outdoor stickers, laminated restaurant menus, or product packaging that may get scuffed, folded, or partially smudged. Use L (7%) when encoding long vCards or long URLs to keep the pattern less dense."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do Wi-Fi QR codes connect phones automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Modern iOS and Android cameras natively recognize the standard WIFI:T:WPA;S:NetworkName;P:Password;; string format. When a guest points their phone camera at the printed QR code, a prompt pops up to join your Wi-Fi network with one tap—no typing long passwords."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>(function(s){s.dataset.zone='12368902',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">LV</span>
+        <span>LocalVault Tools</span>
+      </a>
+      <div class="header-right">
+        <span class="trust-badge">
+          <span class="trust-dot" aria-hidden="true"></span>
+          100% Browser-Local — Zero File Uploads
+        </span>
+        <button id="theme-toggle" class="theme-toggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Free Static QR Code Generator (Offline)</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Free Static QR Code Generator (Offline, Never Expires)</h1>
+      <p class="hero-sub">
+        Create permanent <strong>static QR codes</strong> directly in your browser with <strong>no sign-up, no tracking redirects, and zero expiration</strong>. Build QR codes for <strong>URLs, Wi-Fi networks, plain text, and vCard 3.0 contact cards</strong>, customize colors and error correction, and download print-ready <strong>PNG (up to 2048px)</strong> or infinite-resolution <strong>SVG</strong> files offline.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">Never Expires · No Redirects</span>
+        <span class="pill">URL · Wi-Fi · Text · vCard 3.0</span>
+        <span class="pill">Print-Ready PNG &amp; Vector SVG</span>
+        <span class="pill">100% Offline After Load</span>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="top-banner" aria-label="Advertisement"></div>
+
+    <section class="tool-panel is-active" aria-label="Free Static QR Code Generator">
+      <div class="panel-header">
+        <div>
+          <h2>Choose QR Content Type</h2>
+          <p>Everything encodes locally in RAM. Your Wi-Fi passwords, private URLs, and contact details never touch a server.</p>
+        </div>
+        <button id="qr-sample-btn" class="btn btn-secondary btn-sm" type="button">Load Sample</button>
+      </div>
+
+      <div class="subtabs" role="tablist" aria-label="QR Code Content Modes">
+        <button class="subtab is-active" role="tab" aria-selected="true" data-qr-mode="url" type="button">1. URL / Link</button>
+        <button class="subtab" role="tab" aria-selected="false" data-qr-mode="wifi" type="button">2. Wi-Fi Network</button>
+        <button class="subtab" role="tab" aria-selected="false" data-qr-mode="text" type="button">3. Plain Text / Note</button>
+        <button class="subtab" role="tab" aria-selected="false" data-qr-mode="vcard" type="button">4. Contact Card (vCard 3.0)</button>
+      </div>
+
+      <div class="qr-workspace">
+        <!-- LEFT COLUMN: INPUTS & STYLE CONTROLS -->
+        <div>
+          <!-- MODE 1: URL / LINK -->
+          <div class="qr-mode-panel is-active" data-qr-panel="url">
+            <div class="field">
+              <label for="qr-url-input">Website URL or Link</label>
+              <input id="qr-url-input" type="url" value="https://devbox-zero-ops.github.io/localvault-tools/" placeholder="https://example.com/menu" autocomplete="off" />
+            </div>
+            <p class="thumb-meta" style="margin-top: 8px;">Include <code>https://</code> so phone cameras open the link directly in one tap.</p>
+          </div>
+
+          <!-- MODE 2: WI-FI NETWORK -->
+          <div class="qr-mode-panel" data-qr-panel="wifi">
+            <div class="controls-grid">
+              <div class="field">
+                <label for="qr-wifi-ssid">Network Name (SSID)</label>
+                <input id="qr-wifi-ssid" type="text" placeholder="CafeGuest_5G" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="qr-wifi-enc">Security / Encryption</label>
+                <select id="qr-wifi-enc">
+                  <option value="WPA" selected>WPA / WPA2 / WPA3 (Most Routers)</option>
+                  <option value="WEP">WEP (Legacy)</option>
+                  <option value="nopass">None (Open Network)</option>
+                </select>
+              </div>
+              <div class="field" id="qr-wifi-pass-field">
+                <label for="qr-wifi-pass">Wi-Fi Password</label>
+                <input id="qr-wifi-pass" type="text" placeholder="Enter Wi-Fi password" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label>Visibility</label>
+                <label class="qr-checkbox-label">
+                  <input id="qr-wifi-hidden" type="checkbox" />
+                  <span>Hidden SSID Network</span>
+                </label>
+              </div>
+            </div>
+            <p class="thumb-meta" style="margin-top: 8px;">Formats standard <code>WIFI:T:WPA;S:...;P:...;;</code> string recognized natively by iOS &amp; Android cameras.</p>
+          </div>
+
+          <!-- MODE 3: PLAIN TEXT / NOTE -->
+          <div class="qr-mode-panel" data-qr-panel="text">
+            <div class="field">
+              <label for="qr-text-input">Plain Text, Coupon Code, or Note</label>
+              <textarea id="qr-text-input" class="qr-textarea" placeholder="Type any message, serial number, event check-in note, or discount code..."></textarea>
+            </div>
+            <p class="thumb-meta" style="margin-top: 8px;">Supports UTF-8 text and multi-line notes. Shorter text creates larger, easier-to-scan squares.</p>
+          </div>
+
+          <!-- MODE 4: CONTACT CARD (VCARD 3.0) -->
+          <div class="qr-mode-panel" data-qr-panel="vcard">
+            <div class="controls-grid">
+              <div class="field">
+                <label for="qr-vc-first">First Name</label>
+                <input id="qr-vc-first" type="text" placeholder="Alex" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="qr-vc-last">Last Name</label>
+                <input id="qr-vc-last" type="text" placeholder="Rivera" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="qr-vc-org">Company / Organization</label>
+                <input id="qr-vc-org" type="text" placeholder="Harbor Roasters Co." autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="qr-vc-title">Job Title</label>
+                <input id="qr-vc-title" type="text" placeholder="Operations Manager" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="qr-vc-phone">Phone Number</label>
+                <input id="qr-vc-phone" type="tel" placeholder="+1-555-0194" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="qr-vc-email">Email Address</label>
+                <input id="qr-vc-email" type="email" placeholder="alex@harborroasters.example" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="qr-vc-web">Website</label>
+                <input id="qr-vc-web" type="url" placeholder="https://harborroasters.example" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="qr-vc-addr">Street Address / City</label>
+                <input id="qr-vc-addr" type="text" placeholder="420 Market St, Seattle, WA" autocomplete="off" />
+              </div>
+            </div>
+            <p class="thumb-meta" style="margin-top: 8px;">Generates a standard <code>BEGIN:VCARD</code> (Version 3.0) contact card that saves directly to iPhone &amp; Android Contacts.</p>
+          </div>
+
+          <!-- STYLE & EXPORT CONTROLS -->
+          <div class="qr-style-section">
+            <h3>Design, Error Correction &amp; Print Settings</h3>
+            <div class="controls-grid">
+              <div class="field">
+                <label for="qr-fg-color">Foreground Color (Dots)</label>
+                <div class="qr-inline-row" style="min-height: 40px;">
+                  <input id="qr-fg-color" class="qr-color-input" type="color" value="#0f172a" aria-label="QR foreground color" />
+                  <span id="qr-fg-hex" class="thumb-meta">#0f172a</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="qr-bg-color">Background Color</label>
+                <div class="qr-inline-row" style="min-height: 40px;">
+                  <input id="qr-bg-color" class="qr-color-input" type="color" value="#ffffff" aria-label="QR background color" />
+                  <span id="qr-bg-hex" class="thumb-meta">#ffffff</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="qr-ecc">Error Correction Level</label>
+                <select id="qr-ecc">
+                  <option value="L">L — Low (7% recovery · Least dense)</option>
+                  <option value="M" selected>M — Medium (15% recovery · Balanced)</option>
+                  <option value="Q">Q — Quartile (25% recovery · Durable)</option>
+                  <option value="H">H — High (30% recovery · Maximum resilience)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="qr-size">PNG Output Size</label>
+                <select id="qr-size">
+                  <option value="256">256 × 256 px (Small Web / Icons)</option>
+                  <option value="512" selected>512 × 512 px (Web &amp; Slides)</option>
+                  <option value="1024">1024 × 1024 px (Flyers &amp; Menus)</option>
+                  <option value="2048">2048 × 2048 px (Posters &amp; Print Master)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="qr-margin">Quiet-Zone Margin: <span id="qr-margin-val">4 modules</span></label>
+                <input id="qr-margin" type="range" min="0" max="8" step="1" value="4" />
+              </div>
+              <div class="field">
+                <label for="qr-filename">Download Filename</label>
+                <input id="qr-filename" type="text" value="static-qr-code" placeholder="static-qr-code" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <div id="qr-status" class="status-msg" role="status"></div>
+        </div>
+
+        <!-- RIGHT COLUMN: LIVE PREVIEW & 1-CLICK DOWNLOADS -->
+        <aside class="qr-preview-card" aria-label="Live QR Code Preview">
+          <div class="qr-preview-topbar">
+            <strong>Live Static QR Preview</strong>
+            <span id="qr-meta" class="qr-preview-meta">V2 · 25×25 · M</span>
+          </div>
+
+          <div id="qr-contrast-warn" class="qr-contrast-warn" role="alert">
+            Low contrast detected between foreground and background colors. Use a dark foreground on a light background (contrast &ge; 4.5:1) for reliable phone camera scanning.
+          </div>
+
+          <div class="qr-canvas-stage">
+            <canvas id="qr-preview-canvas" width="512" height="512" aria-label="Generated static QR code preview"></canvas>
+          </div>
+
+          <div class="qr-preview-actions">
+            <button id="qr-dl-png-btn" class="btn btn-primary" type="button">Download PNG</button>
+            <button id="qr-dl-svg-btn" class="btn btn-secondary" type="button">Download SVG</button>
+          </div>
+
+          <div class="qr-payload-box">
+            <div class="qr-payload-header">
+              <span>Encoded Static Payload (<span id="qr-byte-count">0</span> bytes)</span>
+              <button id="qr-copy-payload-btn" class="btn btn-secondary btn-sm" type="button" style="padding: 3px 9px; font-size: 0.75rem;">Copy</button>
+            </div>
+            <pre id="qr-payload-preview" class="qr-payload-code"></pre>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="mid-native" aria-label="Advertisement"></div>
+
+    <article class="prose">
+      <h2>Why Static Offline QR Codes Never Expire (Unlike Paid Redirect Trackers)</h2>
+      <p>
+        If you have ever printed restaurant menus, wedding invitations, business cards, or store window signs only to discover two weeks later that the QR code suddenly shows a <em>"This QR code has been deactivated — upgrade to Pro"</em> screen, you were burned by a <strong>dynamic redirect QR code</strong>. Many popular "free" QR websites secretly wrap your URL inside their own short-link tracker so they can count scans and lock your printed signage behind a monthly subscription once a 14-day trial ends.
+      </p>
+      <p>
+        A <strong>true static QR code</strong> works completely differently. Instead of pointing to a middleman tracking domain, the exact destination URL, Wi-Fi login string, plain text note, or vCard 3.0 contact card is encoded mathematically right inside the grid of dark and light squares. Because no remote server or database is involved in resolving the scan, a static QR code <strong>cannot expire, cannot hit a scan cap, and cannot break</strong> even if the website you used to create it disappears years from now.
+      </p>
+      <p>
+        LocalVault's generator runs 100% inside your browser's local JavaScript engine. That means sensitive data—such as your office or guest Wi-Fi password, internal equipment notes, or personal phone number on a vCard—never gets transmitted over the internet, logged in an analytics dashboard, or exposed to third-party trackers.
+      </p>
+
+      <h2>How to Print Crisp, Fast-Scanning QR Codes for Menus, Flyers &amp; Wi-Fi Signs</h2>
+      <p>
+        A QR code that scans instantly on your laptop monitor can still fail on a printed table tent or outdoor flyer if you ignore quiet zones, contrast, or physical size. Follow these practical print rules before sending your artwork to a printer:
+      </p>
+      <ul>
+        <li><strong>Always keep a quiet-zone margin (at least 4 modules):</strong> Phone camera scanners rely on the blank border surrounding the square pattern to locate the three corner finder eyes. Setting the quiet-zone margin to <code>4 modules</code> (the ISO/IEC 18004 standard) guarantees fast detection even when placed on busy posters or colored backgrounds.</li>
+        <li><strong>Use dark dots on a light background:</strong> High contrast is critical under dim restaurant lighting or glare from laminated plastic. Classic dark slate or black (<code>#0f172a</code> / <code>#000000</code>) on pure white (<code>#ffffff</code>) scans fastest across older and newer phones alike. Avoid inverted (light-on-dark) designs unless you test them thoroughly on both iOS and Android.</li>
+        <li><strong>Pick vector SVG for print layouts and 1024px–2048px PNG for documents:</strong> Vector <code>.svg</code> files stay razor-sharp at any size—from a 2 cm business card corner to a 1-meter trade show banner—without blurry anti-aliasing. If you are dropping the code into Microsoft Word, Google Docs, or PowerPoint, export a <code>1024px</code> or <code>2048px</code> PNG so the module edges stay crisp at 300 DPI.</li>
+        <li><strong>Match error correction to the environment:</strong> Error correction adds redundant Reed-Solomon blocks so a scanner can still read a damaged code. Use <code>M (15%)</code> for clean flyers and digital displays, <code>Q (25%)</code> or <code>H (30%)</code> for laminated menus, packaging, or outdoor stickers that might pick up scratches or smudges, and <code>L (7%)</code> when encoding long vCards so the squares stay larger and easier to focus on.</li>
+      </ul>
+
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Print / Display Use Case</th>
+              <th>Recommended Format</th>
+              <th>Min. Print Size</th>
+              <th>Error Correction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Business Cards (vCard / Website)</strong></td>
+              <td><code>SVG</code> or <code>1024px PNG</code></td>
+              <td>2.0 × 2.0 cm (0.8 in)</td>
+              <td><code>L</code> or <code>M</code></td>
+            </tr>
+            <tr>
+              <td><strong>Cafe Wi-Fi Signs &amp; Table Menus</strong></td>
+              <td><code>SVG</code> or <code>1024px PNG</code></td>
+              <td>3.5 × 3.5 cm (1.4 in)</td>
+              <td><code>Q (25%)</code></td>
+            </tr>
+            <tr>
+              <td><strong>Flyers, Brochures &amp; Packaging</strong></td>
+              <td><code>SVG</code> or <code>2048px PNG</code></td>
+              <td>3.0 × 3.0 cm (1.2 in)</td>
+              <td><code>M</code> or <code>Q</code></td>
+            </tr>
+            <tr>
+              <td><strong>Storefront Windows &amp; Posters</strong></td>
+              <td><code>SVG</code> (Vector)</td>
+              <td>10 × 10 cm+ (10:1 scan ratio)</td>
+              <td><code>H (30%)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Verify 100% Offline Privacy in 10 Seconds</h2>
+      <p>
+        Want to confirm that your Wi-Fi password or vCard details truly stay on your device? After this page loads, turn on Airplane Mode or disconnect your Wi-Fi, then switch between the <strong>URL</strong>, <strong>Wi-Fi</strong>, <strong>Plain Text</strong>, and <strong>Contact Card</strong> tabs. The live QR preview updates instantaneously on every keystroke, and both <strong>Download PNG</strong> and <strong>Download SVG</strong> work completely offline with zero network requests.
+      </p>
+    </article>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Do static QR codes created with this generator ever expire?</summary>
+          <p>No. Every QR code created here is a true static QR code whose data—your exact URL, Wi-Fi credentials, plain text, or vCard contact—is encoded directly into the pattern. There is no third-party redirect server, subscription paywall, or scan limit, so printed QR codes work forever.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my Wi-Fi password or personal contact information sent to a server?</summary>
+          <p>Never. The QR code encoder runs 100% locally inside your browser using embedded JavaScript. Your Wi-Fi password, vCard phone number, and private links never leave your device, and the tool continues to work even if you disconnect from the internet after loading the page.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I download PNG or SVG for printing menus, flyers, and signs?</summary>
+          <p>Download <strong>SVG</strong> for professional print designs, Illustrator, Figma, Canva, posters, and banners because vector SVG scales to any physical size with razor-sharp edges. Choose <strong>1024px</strong> or <strong>2048px PNG</strong> if you are pasting the QR code into Word, Google Docs, PowerPoint, or social media posts.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which error correction level (L, M, Q, or H) should I pick?</summary>
+          <p>Level <strong>M (15% recovery)</strong> is the best default for screens, flyers, and indoor signs. Choose <strong>Q (25%)</strong> or <strong>H (30%)</strong> for outdoor stickers, laminated restaurant menus, or packaging that may get scuffed or smudged. Use <strong>L (7%)</strong> for long vCards or long URLs to keep the grid less dense.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do Wi-Fi QR codes connect phones automatically?</summary>
+          <p>Modern iOS and Android cameras natively recognize the standard <code>WIFI:T:WPA;S:NetworkName;P:Password;;</code> format. When a guest points their camera at the printed QR code, a prompt pops up to join your Wi-Fi network in one tap without typing a long password.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>More Private Browser-Local Tools</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Offline SVG to PNG / WebP &amp; Favicon Pack</h3>
+          <p>Convert exported SVG graphics or logos into high-resolution PNG/WebP or a full Favicon Pack ZIP offline.</p>
+          <a class="guide-card-link" href="svg-to-png-offline.html">Open SVG to PNG Converter &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Free Offline Invoice PDF Generator</h3>
+          <p>Create clean A4 or US Letter PDF invoices with live preview, multi-currency totals, and zero watermarks.</p>
+          <a class="guide-card-link" href="free-invoice-generator-offline.html">Open Invoice Generator &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Photo EXIF &amp; GPS Metadata Remover</h3>
+          <p>Inspect camera metadata and GPS coordinates, then strip EXIF/XMP/IPTC tags losslessly in batch offline.</p>
+          <a class="guide-card-link" href="remove-exif-metadata-offline.html">Open EXIF Remover &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="footer-banner" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; 2026 LocalVault Tools. 100% client-side utilities.</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">All Tools</a>
+        <a href="qr-code-generator-offline.html">Offline QR Code Generator</a>
+        <a href="svg-to-png-offline.html">SVG to PNG &amp; Favicon</a>
+        <a href="free-invoice-generator-offline.html">Offline Invoice Generator</a>
+        <a href="pdf-to-jpg-offline.html">PDF to JPG Offline</a>
+        <a href="merge-pdf-offline.html">Merge PDF Offline</a>
+        <a href="split-pdf-offline.html">Split PDF Offline</a>
+        <a href="images-to-pdf-private.html">Images to PDF</a>
+        <a href="batch-image-compressor.html">Batch Image Compressor</a>
+        <a href="remove-exif-metadata-offline.html">Remove EXIF Metadata</a>
+        <a href="stl-analyzer-compressor.html">STL Analyzer</a>
+        <a href="guides/compress-ascii-stl-to-binary.html">STL Compression Guide</a>
+        <a href="guides/merge-pdf-offline-no-upload.html">Offline PDF Guide</a>
+        <a href="guides/batch-compress-images-to-webp-zip.html">WebP Batch Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="qrcode.min.js" defer></script>
+  <script src="qr-engine.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ads-config.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const QR = window.LocalVaultQR;
+      const modeBtns = [...document.querySelectorAll("[data-qr-mode]")];
+      const modePanels = [...document.querySelectorAll("[data-qr-panel]")];
+      const sampleBtn = document.getElementById("qr-sample-btn");
+
+      const urlInput = document.getElementById("qr-url-input");
+      const wifiSsid = document.getElementById("qr-wifi-ssid");
+      const wifiEnc = document.getElementById("qr-wifi-enc");
+      const wifiPassField = document.getElementById("qr-wifi-pass-field");
+      const wifiPass = document.getElementById("qr-wifi-pass");
+      const wifiHidden = document.getElementById("qr-wifi-hidden");
+      const textInput = document.getElementById("qr-text-input");
+
+      const vcFirst = document.getElementById("qr-vc-first");
+      const vcLast = document.getElementById("qr-vc-last");
+      const vcOrg = document.getElementById("qr-vc-org");
+      const vcTitle = document.getElementById("qr-vc-title");
+      const vcPhone = document.getElementById("qr-vc-phone");
+      const vcEmail = document.getElementById("qr-vc-email");
+      const vcWeb = document.getElementById("qr-vc-web");
+      const vcAddr = document.getElementById("qr-vc-addr");
+
+      const fgColorInput = document.getElementById("qr-fg-color");
+      const fgHexEl = document.getElementById("qr-fg-hex");
+      const bgColorInput = document.getElementById("qr-bg-color");
+      const bgHexEl = document.getElementById("qr-bg-hex");
+      const eccSel = document.getElementById("qr-ecc");
+      const sizeSel = document.getElementById("qr-size");
+      const marginInput = document.getElementById("qr-margin");
+      const marginVal = document.getElementById("qr-margin-val");
+      const filenameInput = document.getElementById("qr-filename");
+
+      const canvasEl = document.getElementById("qr-preview-canvas");
+      const metaEl = document.getElementById("qr-meta");
+      const contrastWarnEl = document.getElementById("qr-contrast-warn");
+      const statusEl = document.getElementById("qr-status");
+      const payloadPreviewEl = document.getElementById("qr-payload-preview");
+      const byteCountEl = document.getElementById("qr-byte-count");
+      const dlPngBtn = document.getElementById("qr-dl-png-btn");
+      const dlSvgBtn = document.getElementById("qr-dl-svg-btn");
+      const copyPayloadBtn = document.getElementById("qr-copy-payload-btn");
+
+      let activeMode = "url";
+      let currentMatrix = null;
+      let currentPayload = "";
+
+      function setStatus(msg, type) {
+        if (!msg) {
+          statusEl.className = "status-msg";
+          statusEl.textContent = "";
+          return;
+        }
+        statusEl.className = `status-msg is-visible is-${type || "info"}`;
+        statusEl.textContent = msg;
+      }
+
+      function sanitizeBaseFilename(raw) {
+        const cleaned = String(raw || "static-qr-code")
+          .trim()
+          .replace(/\.(png|svg)$/i, "")
+          .replace(/[\\/:*?"<>|]+/g, "-")
+          .replace(/\s+/g, "-");
+        return cleaned || "static-qr-code";
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function getActivePayload() {
+        if (activeMode === "url") {
+          return urlInput.value.trim();
+        }
+        if (activeMode === "wifi") {
+          return QR.buildWifiPayload({
+            ssid: wifiSsid.value,
+            encryption: wifiEnc.value,
+            password: wifiPass.value,
+            hidden: wifiHidden.checked
+          });
+        }
+        if (activeMode === "text") {
+          return textInput.value.trim();
+        }
+        if (activeMode === "vcard") {
+          return QR.buildVcardPayload({
+            firstName: vcFirst.value,
+            lastName: vcLast.value,
+            org: vcOrg.value,
+            title: vcTitle.value,
+            phone: vcPhone.value,
+            email: vcEmail.value,
+            website: vcWeb.value,
+            address: vcAddr.value
+          });
+        }
+        return "";
+      }
+
+      function getStyleOptions() {
+        return {
+          fgColor: fgColorInput.value,
+          bgColor: bgColorInput.value,
+          ecc: eccSel.value,
+          size: parseInt(sizeSel.value, 10) || 512,
+          margin: parseInt(marginInput.value, 10)
+        };
+      }
+
+      function updateWifiPasswordVisibility() {
+        wifiPassField.style.display = wifiEnc.value === "nopass" ? "none" : "";
+      }
+
+      function renderLiveQr() {
+        const opts = getStyleOptions();
+        fgHexEl.textContent = opts.fgColor;
+        bgHexEl.textContent = opts.bgColor;
+        marginVal.textContent = `${opts.margin} ${opts.margin === 1 ? "module" : "modules"}`;
+
+        const ratio = QR.contrastRatio(opts.fgColor, opts.bgColor);
+        contrastWarnEl.classList.toggle("is-visible", ratio < 3.5);
+
+        const payload = getActivePayload();
+        currentPayload = payload;
+        payloadPreviewEl.textContent = payload || "(Enter content on the left to generate a static QR code)";
+
+        if (!payload) {
+          currentMatrix = null;
+          byteCountEl.textContent = "0";
+          metaEl.textContent = "Waiting for input";
+          dlPngBtn.disabled = true;
+          dlSvgBtn.disabled = true;
+          copyPayloadBtn.disabled = true;
+          const ctx = canvasEl.getContext("2d");
+          canvasEl.width = 256;
+          canvasEl.height = 256;
+          ctx.fillStyle = opts.bgColor;
+          ctx.fillRect(0, 0, 256, 256);
+          setStatus("", "info");
+          return;
+        }
+
+        try {
+          const matrix = QR.encodeMatrix(payload, opts.ecc);
+          currentMatrix = matrix;
+          QR.renderQrToCanvas(canvasEl, matrix, {
+            fgColor: opts.fgColor,
+            bgColor: opts.bgColor,
+            margin: opts.margin,
+            size: Math.min(opts.size, 512)
+          });
+          byteCountEl.textContent = String(matrix.byteLength);
+          metaEl.textContent = `V${matrix.version} · ${matrix.count}×${matrix.count} · ECC ${matrix.ecc}`;
+          dlPngBtn.disabled = false;
+          dlSvgBtn.disabled = false;
+          copyPayloadBtn.disabled = false;
+          setStatus("", "info");
+        } catch (err) {
+          currentMatrix = null;
+          dlPngBtn.disabled = true;
+          dlSvgBtn.disabled = true;
+          metaEl.textContent = "Payload too long";
+          setStatus(`Unable to encode QR code: ${err && err.message ? err.message : "Text exceeds maximum QR capacity."}`, "error");
+        }
+      }
+
+      function switchMode(mode) {
+        activeMode = mode;
+        modeBtns.forEach((btn) => {
+          const isMatch = btn.getAttribute("data-qr-mode") === mode;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+        modePanels.forEach((panel) => {
+          panel.classList.toggle("is-active", panel.getAttribute("data-qr-panel") === mode);
+        });
+        renderLiveQr();
+      }
+
+      function loadSampleForActiveMode() {
+        if (activeMode === "url") {
+          urlInput.value = "https://devbox-zero-ops.github.io/localvault-tools/qr-code-generator-offline.html";
+          filenameInput.value = "localvault-url-qr";
+        } else if (activeMode === "wifi") {
+          wifiSsid.value = "HarborCafe_Guest";
+          wifiEnc.value = "WPA";
+          wifiPass.value = "Espresso2026!";
+          wifiHidden.checked = false;
+          updateWifiPasswordVisibility();
+          filenameInput.value = "harbor-cafe-wifi-qr";
+        } else if (activeMode === "text") {
+          textInput.value = "Welcome to Workshop Room 3B!\nShow this code at check-in for your badge & Wi-Fi pass.";
+          filenameInput.value = "event-note-qr";
+        } else if (activeMode === "vcard") {
+          vcFirst.value = "Alex";
+          vcLast.value = "Rivera";
+          vcOrg.value = "Harbor Roasters Co.";
+          vcTitle.value = "Operations Manager";
+          vcPhone.value = "+1-555-0194";
+          vcEmail.value = "alex@harborroasters.example";
+          vcWeb.value = "https://harborroasters.example";
+          vcAddr.value = "420 Market St, Seattle, WA";
+          filenameInput.value = "alex-rivera-vcard-qr";
+        }
+        renderLiveQr();
+        setStatus(`Loaded sample ${activeMode.toUpperCase()} data — ready to download PNG or SVG.`, "success");
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchMode(btn.getAttribute("data-qr-mode"));
+        });
+      });
+
+      sampleBtn.addEventListener("click", loadSampleForActiveMode);
+
+      [
+        urlInput, wifiSsid, wifiPass, textInput,
+        vcFirst, vcLast, vcOrg, vcTitle, vcPhone, vcEmail, vcWeb, vcAddr,
+        fgColorInput, bgColorInput, marginInput
+      ].forEach((el) => {
+        el.addEventListener("input", renderLiveQr);
+      });
+
+      [wifiEnc, wifiHidden, eccSel, sizeSel].forEach((el) => {
+        el.addEventListener("change", () => {
+          updateWifiPasswordVisibility();
+          renderLiveQr();
+        });
+      });
+
+      dlPngBtn.addEventListener("click", () => {
+        if (!currentMatrix) return;
+        const opts = getStyleOptions();
+        const exportCanvas = document.createElement("canvas");
+        QR.renderQrToCanvas(exportCanvas, currentMatrix, {
+          fgColor: opts.fgColor,
+          bgColor: opts.bgColor,
+          margin: opts.margin,
+          size: opts.size
+        });
+        const base = sanitizeBaseFilename(filenameInput.value);
+        exportCanvas.toBlob((blob) => {
+          if (!blob) return;
+          triggerDownload(blob, `${base}-${opts.size}px.png`);
+          setStatus(`Downloaded ${base}-${opts.size}px.png (${opts.size}×${opts.size} px) locally.`, "success");
+        }, "image/png");
+      });
+
+      dlSvgBtn.addEventListener("click", () => {
+        if (!currentMatrix) return;
+        const opts = getStyleOptions();
+        const svgMarkup = QR.buildQrSvg(currentMatrix, {
+          fgColor: opts.fgColor,
+          bgColor: opts.bgColor,
+          margin: opts.margin,
+          size: opts.size
+        });
+        const base = sanitizeBaseFilename(filenameInput.value);
+        const blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+        triggerDownload(blob, `${base}.svg`);
+        setStatus(`Downloaded crisp vector ${base}.svg locally.`, "success");
+      });
+
+      copyPayloadBtn.addEventListener("click", async () => {
+        if (!currentPayload) return;
+        try {
+          await navigator.clipboard.writeText(currentPayload);
+          setStatus("Copied encoded QR payload to clipboard.", "success");
+        } catch {
+          setStatus("Copy blocked by browser permissions — select the payload text manually.", "info");
+        }
+      });
+
+      updateWifiPasswordVisibility();
+      renderLiveQr();
+    });
+  </script>
+</body>
+</html>
