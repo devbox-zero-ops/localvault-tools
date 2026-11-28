@@ -8,6 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.join(__dirname, "docs");
 const require = createRequire(import.meta.url);
 const STL = require("./docs/stl-engine.js");
+const EXIF = require("./docs/exif-engine.js");
 
 let passed = 0;
 function check(name, fn) {
@@ -22,11 +23,18 @@ const guideFiles = [
   "guides/batch-compress-images-to-webp-zip.html"
 ];
 
+const newUtilityPages = [
+  "remove-exif-metadata-offline.html",
+  "split-pdf-offline.html"
+];
+
 const htmlFiles = [
   "index.html",
   "merge-pdf-offline.html",
+  "split-pdf-offline.html",
   "images-to-pdf-private.html",
   "batch-image-compressor.html",
+  "remove-exif-metadata-offline.html",
   "stl-analyzer-compressor.html",
   ...guideFiles,
   "privacy.html",
@@ -36,8 +44,10 @@ const htmlFiles = [
 const toolPages = [
   "index.html",
   "merge-pdf-offline.html",
+  "split-pdf-offline.html",
   "images-to-pdf-private.html",
   "batch-image-compressor.html",
+  "remove-exif-metadata-offline.html",
   "stl-analyzer-compressor.html"
 ];
 
@@ -45,6 +55,7 @@ const infraFiles = [
   "styles.css",
   "app.js",
   "stl-engine.js",
+  "exif-engine.js",
   "ads-config.js",
   "sitemap.xml",
   "robots.txt",
@@ -105,6 +116,23 @@ for (const f of guideFiles) {
   });
 }
 
+// 3b2. Check new utility pages have SoftwareApplication + FAQPage JSON-LD, canonical URL, OpenGraph & Monetag zone #12368902
+for (const f of newUtilityPages) {
+  check(`Utility SEO, SoftwareApplication + FAQPage JSON-LD & Monetag valid in docs/${f}`, () => {
+    const html = fs.readFileSync(path.join(docsDir, f), "utf8");
+    assert.ok(
+      html.includes(`<link rel="canonical" href="https://devbox-zero-ops.github.io/localvault-tools/${f}"`),
+      `Missing canonical URL in ${f}`
+    );
+    assert.ok(html.includes('property="og:title"'), `Missing og:title in ${f}`);
+    assert.ok(html.includes('property="og:description"'), `Missing og:description in ${f}`);
+    assert.ok(html.includes('property="og:url"'), `Missing og:url in ${f}`);
+    assert.ok(html.includes("dataset.zone='12368902'"), `Missing Monetag zone 12368902 in ${f}`);
+    assert.ok(html.includes('"@type": "SoftwareApplication"'), `Missing SoftwareApplication JSON-LD in ${f}`);
+    assert.ok(html.includes('"@type": "FAQPage"'), `Missing FAQPage JSON-LD in ${f}`);
+  });
+}
+
 // 3c. Verify all relative href/src internal links across all HTML files resolve to existing files
 check("All relative internal links across docs/ HTML files resolve cleanly", () => {
   for (const f of htmlFiles) {
@@ -121,14 +149,22 @@ check("All relative internal links across docs/ HTML files resolve cleanly", () 
   }
 });
 
-// 3d. Verify sitemap.xml contains all 10 live URLs
-check("sitemap.xml contains all 10 live GitHub Pages URLs", () => {
+// 3d. Verify sitemap.xml contains all 12 live URLs
+check("sitemap.xml contains all 12 live GitHub Pages URLs", () => {
   const xml = fs.readFileSync(path.join(docsDir, "sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1]);
-  assert.equal(locs.length, 10, `Expected 10 URLs in sitemap.xml, found ${locs.length}`);
+  assert.equal(locs.length, 12, `Expected 12 URLs in sitemap.xml, found ${locs.length}`);
   for (const url of locs) {
     assert.ok(url.startsWith("https://devbox-zero-ops.github.io/localvault-tools/"), `Unexpected sitemap host: ${url}`);
   }
+  assert.ok(
+    locs.includes("https://devbox-zero-ops.github.io/localvault-tools/remove-exif-metadata-offline.html"),
+    "Missing remove-exif-metadata-offline.html in sitemap.xml"
+  );
+  assert.ok(
+    locs.includes("https://devbox-zero-ops.github.io/localvault-tools/split-pdf-offline.html"),
+    "Missing split-pdf-offline.html in sitemap.xml"
+  );
 });
 
 // 4. Test STL ASCII parser, volume/surface math, print estimator & binary compression
@@ -164,6 +200,48 @@ check("STL ASCII 10x10x10mm cube parses to exact 1.00 cm³ volume & 6.00 cm² su
   const reAnalysis = STL.analyzeMesh(reparsed);
   assert.ok(Math.abs(reAnalysis.volumeCm3 - 1.0) < 1e-5, `Binary roundtrip volume mismatch: ${reAnalysis.volumeCm3}`);
   assert.ok(Math.abs(reAnalysis.surfaceAreaCm2 - 6.0) < 1e-5, `Binary roundtrip area mismatch: ${reAnalysis.surfaceAreaCm2}`);
+});
+
+// 4b. Test JPEG EXIF/GPS parser & lossless APP1 segment stripper
+check("JPEG EXIF/GPS parser detects camera & GPS tags and lossless stripper removes APP1 cleanly", () => {
+  const sampleJpeg = EXIF.createSampleJpegWithExif();
+  const before = EXIF.parseJpegMetadata(sampleJpeg);
+  assert.equal(before.isJpeg, true, "Sample should be detected as JPEG");
+  assert.equal(before.hasExif, true, "Sample should contain EXIF APP1");
+  assert.equal(before.hasGps, true, "Sample should contain GPS IFD");
+  assert.equal(before.make, "Canon", `Expected Make=Canon, got ${before.make}`);
+  assert.equal(before.model, "EOS R6", `Expected Model=EOS R6, got ${before.model}`);
+  assert.equal(before.software, "Firmware 1.8.0", `Expected Software=Firmware 1.8.0, got ${before.software}`);
+  assert.equal(before.dateTaken, "2026:05:14 14:22:10", `Unexpected DateTime: ${before.dateTaken}`);
+  assert.ok(before.gps && Math.abs(before.gps.lat - 37.775) < 1e-3, `Unexpected GPS lat: ${before.gps?.lat}`);
+  assert.ok(before.gps && Math.abs(before.gps.lon - (-122.41944)) < 1e-3, `Unexpected GPS lon: ${before.gps?.lon}`);
+  assert.ok(before.tagCount >= 9, `Expected >=9 tags, got ${before.tagCount}`);
+
+  const stripped = EXIF.stripJpegMetadata(sampleJpeg);
+  assert.ok(stripped.removedBytes > 0, "Expected removedBytes > 0");
+  assert.ok(stripped.removedSegments.includes("APP1 (EXIF/XMP)"), "Expected APP1 in removedSegments");
+  assert.equal(stripped.bytes[0], 0xff, "Stripped JPEG must start with 0xFF");
+  assert.equal(stripped.bytes[1], 0xd8, "Stripped JPEG must start with SOI 0xD8");
+  assert.equal(stripped.bytes[stripped.bytes.length - 2], 0xff, "Stripped JPEG must end with 0xFF");
+  assert.equal(stripped.bytes[stripped.bytes.length - 1], 0xd9, "Stripped JPEG must end with EOI 0xD9");
+
+  // Confirm no 0xFFE1 APP1 marker remains before SOS
+  for (let i = 2; i + 1 < stripped.bytes.length; i++) {
+    if (stripped.bytes[i] === 0xff && stripped.bytes[i + 1] === 0xda) break;
+    assert.ok(
+      !(stripped.bytes[i] === 0xff && stripped.bytes[i + 1] === 0xe1),
+      `APP1 marker (0xFFE1) still found at byte offset ${i}`
+    );
+  }
+
+  const after = EXIF.parseJpegMetadata(stripped.bytes);
+  assert.equal(after.isJpeg, true, "Stripped output must remain valid JPEG");
+  assert.equal(after.hasExif, false, "Stripped output must have hasExif=false");
+  assert.equal(after.hasGps, false, "Stripped output must have hasGps=false");
+  assert.equal(after.hasXmp, false, "Stripped output must have hasXmp=false");
+  assert.equal(after.hasIptc, false, "Stripped output must have hasIptc=false");
+  assert.equal(after.tagCount, 0, `Expected 0 metadata tags remaining, got ${after.tagCount}`);
+  assert.equal(after.segmentsFound.length, 0, "Expected 0 metadata segments remaining");
 });
 
 // 5. Verify zero forbidden label strings across repository

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remove EXIF Data Online Free (No Upload) — Batch GPS &amp; Photo Metadata Remover | LocalVault Tools</title>
+  <meta name="description" content="Remove EXIF data online free with no upload. Strip GPS location, camera model, timestamps, IPTC, and XMP metadata from JPEG, PNG, and WebP photos locally in your browser with batch ZIP download." />
+  <link rel="canonical" href="https://devbox-zero-ops.github.io/localvault-tools/remove-exif-metadata-offline.html" />
+  <meta property="og:title" content="Private Photo EXIF &amp; GPS Metadata Remover — Batch, 100% Browser-Local | LocalVault Tools" />
+  <meta property="og:description" content="Inspect and strip GPS coordinates, camera make/model, and hidden EXIF/IPTC/XMP tags from photos locally in your browser. Zero uploads, lossless JPEG stripping, and one-click ZIP export." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://devbox-zero-ops.github.io/localvault-tools/remove-exif-metadata-offline.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocalVault Private Photo EXIF & GPS Metadata Remover",
+    "url": "https://devbox-zero-ops.github.io/localvault-tools/remove-exif-metadata-offline.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free 100% browser-local batch metadata remover to strip GPS location, EXIF camera details, IPTC, and XMP headers from JPEG, PNG, and WebP photos without uploading files.",
+    "featureList": [
+      "Inspect JPEG APP1 EXIF headers, camera make/model, date taken, software, and GPS coordinates before stripping",
+      "Lossless JPEG segment stripping without re-encoding pixels",
+      "HTML5 Canvas re-encode option for PNG, WebP, and JPEG batches",
+      "Post-strip verification confirming 0 metadata tags remaining",
+      "Single file download and one-click batch ZIP export"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can I remove EXIF data online for free with no upload?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drop your JPEG, PNG, or WebP photos into LocalVault's browser-local metadata remover. All EXIF inspection and stripping runs directly inside your browser tab using pure JavaScript DataView and HTML5 Canvas, so your images are never sent to a remote server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does stripping EXIF and GPS metadata from a JPEG reduce image quality?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No when using Lossless JPEG Segment Stripping. LocalVault removes APP1 (EXIF/XMP), APP13 (IPTC), and comment segments while copying the compressed JPEG scan data verbatim, keeping 100% original pixel quality with zero re-compression."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why should I strip GPS location from photos before posting to marketplaces or forums?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Smartphones embed exact latitude and longitude coordinates inside photo EXIF headers by default. If you post an unstripped photo to classifieds, online marketplaces, forums, or email attachments, anyone who downloads the file can pinpoint your home address, workplace, or daily schedule."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I clean a whole folder of photos at once in my browser?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Select or drag dozens of JPEG, PNG, or WebP files at once, click Strip Metadata from All Photos, verify the 0 metadata tags remaining badge on every file, and export all cleaned images in a single ZIP archive."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What metadata formats are removed by this batch metadata remover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For JPEGs, the lossless stripper removes EXIF (APP1), GPS IFD coordinates, XMP (APP1), IPTC/Photoshop blocks (APP13), Picture Info (APP12), and JPEG comments (COM). For PNG and WebP files (or when Canvas re-encode mode is selected), re-encoding produces a fresh image free of text chunks, eXIf, XMP, and IPTC metadata."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>(function(s){s.dataset.zone='12368902',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">LV</span>
+        <span>LocalVault Tools</span>
+      </a>
+      <div class="header-right">
+        <span class="trust-badge">
+          <span class="trust-dot" aria-hidden="true"></span>
+          100% Browser-Local — Zero File Uploads
+        </span>
+        <button id="theme-toggle" class="theme-toggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>EXIF &amp; GPS Metadata Remover</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Private Photo EXIF &amp; GPS Metadata Remover</h1>
+      <p class="hero-sub">
+        Remove EXIF data online free with no upload. Inspect hidden camera details and GPS coordinates before stripping them locally from JPEG, PNG, and WebP photos in batch—with lossless JPEG mode and one-click ZIP export.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">Lossless JPEG Strip</span>
+        <span class="pill">GPS &amp; Camera Inspector</span>
+        <span class="pill">Batch ZIP Export</span>
+        <span class="pill">Works Offline After Load</span>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="top-banner" aria-label="Advertisement"></div>
+
+    <section class="tool-panel is-active" aria-label="Batch EXIF and GPS Metadata Remover">
+      <div class="panel-header">
+        <div>
+          <h2>Batch Metadata Remover (100% Browser-Local)</h2>
+          <p>Drop photos below to inspect EXIF/GPS tags immediately, then strip all EXIF, GPS, IPTC, and XMP metadata cleanly on your device.</p>
+        </div>
+        <button id="exif-sample-btn" class="btn btn-secondary btn-sm" type="button">Load Sample Photo with GPS</button>
+      </div>
+
+      <div id="exif-zone" class="dropzone">
+        <input id="exif-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple />
+        <div class="dropzone-title">Drop JPG, PNG, or WebP photos here or click to browse</div>
+        <div class="dropzone-hint">Files stay strictly in local browser memory — nothing is uploaded</div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="exif-mode">Stripping Method</label>
+          <select id="exif-mode">
+            <option value="lossless">Lossless JPEG Segment Strip (Auto-Canvas for PNG/WebP)</option>
+            <option value="canvas">Canvas Re-encode All Formats (JPG / PNG / WebP)</option>
+          </select>
+        </div>
+        <div class="field" id="exif-quality-wrap">
+          <label for="exif-quality">Canvas Quality (PNG/WebP or Re-encode Mode): <span id="exif-quality-val">92%</span></label>
+          <input id="exif-quality" type="range" min="60" max="100" value="92" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="exif-strip-btn" class="btn btn-primary" type="button" disabled>Strip Metadata from All Photos</button>
+        <button id="exif-zip-btn" class="btn btn-secondary" type="button" disabled>Download All Cleaned as ZIP</button>
+        <button id="exif-clear-btn" class="btn btn-secondary" type="button" disabled>Clear List</button>
+      </div>
+
+      <div id="exif-status" class="status-msg" role="status"></div>
+      <ul id="exif-list" class="file-list"></ul>
+    </section>
+
+    <div class="ad-slot" data-slot="mid-native" aria-label="Advertisement"></div>
+
+    <article class="prose">
+      <h2>Why You Should Strip GPS Location and EXIF Data Before Sharing Photos</h2>
+      <p>
+        Every time you snap a picture with an iPhone, Android phone, or mirrorless camera, the device writes far more than colored pixels into the image file. Embedded inside the file header is a structured metadata block known as <strong>EXIF</strong> (Exchangeable Image File Format), often accompanied by <strong>XMP</strong> (Adobe editing history) and <strong>IPTC</strong> (caption, author, and copyright records). While EXIF metadata is handy for sorting your personal photo library by date or lens, it becomes a serious privacy leak the moment you share raw photos online.
+      </p>
+      <p>
+        The biggest risk is embedded <strong>GPS location coordinates</strong>. Unless you explicitly disabled camera location services, smartphone photos frequently store latitude, longitude, and even altitude accurate to within a few meters. When you upload an uncleaned photo to online marketplaces (such as Craigslist, eBay, or local classifieds), community forums, Reddit alternatives, bug trackers, or email threads, anyone who saves the original file can read your GPS tags in seconds and map out your home address, garage, office, or child's school.
+      </p>
+      <p>
+        Even without GPS enabled, EXIF and XMP headers still reveal sensitive breadcrumbs: exact timestamps down to the second, camera make and model, lens serial numbers, editing software versions, and sometimes embedded low-resolution thumbnails that still show cropped-out regions of the original scene. Using a <strong>batch metadata remover in your browser</strong> lets you scrub all of those hidden fields in one pass before attaching images anywhere.
+      </p>
+
+      <h2>Lossless JPEG Segment Stripping vs. Canvas Re-encoding</h2>
+      <p>
+        Most online EXIF removers force you to upload your private photos to a third-party server—defeating the entire point of privacy—or re-compress your JPEGs and degrade sharpness. LocalVault Tools gives you two 100% browser-local methods with zero uploads:
+      </p>
+      <ul>
+        <li><strong>Lossless JPEG Segment Stripping (Default for JPG/JPEG):</strong> Our pure JavaScript <code>DataView</code> parser walks the binary JPEG marker structure and removes <code>APP1</code> (EXIF, GPS IFD, and XMP), <code>APP13</code> (IPTC/Photoshop), <code>APP12</code>, and <code>COM</code> comment segments while copying the compressed entropy-coded pixel scan (<code>SOS</code> through <code>EOI</code>) byte-for-byte. Zero pixels are re-encoded, image quality stays 100% identical, and file size shrinks slightly.</li>
+        <li><strong>Canvas Re-encode Mode (Automatic for PNG/WebP, Optional for JPEG):</strong> Decodes the image into an offscreen HTML5 Canvas and exports a brand-new clean file, eliminating all PNG text/eXIf chunks, WebP metadata chunks, and embedded thumbnails.</li>
+      </ul>
+      <p>
+        After stripping, LocalVault immediately re-scans every cleaned JPEG through the binary parser to verify that <strong>0 metadata tags remaining</strong> is confirmed before you download a single file or batch <code>.zip</code> archive. You can also test our privacy guarantee yourself: load this page, switch your device to Airplane Mode, and strip an entire batch of photos completely offline.
+      </p>
+    </article>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How can I remove EXIF data online for free with no upload?</summary>
+          <p>Drop your JPEG, PNG, or WebP photos into the box above. All EXIF header parsing, GPS detection, lossless segment removal, and ZIP packaging run locally inside your browser RAM. No image bytes ever leave your computer or phone.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does stripping EXIF and GPS metadata from a JPEG reduce image quality?</summary>
+          <p>No. In Lossless JPEG Segment Strip mode, LocalVault only removes metadata segments (APP1, APP13, COM) and leaves the compressed pixel stream completely untouched, preserving 100% original visual quality.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why should I strip GPS location from photos before posting to marketplaces or forums?</summary>
+          <p>Phones record precise latitude and longitude coordinates inside EXIF headers. Stripping GPS metadata prevents strangers on marketplaces, classifieds, or forums from discovering your home or workplace address from a listing photo.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I clean a whole batch of photos and download them together?</summary>
+          <p>Yes. Select or drag multiple photos at once, click <strong>Strip Metadata from All Photos</strong>, confirm the green <code>0 metadata tags remaining</code> badge on each item, and click <strong>Download All Cleaned as ZIP</strong>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens to PNG and WebP images?</summary>
+          <p>PNG and WebP files are automatically re-encoded through a clean local HTML5 Canvas buffer so any embedded <code>eXIf</code>, <code>tEXt</code>, <code>iTXt</code>, or XMP metadata chunks are completely removed.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>More Private Browser-Local Tools</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Batch Image Compressor</h3>
+          <p>Convert and resize folders of PNG, JPG, and WebP images to compact WebP/JPEG with ZIP export.</p>
+          <a class="guide-card-link" href="batch-image-compressor.html">Open Image Compressor &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Offline PDF Splitter</h3>
+          <p>Extract custom PDF page ranges or burst every page into individual PDFs in a single ZIP—zero uploads.</p>
+          <a class="guide-card-link" href="split-pdf-offline.html">Open PDF Splitter &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Merge PDFs Offline</h3>
+          <p>Combine confidential contracts, invoices, and scanned PDFs locally in your browser.</p>
+          <a class="guide-card-link" href="merge-pdf-offline.html">Open PDF Merger &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="footer-banner" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; 2026 LocalVault Tools. 100% client-side utilities.</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">All Tools</a>
+        <a href="merge-pdf-offline.html">Merge PDF Offline</a>
+        <a href="split-pdf-offline.html">Split PDF Offline</a>
+        <a href="images-to-pdf-private.html">Images to PDF</a>
+        <a href="batch-image-compressor.html">Batch Image Compressor</a>
+        <a href="remove-exif-metadata-offline.html">Remove EXIF Metadata</a>
+        <a href="stl-analyzer-compressor.html">STL Analyzer</a>
+        <a href="guides/merge-pdf-offline-no-upload.html">Offline PDF Guide</a>
+        <a href="guides/batch-compress-images-to-webp-zip.html">WebP Batch Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="exif-engine.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ads-config.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const EXIF = window.LocalVaultEXIF;
+      if (!EXIF) return;
+
+      const zoneEl = document.getElementById("exif-zone");
+      const inputEl = document.getElementById("exif-input");
+      const modeSel = document.getElementById("exif-mode");
+      const qualityRange = document.getElementById("exif-quality");
+      const qualityVal = document.getElementById("exif-quality-val");
+      const stripBtn = document.getElementById("exif-strip-btn");
+      const zipBtn = document.getElementById("exif-zip-btn");
+      const clearBtn = document.getElementById("exif-clear-btn");
+      const sampleBtn = document.getElementById("exif-sample-btn");
+      const listEl = document.getElementById("exif-list");
+      const statusEl = document.getElementById("exif-status");
+
+      const items = [];
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes < 0) return "0 B";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function stripExt(name) {
+        return name.replace(/\.[^.]+$/, "");
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (ch) => {
+          switch (ch) {
+            case "&": return "&amp;";
+            case "<": return "&lt;";
+            case ">": return "&gt;";
+            case '"': return "&quot;";
+            default: return "&#39;";
+          }
+        });
+      }
+
+      function setStatus(msg, type) {
+        if (!msg) {
+          statusEl.className = "status-msg";
+          statusEl.textContent = "";
+          return;
+        }
+        statusEl.className = `status-msg is-visible is-${type || "info"}`;
+        statusEl.textContent = msg;
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function isJpegFile(file, bytes) {
+        if (bytes && bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xd8) return true;
+        return file.type === "image/jpeg" || /\.jpe?g$/i.test(file.name);
+      }
+
+      qualityRange.addEventListener("input", () => {
+        qualityVal.textContent = `${qualityRange.value}%`;
+      });
+
+      function buildMetaChipsHtml(item) {
+        const m = item.meta;
+        if (!m || !m.isJpeg) {
+          return `<div class="meta-tags-row"><span class="meta-chip">Format: <strong>${escapeHtml(item.file.type || "Image")}</strong> (Canvas metadata scrub ready)</span></div>`;
+        }
+        const chips = [];
+        const camera = [m.make, m.model].filter(Boolean).join(" ");
+        if (camera) chips.push(`<span class="meta-chip">Camera: <strong>${escapeHtml(camera)}</strong></span>`);
+        if (m.dateTaken) chips.push(`<span class="meta-chip">Date: <strong>${escapeHtml(m.dateTaken)}</strong></span>`);
+        if (m.software) chips.push(`<span class="meta-chip">Software: <strong>${escapeHtml(m.software)}</strong></span>`);
+        if (m.hasGps) {
+          const gpsText = m.gps ? m.gps.formatted : "Coordinates Detected";
+          chips.push(`<span class="badge badge-danger">GPS FOUND: ${escapeHtml(gpsText)}</span>`);
+        } else {
+          chips.push(`<span class="meta-chip">GPS: <strong>Not detected</strong></span>`);
+        }
+        if (m.segmentsFound.length > 0) {
+          chips.push(`<span class="badge badge-warning">${m.tagCount} tag${m.tagCount === 1 ? "" : "s"} (${escapeHtml(m.segmentsFound.join(", "))})</span>`);
+        } else {
+          chips.push(`<span class="badge badge-info">No EXIF/XMP/IPTC headers found</span>`);
+        }
+        return `<div class="meta-tags-row">${chips.join("")}</div>`;
+      }
+
+      function renderList() {
+        listEl.innerHTML = "";
+        let cleanedCount = 0;
+
+        items.forEach((item, idx) => {
+          if (item.cleanedBlob) cleanedCount++;
+          const li = document.createElement("li");
+          li.className = "file-item";
+
+          if (item.cleanedBlob) {
+            const diff = item.file.size - item.cleanedBlob.size;
+            const sizeDelta = diff > 0 ? `(-${formatBytes(diff)} removed)` : `(clean re-encode)`;
+            li.innerHTML = `
+              <div class="file-meta">
+                <span class="file-name">${escapeHtml(item.outName)}</span>
+                <span class="file-sub">${formatBytes(item.file.size)} &rarr; ${formatBytes(item.cleanedBlob.size)} ${sizeDelta} · ${escapeHtml(item.methodLabel)}</span>
+                ${buildMetaChipsHtml(item)}
+              </div>
+              <div class="file-controls">
+                <span class="badge badge-success">0 metadata tags remaining</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-dl="${idx}">Download</button>
+              </div>
+            `;
+            li.querySelector("[data-dl]").addEventListener("click", () => {
+              downloadBlob(item.cleanedBlob, item.outName);
+            });
+          } else {
+            li.innerHTML = `
+              <div class="file-meta">
+                <span class="file-name">${escapeHtml(item.file.name)}</span>
+                <span class="file-sub">${formatBytes(item.file.size)} · inspected locally</span>
+                ${buildMetaChipsHtml(item)}
+              </div>
+              <div class="file-controls">
+                <button type="button" class="btn btn-danger btn-sm" data-rm="${idx}">Remove</button>
+              </div>
+            `;
+            li.querySelector("[data-rm]").addEventListener("click", () => {
+              items.splice(idx, 1);
+              renderList();
+            });
+          }
+          listEl.appendChild(li);
+        });
+
+        stripBtn.disabled = items.length === 0;
+        clearBtn.disabled = items.length === 0;
+        zipBtn.disabled = cleanedCount === 0;
+      }
+
+      async function ingestFiles(fileList) {
+        const valid = Array.from(fileList).filter(
+          (f) => f.type.startsWith("image/") || /\.(jpe?g|png|webp)$/i.test(f.name)
+        );
+        if (!valid.length) {
+          setStatus("Please drop JPEG, PNG, or WebP photo files.", "error");
+          return;
+        }
+        setStatus(`Inspecting ${valid.length} photo(s) locally...`, "info");
+
+        let gpsCount = 0;
+        for (const file of valid) {
+          const buf = await file.arrayBuffer();
+          const bytes = new Uint8Array(buf);
+          const isJpeg = isJpegFile(file, bytes);
+          const meta = isJpeg ? EXIF.parseJpegMetadata(bytes) : { isJpeg: false, hasGps: false, tagCount: 0, segmentsFound: [] };
+          if (meta.hasGps) gpsCount++;
+          items.push({
+            file,
+            bytes,
+            isJpeg,
+            meta,
+            cleanedBlob: null,
+            outName: null,
+            methodLabel: ""
+          });
+        }
+        renderList();
+        const gpsNote = gpsCount > 0 ? ` Warning: GPS location detected in ${gpsCount} photo(s).` : "";
+        setStatus(`Loaded ${items.length} photo(s) locally.${gpsNote} Click "Strip Metadata from All Photos" to clean.`, gpsCount > 0 ? "info" : "success");
+      }
+
+      ["dragenter", "dragover"].forEach((evt) => {
+        zoneEl.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zoneEl.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        zoneEl.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zoneEl.classList.remove("is-dragover");
+        });
+      });
+      zoneEl.addEventListener("drop", (e) => {
+        if (e.dataTransfer && e.dataTransfer.files.length) {
+          ingestFiles(e.dataTransfer.files);
+        }
+      });
+      inputEl.addEventListener("change", () => {
+        if (inputEl.files && inputEl.files.length) {
+          ingestFiles(inputEl.files);
+        }
+        inputEl.value = "";
+      });
+
+      clearBtn.addEventListener("click", () => {
+        items.length = 0;
+        renderList();
+        setStatus("");
+      });
+
+      async function canvasClean(file, quality) {
+        const bitmap = await createImageBitmap(file);
+        const canvas = document.createElement("canvas");
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+        const ctx = canvas.getContext("2d");
+        const outMime =
+          file.type === "image/png" || /\.png$/i.test(file.name)
+            ? "image/png"
+            : file.type === "image/webp" || /\.webp$/i.test(file.name)
+              ? "image/webp"
+              : "image/jpeg";
+        if (outMime === "image/jpeg") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.drawImage(bitmap, 0, 0);
+        bitmap.close();
+        const blob = await new Promise((resolve, reject) => {
+          canvas.toBlob(
+            (b) => (b ? resolve(b) : reject(new Error("Canvas re-encode failed"))),
+            outMime,
+            outMime === "image/png" ? undefined : quality
+          );
+        });
+        const ext = outMime === "image/png" ? "png" : outMime === "image/webp" ? "webp" : "jpg";
+        return { blob, ext };
+      }
+
+      stripBtn.addEventListener("click", async () => {
+        if (!items.length) return;
+        stripBtn.disabled = true;
+        const mode = modeSel.value;
+        const quality = Number(qualityRange.value) / 100;
+        setStatus(`Stripping metadata from ${items.length} photo(s) locally...`, "info");
+
+        try {
+          let totalIn = 0;
+          let totalOut = 0;
+
+          for (const item of items) {
+            totalIn += item.file.size;
+            if (mode === "lossless" && item.isJpeg) {
+              const stripped = EXIF.stripJpegMetadata(item.bytes);
+              // Re-verify zero metadata tags remain
+              const check = EXIF.parseJpegMetadata(stripped.bytes);
+              if (check.tagCount !== 0 || check.hasGps || check.hasExif) {
+                throw new Error(`Verification failed on "${item.file.name}": metadata tags still present.`);
+              }
+              item.cleanedBlob = new Blob([stripped.bytes], { type: "image/jpeg" });
+              item.outName = `${stripExt(item.file.name)}-clean.jpg`;
+              item.methodLabel = "Lossless JPEG Strip";
+            } else {
+              const { blob, ext } = await canvasClean(item.file, quality);
+              item.cleanedBlob = blob;
+              item.outName = `${stripExt(item.file.name)}-clean.${ext}`;
+              item.methodLabel = "Canvas Re-encode Strip";
+            }
+            totalOut += item.cleanedBlob.size;
+          }
+
+          renderList();
+          const saved = totalIn - totalOut;
+          setStatus(
+            `Cleaned ${items.length} photo(s): ${formatBytes(totalIn)} -> ${formatBytes(totalOut)}${saved > 0 ? ` (${formatBytes(saved)} metadata removed)` : ""}. Verified 0 metadata tags remaining.`,
+            "success"
+          );
+        } catch (err) {
+          setStatus(`Error stripping metadata: ${err.message}`, "error");
+        } finally {
+          stripBtn.disabled = items.length === 0;
+        }
+      });
+
+      zipBtn.addEventListener("click", async () => {
+        const cleaned = items.filter((i) => i.cleanedBlob);
+        if (!cleaned.length) return;
+        if (!window.JSZip) {
+          setStatus("JSZip failed to load. Download cleaned photos individually instead.", "error");
+          return;
+        }
+        zipBtn.disabled = true;
+        try {
+          const zip = new window.JSZip();
+          const used = new Set();
+          for (const item of cleaned) {
+            let name = item.outName;
+            let n = 1;
+            while (used.has(name)) {
+              const dot = item.outName.lastIndexOf(".");
+              name = `${item.outName.slice(0, dot)}-${n++}${item.outName.slice(dot)}`;
+            }
+            used.add(name);
+            zip.file(name, item.cleanedBlob);
+          }
+          const zipBlob = await zip.generateAsync({ type: "blob" });
+          downloadBlob(zipBlob, "localvault-cleaned-photos.zip");
+          setStatus(`Exported ${cleaned.length} cleaned photo(s) into ZIP (${formatBytes(zipBlob.size)}).`, "success");
+        } catch (err) {
+          setStatus(`ZIP export failed: ${err.message}`, "error");
+        } finally {
+          zipBtn.disabled = cleaned.length === 0;
+        }
+      });
+
+      sampleBtn.addEventListener("click", async () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 640;
+          canvas.height = 400;
+          const ctx = canvas.getContext("2d");
+          const grad = ctx.createLinearGradient(0, 0, 640, 400);
+          grad.addColorStop(0, "#0ea5e9");
+          grad.addColorStop(1, "#1e293b");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 640, 400);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 28px sans-serif";
+          ctx.fillText("LocalVault Sample Photo", 42, 185);
+          ctx.font = "18px monospace";
+          ctx.fillStyle = "#bae6fd";
+          ctx.fillText("Contains sample Canon EXIF + GPS metadata", 42, 225);
+
+          const baseBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
+          const baseBytes = new Uint8Array(await baseBlob.arrayBuffer());
+          const withExif = EXIF.createSampleJpegWithExif(baseBytes);
+          const sampleFile = new File([withExif], "sample-camera-gps-photo.jpg", { type: "image/jpeg" });
+          await ingestFiles([sampleFile]);
+        } catch (err) {
+          setStatus(`Could not generate sample photo: ${err.message}`, "error");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Split PDF Offline Without Uploading — Free Private Page Extractor &amp; Remover | LocalVault Tools</title>
+  <meta name="description" content="Split PDF offline without uploading to any server. Extract custom page ranges (1-3, 5, 8-10), remove unwanted pages, or burst every page into individual PDFs in a ZIP directly in your browser." />
+  <link rel="canonical" href="https://devbox-zero-ops.github.io/localvault-tools/split-pdf-offline.html" />
+  <meta property="og:title" content="Offline PDF Splitter &amp; Page Extractor — Zero File Uploads | LocalVault Tools" />
+  <meta property="og:description" content="Extract specific pages, delete unwanted pages, or burst a PDF into individual single-page PDFs packaged as a ZIP—100% locally in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://devbox-zero-ops.github.io/localvault-tools/split-pdf-offline.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocalVault Offline PDF Splitter & Page Extractor",
+    "url": "https://devbox-zero-ops.github.io/localvault-tools/split-pdf-offline.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free 100% browser-local PDF splitter, page extractor, and private PDF page remover. Extract custom ranges or burst every page into individual PDFs in a ZIP without uploading files.",
+    "featureList": [
+      "Instant local PDF page count and file size inspection",
+      "Extract custom page ranges (e.g. 1-3, 5, 8-10) into a single new PDF",
+      "Remove unwanted pages privately without uploading",
+      "Burst every page into individual PDFs downloaded as one ZIP archive",
+      "Lossless vector PDF page copying via client-side pdf-lib"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I split a PDF offline without uploading it to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drop your PDF into LocalVault's Offline PDF Splitter. The page uses client-side pdf-lib and JSZip inside your browser's RAM to read page counts, extract custom ranges, or burst every page into individual PDFs with zero server uploads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I extract non-contiguous pages from a PDF in my browser?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose Extract Custom Page Range mode and enter comma-separated page numbers and ranges such as 1-3, 5, 8-10. Click Extract & Download PDF to save only those pages in exact order."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this tool as a private PDF page remover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. In Extract Custom Page Range mode, switch the selection action to Remove Listed Pages, type the pages you want deleted (for example 2, 4-5), and download a clean PDF containing all remaining pages."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Burst Every Page to ZIP do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Burst mode splits every single page of your PDF into its own separate 1-page PDF file (named page-01.pdf, page-02.pdf, and so on) and bundles them into a single ZIP archive for one-click download."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does splitting a PDF locally reduce text quality or break links?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Pages are copied losslessly as native vector PDF objects rather than rasterized images, preserving crisp fonts, selectable text, vector diagrams, and document layout."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>(function(s){s.dataset.zone='12368902',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">LV</span>
+        <span>LocalVault Tools</span>
+      </a>
+      <div class="header-right">
+        <span class="trust-badge">
+          <span class="trust-dot" aria-hidden="true"></span>
+          100% Browser-Local — Zero File Uploads
+        </span>
+        <button id="theme-toggle" class="theme-toggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Offline PDF Splitter &amp; Page Extractor</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Offline PDF Splitter &amp; Page Extractor</h1>
+      <p class="hero-sub">
+        Split PDF offline without uploading. Extract pages from PDF free in your browser using custom ranges (<code>1-3, 5, 8-10</code>), delete unwanted pages privately, or burst every page into individual PDFs inside one ZIP file.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">Custom Page Ranges</span>
+        <span class="pill">Private Page Remover</span>
+        <span class="pill">Burst All Pages to ZIP</span>
+        <span class="pill">Zero Watermarks</span>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="top-banner" aria-label="Advertisement"></div>
+
+    <section class="tool-panel is-active" aria-label="Offline PDF Splitter and Page Extractor">
+      <div class="panel-header">
+        <div>
+          <h2>Split or Extract PDF Pages Locally</h2>
+          <p>Drop a PDF file below to inspect its page count immediately, then extract a custom range or burst every page into a ZIP.</p>
+        </div>
+      </div>
+
+      <div id="ps-zone" class="dropzone">
+        <input id="ps-input" type="file" accept=".pdf,application/pdf" />
+        <div class="dropzone-title">Drop a PDF file here or click to browse</div>
+        <div id="ps-drop-hint" class="dropzone-hint">Powered by client-side pdf-lib + JSZip — files never leave your device</div>
+      </div>
+
+      <div id="ps-meta-cards" class="metrics-grid" style="display: none;">
+        <div class="metric-card">
+          <div class="metric-label">Document</div>
+          <div id="ps-val-name" class="metric-value" style="font-size: 0.96rem; word-break: break-word;">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Total Pages</div>
+          <div id="ps-val-pages" class="metric-value">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">File Size</div>
+          <div id="ps-val-size" class="metric-value">—</div>
+        </div>
+      </div>
+
+      <div class="subtabs" role="tablist" style="margin-top: 20px;">
+        <button class="subtab is-active" role="tab" aria-selected="true" data-ps-mode="range" type="button">1. Extract / Remove Custom Range</button>
+        <button class="subtab" role="tab" aria-selected="false" data-ps-mode="burst" type="button">2. Burst Every Page to ZIP</button>
+      </div>
+
+      <!-- Mode A: Extract / Remove Custom Range -->
+      <div id="ps-panel-range" class="subpanel is-active">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="ps-action">Selection Mode</label>
+            <select id="ps-action">
+              <option value="keep">Extract Listed Pages (Keep Only These)</option>
+              <option value="remove">Remove Listed Pages (Keep Everything Else)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ps-range">Page Range (e.g. 1-3, 5, 8-10)</label>
+            <input id="ps-range" type="text" placeholder="1-3, 5, 8-10" />
+          </div>
+        </div>
+
+        <div class="quick-actions" aria-label="Quick page range presets">
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="first-half" disabled>First Half</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="second-half" disabled>Second Half</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="odd" disabled>Odd Pages</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-preset="even" disabled>Even Pages</button>
+        </div>
+
+        <div class="actions">
+          <button id="ps-extract-btn" class="btn btn-primary" type="button" disabled>Extract &amp; Download PDF</button>
+          <button id="ps-clear-btn" class="btn btn-secondary" type="button" disabled>Clear File</button>
+        </div>
+      </div>
+
+      <!-- Mode B: Burst Every Page -->
+      <div id="ps-panel-burst" class="subpanel">
+        <p style="margin: 0 0 12px; color: var(--text-muted); font-size: 0.92rem;">
+          Splits every page of your PDF into its own separate single-page PDF (e.g. <code>document-page-01.pdf</code>, <code>document-page-02.pdf</code>) and packages all of them into a single <code>.zip</code> file locally.
+        </p>
+        <div class="actions">
+          <button id="ps-burst-btn" class="btn btn-primary" type="button" disabled>Burst All Pages &amp; Download ZIP</button>
+          <button id="ps-clear-btn-2" class="btn btn-secondary" type="button" disabled>Clear File</button>
+        </div>
+      </div>
+
+      <div id="ps-status" class="status-msg" role="status"></div>
+    </section>
+
+    <div class="ad-slot" data-slot="mid-native" aria-label="Advertisement"></div>
+
+    <article class="prose">
+      <h2>Why Split Sensitive PDFs Offline Instead of Uploading to Cloud Tools?</h2>
+      <p>
+        Splitting a PDF is one of the most common everyday document tasks: pulling just the signature page out of a 40-page lease, separating a single W-2 or bank statement from a combined tax packet, removing blank scan pages before emailing HR, or breaking a multi-invoice export into individual files for accounting. Yet most popular online PDF splitters require you to upload the entire document to remote cloud servers before they even show you how many pages it contains.
+      </p>
+      <p>
+        Uploading financial records, medical charts, legal agreements, or identity scans to an unknown third-party server creates unnecessary exposure—even when a site promises "auto-delete after 1 hour." LocalVault Tools takes a fundamentally safer approach: you can <strong>split PDF offline without uploading</strong> a single byte. All PDF parsing, page copying, and ZIP archiving run directly inside your browser tab's memory via client-side JavaScript (<code>pdf-lib</code> and <code>JSZip</code>). Once the page has loaded, you can even disconnect Wi-Fi and split confidential documents completely offline.
+      </p>
+
+      <h2>Two Fast Ways to Split or Trim Any PDF Locally</h2>
+      <ul>
+        <li><strong>Extract Custom Page Ranges or Remove Unwanted Pages:</strong> Type any combination of individual pages and hyphenated ranges—such as <code>1-3, 5, 8-10</code>—to extract exactly what you need into one clean PDF. Need a <strong>private PDF page remover</strong>? Switch the Selection Mode dropdown to <em>Remove Listed Pages</em> and enter the page numbers you want deleted (for example, cover sheets or blank scans). LocalVault keeps every other page intact in original order.</li>
+        <li><strong>Burst Every Page into Individual PDFs (ZIP Export):</strong> When you receive a combined batch of 25 certificates, shipping labels, or client invoices in one PDF, switch to <em>Burst Every Page to ZIP</em>. LocalVault generates one clean single-page PDF per page with zero-padded filenames (<code>page-01.pdf</code>, <code>page-02.pdf</code>, …) and bundles them into a single <code>.zip</code> download in seconds.</li>
+      </ul>
+      <p>
+        Because <code>pdf-lib</code> copies native PDF page objects directly rather than rendering pages to bitmap images, your split PDFs preserve 100% original vector sharpness, embedded fonts, searchable text, and compact file sizes—with zero watermarks, zero daily quotas, and zero sign-ups.
+      </p>
+    </article>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do I split a PDF offline without uploading it to a server?</summary>
+          <p>Drop your PDF into the workspace above. LocalVault inspects the page count and splits pages entirely inside your browser's RAM using client-side pdf-lib and JSZip. You can verify zero uploads in your browser's DevTools Network tab.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I extract non-contiguous pages from a PDF in my browser?</summary>
+          <p>Stay on <strong>Extract / Remove Custom Range</strong>, keep the mode set to <em>Extract Listed Pages</em>, and enter comma-separated pages or ranges such as <code>1-3, 5, 8-10</code>. Then click <strong>Extract &amp; Download PDF</strong>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I delete specific pages from a PDF privately?</summary>
+          <p>Yes. Switch Selection Mode to <em>Remove Listed Pages (Keep Everything Else)</em>, enter the unwanted page numbers (such as <code>2, 6-7</code>), and download your cleaned PDF with those pages removed.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does Burst Every Page to ZIP do?</summary>
+          <p>Burst mode creates a separate 1-page PDF for every page in your document and packages all of them into a single downloadable <code>.zip</code> archive—ideal for separating batches of invoices, forms, or certificates.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does splitting a PDF locally affect text clarity or file quality?</summary>
+          <p>No. Pages are copied losslessly as native PDF objects, keeping vector text, fonts, and sharp graphics completely unchanged.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>More Private Browser-Local Tools</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Merge PDFs Offline</h3>
+          <p>Combine multiple PDF files in custom order without uploading sensitive documents.</p>
+          <a class="guide-card-link" href="merge-pdf-offline.html">Open PDF Merger &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Images to PDF (Private)</h3>
+          <p>Turn receipts, photos, and scanned JPG/PNG/WebP pages into a clean PDF locally.</p>
+          <a class="guide-card-link" href="images-to-pdf-private.html">Open Images to PDF &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>EXIF &amp; GPS Metadata Remover</h3>
+          <p>Strip hidden GPS location and camera metadata from JPEG, PNG, and WebP photos in batch.</p>
+          <a class="guide-card-link" href="remove-exif-metadata-offline.html">Open EXIF Remover &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="footer-banner" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; 2026 LocalVault Tools. 100% client-side utilities.</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">All Tools</a>
+        <a href="merge-pdf-offline.html">Merge PDF Offline</a>
+        <a href="split-pdf-offline.html">Split PDF Offline</a>
+        <a href="images-to-pdf-private.html">Images to PDF</a>
+        <a href="batch-image-compressor.html">Batch Image Compressor</a>
+        <a href="remove-exif-metadata-offline.html">Remove EXIF Metadata</a>
+        <a href="stl-analyzer-compressor.html">STL Analyzer</a>
+        <a href="guides/merge-pdf-offline-no-upload.html">Offline PDF Guide</a>
+        <a href="guides/batch-compress-images-to-webp-zip.html">WebP Batch Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ads-config.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const zoneEl = document.getElementById("ps-zone");
+      const inputEl = document.getElementById("ps-input");
+      const dropHint = document.getElementById("ps-drop-hint");
+      const metaCards = document.getElementById("ps-meta-cards");
+      const valName = document.getElementById("ps-val-name");
+      const valPages = document.getElementById("ps-val-pages");
+      const valSize = document.getElementById("ps-val-size");
+      const actionSel = document.getElementById("ps-action");
+      const rangeInput = document.getElementById("ps-range");
+      const extractBtn = document.getElementById("ps-extract-btn");
+      const burstBtn = document.getElementById("ps-burst-btn");
+      const clearBtn = document.getElementById("ps-clear-btn");
+      const clearBtn2 = document.getElementById("ps-clear-btn-2");
+      const statusEl = document.getElementById("ps-status");
+      const modeTabs = Array.from(document.querySelectorAll("[data-ps-mode]"));
+      const presetBtns = Array.from(document.querySelectorAll("[data-preset]"));
+
+      let pdfFile = null;
+      let pdfBytes = null;
+      let pageCount = 0;
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes < 0) return "0 B";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function stripExt(name) {
+        return name.replace(/\.[^.]+$/, "");
+      }
+
+      function setStatus(msg, type) {
+        if (!msg) {
+          statusEl.className = "status-msg";
+          statusEl.textContent = "";
+          return;
+        }
+        statusEl.className = `status-msg is-visible is-${type || "info"}`;
+        statusEl.textContent = msg;
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function parsePageRanges(rangeText, maxPages) {
+        const indices = [];
+        const seen = new Set();
+        const parts = rangeText.split(",").map((s) => s.trim()).filter(Boolean);
+        if (!parts.length) {
+          throw new Error("Enter at least one page number or range (for example: 1-3, 5, 8-10).");
+        }
+        for (const part of parts) {
+          if (/^\d+$/.test(part)) {
+            const p = parseInt(part, 10);
+            if (p < 1 || p > maxPages) {
+              throw new Error(`Page ${p} is out of bounds for this ${maxPages}-page PDF.`);
+            }
+            if (!seen.has(p - 1)) {
+              seen.add(p - 1);
+              indices.push(p - 1);
+            }
+          } else if (/^\d+\s*-\s*\d+$/.test(part)) {
+            const [sStr, eStr] = part.split("-").map((s) => s.trim());
+            const start = parseInt(sStr, 10);
+            const end = parseInt(eStr, 10);
+            if (start < 1 || end > maxPages || start > end) {
+              throw new Error(`Invalid range "${part}" for a ${maxPages}-page PDF.`);
+            }
+            for (let p = start; p <= end; p++) {
+              if (!seen.has(p - 1)) {
+                seen.add(p - 1);
+                indices.push(p - 1);
+              }
+            }
+          } else {
+            throw new Error(`Invalid syntax "${part}". Use formats like "1-3, 5, 8-10".`);
+          }
+        }
+        return indices;
+      }
+
+      function setControlsEnabled(enabled) {
+        extractBtn.disabled = !enabled;
+        burstBtn.disabled = !enabled;
+        clearBtn.disabled = !enabled;
+        clearBtn2.disabled = !enabled;
+        presetBtns.forEach((b) => { b.disabled = !enabled; });
+      }
+
+      function resetAll() {
+        pdfFile = null;
+        pdfBytes = null;
+        pageCount = 0;
+        metaCards.style.display = "none";
+        dropHint.textContent = "Powered by client-side pdf-lib + JSZip — files never leave your device";
+        rangeInput.value = "";
+        setControlsEnabled(false);
+        setStatus("");
+      }
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const mode = tab.getAttribute("data-ps-mode");
+          modeTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          document.getElementById("ps-panel-range").classList.toggle("is-active", mode === "range");
+          document.getElementById("ps-panel-burst").classList.toggle("is-active", mode === "burst");
+        });
+      });
+
+      actionSel.addEventListener("change", () => {
+        extractBtn.textContent =
+          actionSel.value === "remove"
+            ? "Remove Listed Pages & Download PDF"
+            : "Extract & Download PDF";
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!pageCount) return;
+          const preset = btn.getAttribute("data-preset");
+          const mid = Math.ceil(pageCount / 2);
+          if (preset === "first-half") {
+            rangeInput.value = mid > 1 ? `1-${mid}` : "1";
+          } else if (preset === "second-half") {
+            rangeInput.value = mid < pageCount ? `${mid + 1}-${pageCount}` : `${pageCount}`;
+          } else if (preset === "odd") {
+            const odds = [];
+            for (let i = 1; i <= pageCount; i += 2) odds.push(i);
+            rangeInput.value = odds.join(", ");
+          } else if (preset === "even") {
+            const evens = [];
+            for (let i = 2; i <= pageCount; i += 2) evens.push(i);
+            rangeInput.value = evens.length ? evens.join(", ") : "1";
+          }
+        });
+      });
+
+      async function loadPdfFile(file) {
+        if (!file) return;
+        if (!window.PDFLib) {
+          setStatus("PDF engine failed to load. Check your connection to jsDelivr.", "error");
+          return;
+        }
+        setStatus(`Inspecting "${file.name}" locally...`, "info");
+        try {
+          const bytes = await file.arrayBuffer();
+          const doc = await window.PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+          pdfFile = file;
+          pdfBytes = bytes;
+          pageCount = doc.getPageCount();
+
+          valName.textContent = file.name;
+          valPages.textContent = `${pageCount} page${pageCount === 1 ? "" : "s"}`;
+          valSize.textContent = formatBytes(file.size);
+          metaCards.style.display = "grid";
+          dropHint.textContent = `Loaded "${file.name}" (${pageCount} pages, ${formatBytes(file.size)}) — drop another PDF to replace`;
+          rangeInput.value = pageCount > 1 ? `1-${Math.min(3, pageCount)}` : "1";
+          setControlsEnabled(true);
+          setStatus(`Loaded "${file.name}" (${pageCount} pages) locally in browser RAM. Choose a split mode below.`, "success");
+        } catch (err) {
+          setStatus(`Could not read PDF: ${err.message}`, "error");
+        }
+      }
+
+      ["dragenter", "dragover"].forEach((evt) => {
+        zoneEl.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zoneEl.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        zoneEl.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zoneEl.classList.remove("is-dragover");
+        });
+      });
+      zoneEl.addEventListener("drop", (e) => {
+        if (e.dataTransfer && e.dataTransfer.files.length) {
+          loadPdfFile(e.dataTransfer.files[0]);
+        }
+      });
+      inputEl.addEventListener("change", () => {
+        if (inputEl.files && inputEl.files.length) {
+          loadPdfFile(inputEl.files[0]);
+        }
+        inputEl.value = "";
+      });
+
+      clearBtn.addEventListener("click", resetAll);
+      clearBtn2.addEventListener("click", resetAll);
+
+      extractBtn.addEventListener("click", async () => {
+        if (!pdfBytes) return;
+        try {
+          const listed = parsePageRanges(rangeInput.value, pageCount);
+          let targetIndices;
+          if (actionSel.value === "remove") {
+            const toRemove = new Set(listed);
+            targetIndices = [];
+            for (let i = 0; i < pageCount; i++) {
+              if (!toRemove.has(i)) targetIndices.push(i);
+            }
+            if (!targetIndices.length) {
+              throw new Error("Cannot remove every page — at least 1 page must remain in the output PDF.");
+            }
+          } else {
+            targetIndices = listed;
+          }
+
+          setControlsEnabled(false);
+          setStatus(`Building ${targetIndices.length}-page PDF locally...`, "info");
+          const src = await window.PDFLib.PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+          const out = await window.PDFLib.PDFDocument.create();
+          const copied = await out.copyPages(src, targetIndices);
+          copied.forEach((p) => out.addPage(p));
+          const outBytes = await out.save();
+
+          const suffix = actionSel.value === "remove" ? "trimmed" : "extracted";
+          const outName = `${stripExt(pdfFile.name)}-${suffix}.pdf`;
+          downloadBlob(new Blob([outBytes], { type: "application/pdf" }), outName);
+          setStatus(
+            `Created "${outName}" with ${targetIndices.length} page${targetIndices.length === 1 ? "" : "s"} (${formatBytes(outBytes.byteLength)}) — download started.`,
+            "success"
+          );
+        } catch (err) {
+          setStatus(err.message, "error");
+        } finally {
+          setControlsEnabled(Boolean(pdfBytes));
+        }
+      });
+
+      burstBtn.addEventListener("click", async () => {
+        if (!pdfBytes) return;
+        if (!window.JSZip) {
+          setStatus("JSZip failed to load. Check your connection to jsDelivr.", "error");
+          return;
+        }
+        setControlsEnabled(false);
+        setStatus(`Splitting ${pageCount} page(s) into individual PDFs locally...`, "info");
+        try {
+          const src = await window.PDFLib.PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+          const zip = new window.JSZip();
+          const base = stripExt(pdfFile.name);
+          const pad = Math.max(2, String(pageCount).length);
+
+          for (let i = 0; i < pageCount; i++) {
+            const single = await window.PDFLib.PDFDocument.create();
+            const [copiedPage] = await single.copyPages(src, [i]);
+            single.addPage(copiedPage);
+            const singleBytes = await single.save();
+            const num = String(i + 1).padStart(pad, "0");
+            zip.file(`${base}-page-${num}.pdf`, singleBytes);
+          }
+
+          setStatus("Packaging individual PDFs into ZIP archive...", "info");
+          const zipBlob = await zip.generateAsync({ type: "blob" });
+          const zipName = `${base}-split-pages.zip`;
+          downloadBlob(zipBlob, zipName);
+          setStatus(
+            `Burst ${pageCount} page(s) into "${zipName}" (${formatBytes(zipBlob.size)}) — download started.`,
+            "success"
+          );
+        } catch (err) {
+          setStatus(`Burst split failed: ${err.message}`, "error");
+        } finally {
+          setControlsEnabled(Boolean(pdfBytes));
+        }
+      });
+    });
+  </script>
+</body>
+</html>
