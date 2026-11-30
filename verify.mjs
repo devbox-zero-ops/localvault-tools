@@ -25,6 +25,7 @@ const guideFiles = [
 ];
 
 const newUtilityPages = [
+  "csv-cleaner.html",
   "pdf-compressor-offline.html",
   "qr-code-generator-offline.html",
   "svg-to-png-offline.html",
@@ -36,6 +37,7 @@ const newUtilityPages = [
 
 const htmlFiles = [
   "index.html",
+  "csv-cleaner.html",
   "pdf-compressor-offline.html",
   "qr-code-generator-offline.html",
   "svg-to-png-offline.html",
@@ -54,6 +56,7 @@ const htmlFiles = [
 
 const toolPages = [
   "index.html",
+  "csv-cleaner.html",
   "pdf-compressor-offline.html",
   "qr-code-generator-offline.html",
   "svg-to-png-offline.html",
@@ -167,14 +170,18 @@ check("All relative internal links across docs/ HTML files resolve cleanly", () 
   }
 });
 
-// 3d. Verify sitemap.xml contains all 17 live URLs
-check("sitemap.xml contains all 17 live GitHub Pages URLs", () => {
+// 3d. Verify sitemap.xml contains all 18 live URLs
+check("sitemap.xml contains all 18 live GitHub Pages URLs", () => {
   const xml = fs.readFileSync(path.join(docsDir, "sitemap.xml"), "utf8");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1]);
-  assert.equal(locs.length, 17, `Expected 17 URLs in sitemap.xml, found ${locs.length}`);
+  assert.equal(locs.length, 18, `Expected 18 URLs in sitemap.xml, found ${locs.length}`);
   for (const url of locs) {
     assert.ok(url.startsWith("https://devbox-zero-ops.github.io/localvault-tools/"), `Unexpected sitemap host: ${url}`);
   }
+  assert.ok(
+    locs.includes("https://devbox-zero-ops.github.io/localvault-tools/csv-cleaner.html"),
+    "Missing csv-cleaner.html in sitemap.xml"
+  );
   assert.ok(
     locs.includes("https://devbox-zero-ops.github.io/localvault-tools/pdf-compressor-offline.html"),
     "Missing pdf-compressor-offline.html in sitemap.xml"
@@ -366,7 +373,7 @@ check("pdf-compressor-offline.html includes PDF.js + pdf-lib, 2 modes, presets, 
     new Function(m[1]);
   }
 
-  // Confirm all 17 HTML pages include internal link to pdf-compressor-offline.html
+  // Confirm all HTML pages include internal link to pdf-compressor-offline.html
   for (const f of htmlFiles) {
     const pageHtml = fs.readFileSync(path.join(docsDir, f), "utf8");
     assert.ok(
@@ -374,6 +381,28 @@ check("pdf-compressor-offline.html includes PDF.js + pdf-lib, 2 modes, presets, 
       `Missing internal link to pdf-compressor-offline.html in docs/${f}`
     );
   }
+});
+
+// 3j. Verify csv-cleaner.html controls, zero CDN scripts, Gumroad link, inline JS syntax & index link
+check("csv-cleaner.html includes pure vanilla JS cleaner, controls, sample button, Gumroad CTA & valid inline JS", () => {
+  const html = fs.readFileSync(path.join(docsDir, "csv-cleaner.html"), "utf8");
+  assert.ok(html.includes('<meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">'), "Missing Monetag meta tag");
+  assert.ok(!html.includes("cdn.jsdelivr.net"), "csv-cleaner.html must have zero external CDN dependencies");
+  assert.ok(html.includes("Load Sample Messy CSV"), "Missing Load Sample Messy CSV button");
+  assert.ok(html.includes("Download Clean Excel-Ready CSV"), "Missing Download Clean Excel-Ready CSV button");
+  assert.ok(html.includes("https://gumroadchen.gumroad.com/l/python-ops-bundle"), "Missing Gumroad Python Ops Bundle link");
+  for (const id of ["opt-trim", "opt-empty", "opt-dedupe", "opt-nfkc", "opt-bom", "opt-dates", "csv-dedupe-col", "csv-preview-table"]) {
+    assert.ok(html.includes(`id="${id}"`), `Missing control/element id="${id}"`);
+  }
+
+  const inlineScripts = [...html.matchAll(/<script(?![^>]*(?:\bsrc=|type="application\/ld\+json"))[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert.ok(inlineScripts.length >= 2, "Expected Monetag + app inline <script> blocks");
+  for (const m of inlineScripts) {
+    new Function(m[1]);
+  }
+
+  const indexHtml = fs.readFileSync(path.join(docsDir, "index.html"), "utf8");
+  assert.ok(indexHtml.includes("csv-cleaner.html"), "Missing link to csv-cleaner.html in docs/index.html");
 });
 
 // 4c. Test QR engine payload builders (Wi-Fi, vCard 3.0), matrix encoding (L/M/Q/H), SVG export & contrast ratio

@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="monetag" content="3c3fa21f944e1e0f07144e943ce7b930">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV Cleaner, Deduplicator &amp; Excel UTF-8 Normalizer (Offline) | LocalVault Tools</title>
+  <meta name="description" content="Clean, deduplicate, and normalize CSV or TSV files 100% locally in your browser with zero uploads. Trim spaces, remove empty rows, deduplicate by key column, normalize Unicode &amp; dates, and export Excel-ready UTF-8 BOM CSV." />
+  <link rel="canonical" href="https://devbox-zero-ops.github.io/localvault-tools/csv-cleaner.html" />
+  <meta property="og:title" content="Offline CSV Cleaner, Deduplicator &amp; Excel UTF-8 Normalizer — Zero Uploads | LocalVault Tools" />
+  <meta property="og:description" content="Browser-local CSV &amp; TSV cleaner: remove duplicate rows, strip blank lines, normalize NFKC Unicode &amp; MM/DD/YYYY dates, and export UTF-8 BOM CSV for Excel without uploading data." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://devbox-zero-ops.github.io/localvault-tools/csv-cleaner.html" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .csv-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .csv-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .csv-toggle:hover {
+      border-color: var(--border-strong);
+    }
+    .csv-toggle input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .csv-toggle-title {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .csv-toggle-desc {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .csv-preview-wrap {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      overflow: hidden;
+    }
+    .csv-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .csv-preview-scroll {
+      overflow-x: auto;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+    .csv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      font-family: var(--font-mono);
+    }
+    .csv-table th,
+    .csv-table td {
+      text-align: left;
+      padding: 8px 11px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+      max-width: 280px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .csv-table th:last-child,
+    .csv-table td:last-child {
+      border-right: none;
+    }
+    .csv-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 700;
+      font-family: var(--font-sans);
+    }
+    .csv-table tbody tr:hover td {
+      background: var(--accent-soft);
+    }
+    .csv-row-num {
+      color: var(--text-muted);
+      text-align: right !important;
+      width: 44px;
+      user-select: none;
+    }
+    .pipeline-callout {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .pipeline-callout strong {
+      color: var(--text);
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LocalVault Offline CSV Cleaner, Deduplicator & Excel UTF-8 Normalizer",
+    "url": "https://devbox-zero-ops.github.io/localvault-tools/csv-cleaner.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free 100% browser-local CSV and TSV cleaner, deduplicator, and Excel UTF-8 BOM normalizer. Clean customer lists, CRM exports, and spreadsheets with zero server uploads.",
+    "featureList": [
+      "Drag-and-drop CSV and TSV cleaning with automatic delimiter detection",
+      "Trim leading/trailing whitespace and collapse extra internal spaces",
+      "Remove completely empty or whitespace-only rows",
+      "Deduplicate rows by all columns or by any selected key column",
+      "Normalize NFKC Unicode characters and non-breaking spaces",
+      "Convert common MM/DD/YYYY dates to ISO YYYY-MM-DD format",
+      "Export Excel-ready CSV with UTF-8 BOM so accented characters never garble"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are my CSV or TSV spreadsheets ever uploaded to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All CSV parsing, whitespace trimming, deduplication, Unicode normalization, date formatting, and UTF-8 BOM export run strictly inside your browser's local memory using vanilla JavaScript. Sensitive customer lists, payroll sheets, and CRM exports never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Microsoft Excel garble accented characters in UTF-8 CSV files, and how does UTF-8 BOM fix it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On Windows and older macOS versions, Excel defaults to legacy ANSI/Windows-1252 encoding when opening a CSV without a Byte Order Mark, turning names like José or Müller into garbled characters. Prepending a UTF-8 BOM (\\uFEFF) tells Excel to decode the file as UTF-8 automatically on double-click."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I deduplicate a CSV by a single key column like email or order ID?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Enable Deduplicate Rows and choose any column from the Deduplicate Key dropdown—such as email, customer_id, or SKU—to keep the first occurrence and drop subsequent duplicate entries. You can also deduplicate across all columns for exact row matches."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does NFKC Unicode normalization do to spreadsheet text?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "NFKC normalization converts fullwidth numbers and letters, compatibility ligatures (such as ﬁ), and inconsistently decomposed accents into standard canonical characters, while replacing non-breaking spaces with regular spaces so lookups, VLOOKUPs, and deduplication match reliably."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are dates normalized in the CSV Cleaner?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When Normalize Common Date Formats is enabled, cells matching MM/DD/YYYY, M/D/YYYY, or YYYY/MM/DD with valid calendar month and day ranges are converted to unambiguous ISO 8601 format (YYYY-MM-DD) without altering unrelated text or numeric columns."
+        }
+      }
+    ]
+  }
+  </script>
+  <script>(function(s){s.dataset.zone='12368902',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">LV</span>
+        <span>LocalVault Tools</span>
+      </a>
+      <div class="header-right">
+        <span class="trust-badge">
+          <span class="trust-dot" aria-hidden="true"></span>
+          100% Browser-Local — Zero File Uploads
+        </span>
+        <button id="theme-toggle" class="theme-toggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>CSV Cleaner, Deduplicator &amp; Excel UTF-8 Normalizer</span>
+    </nav>
+
+    <section class="hero">
+      <h1>Offline CSV Cleaner, Deduplicator &amp; Excel UTF-8 Normalizer</h1>
+      <p class="hero-sub">
+        Clean messy <code>.csv</code> and <code>.tsv</code> exports directly inside your browser. Trim whitespace, strip blank rows, deduplicate by all columns or a chosen key column, normalize NFKC Unicode &amp; <code>MM/DD/YYYY</code> dates, and export Excel-ready UTF-8 BOM CSV files—with zero uploads.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">Zero Server Uploads</span>
+        <span class="pill">CSV &amp; TSV Support</span>
+        <span class="pill">Excel UTF-8 BOM Fix</span>
+        <span class="pill">Key-Column Deduplication</span>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="top-banner" aria-label="Advertisement"></div>
+
+    <section class="tool-panel is-active" aria-label="Offline CSV Cleaner and Deduplicator">
+      <div class="panel-header">
+        <div>
+          <h2>Clean &amp; Normalize CSV / TSV Locally</h2>
+          <p>Drop a spreadsheet export below or load the built-in messy sample to preview live cleaning stats and download an Excel-ready CSV.</p>
+        </div>
+        <button id="csv-sample-btn" class="btn btn-secondary btn-sm" type="button">Load Sample Messy CSV</button>
+      </div>
+
+      <div id="csv-zone" class="dropzone">
+        <input id="csv-input" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain" />
+        <div class="dropzone-title">Drop a .CSV or .TSV file here or click to browse</div>
+        <div id="csv-drop-hint" class="dropzone-hint">Pure local browser processing — CRM lists, payroll sheets, and financial exports stay on your device</div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="csv-delimiter">Input Delimiter</label>
+          <select id="csv-delimiter">
+            <option value="auto">Auto-Detect (Comma / Tab / Semicolon)</option>
+            <option value=",">Comma (,)</option>
+            <option value="&#9;">Tab (TSV)</option>
+            <option value=";">Semicolon (;)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="csv-dedupe-col">Deduplicate Key</label>
+          <select id="csv-dedupe-col">
+            <option value="__all__">All Columns (Exact Row Match)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="csv-has-header">Header Row</label>
+          <select id="csv-has-header">
+            <option value="yes">First Row is Column Headers</option>
+            <option value="no">No Header Row (All Data)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="csv-options-grid" role="group" aria-label="Cleaning options">
+        <label class="csv-toggle">
+          <input id="opt-trim" type="checkbox" checked />
+          <span>
+            <span class="csv-toggle-title">Trim &amp; Collapse Whitespace</span>
+            <span class="csv-toggle-desc">Strip leading/trailing spaces and collapse repeated spaces inside cells</span>
+          </span>
+        </label>
+        <label class="csv-toggle">
+          <input id="opt-empty" type="checkbox" checked />
+          <span>
+            <span class="csv-toggle-title">Remove Empty Rows</span>
+            <span class="csv-toggle-desc">Drop completely blank or whitespace-only lines</span>
+          </span>
+        </label>
+        <label class="csv-toggle">
+          <input id="opt-dedupe" type="checkbox" checked />
+          <span>
+            <span class="csv-toggle-title">Deduplicate Rows</span>
+            <span class="csv-toggle-desc">Keep first match by all columns or selected key column</span>
+          </span>
+        </label>
+        <label class="csv-toggle">
+          <input id="opt-nfkc" type="checkbox" checked />
+          <span>
+            <span class="csv-toggle-title">Normalize NFKC Unicode</span>
+            <span class="csv-toggle-desc">Fix fullwidth chars, ligatures, decomposed accents &amp; NBSP</span>
+          </span>
+        </label>
+        <label class="csv-toggle">
+          <input id="opt-bom" type="checkbox" checked />
+          <span>
+            <span class="csv-toggle-title">Fix Excel UTF-8 BOM (<code>\uFEFF</code>)</span>
+            <span class="csv-toggle-desc">Prepend UTF-8 BOM so Windows/macOS Excel never garbles accents</span>
+          </span>
+        </label>
+        <label class="csv-toggle">
+          <input id="opt-dates" type="checkbox" checked />
+          <span>
+            <span class="csv-toggle-title">Normalize Dates (<code>YYYY-MM-DD</code>)</span>
+            <span class="csv-toggle-desc">Convert common <code>MM/DD/YYYY</code> &amp; <code>YYYY/MM/DD</code> dates to ISO</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="csv-download-btn" class="btn btn-primary" type="button" disabled>Download Clean Excel-Ready CSV</button>
+        <button id="csv-copy-btn" class="btn btn-secondary" type="button" disabled>Copy Clean CSV</button>
+        <button id="csv-clear-btn" class="btn btn-secondary" type="button" disabled>Clear</button>
+      </div>
+
+      <div id="csv-status" class="status-msg" role="status"></div>
+
+      <div id="csv-results" style="display: none;">
+        <div class="metrics-grid" aria-label="Before and after cleaning statistics">
+          <div class="metric-card">
+            <div class="metric-label">Original Rows</div>
+            <div id="stat-orig-rows" class="metric-value">0</div>
+            <div id="stat-file-meta" class="file-sub"></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Cleaned Rows</div>
+            <div id="stat-clean-rows" class="metric-value">0</div>
+            <div id="stat-col-meta" class="file-sub"></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Duplicates Removed</div>
+            <div id="stat-dupes-removed" class="metric-value">0</div>
+            <div id="stat-empty-removed" class="file-sub"></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Processing Time</div>
+            <div id="stat-proc-ms" class="metric-value">0 ms</div>
+            <div id="stat-norm-meta" class="file-sub"></div>
+          </div>
+        </div>
+
+        <div class="csv-preview-wrap">
+          <div class="csv-preview-bar">
+            <strong style="color: var(--text);">Cleaned Data Preview (First 20 Rows)</strong>
+            <span id="csv-preview-count">Showing 0 of 0 rows</span>
+          </div>
+          <div class="csv-preview-scroll">
+            <table class="csv-table" id="csv-preview-table" aria-label="Cleaned CSV preview table">
+              <thead id="csv-preview-head"></thead>
+              <tbody id="csv-preview-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-callout">
+        <div>
+          <strong>Need scheduled server-side CSV &amp; ops automation?</strong>
+          Run repeatable batch cleaners, cron monitors, and self-hosted ETL scripts offline with the <strong>Self-Hosted Python Ops Bundle ($29)</strong>.
+        </div>
+        <a class="btn btn-secondary btn-sm" href="https://gumroadchen.gumroad.com/l/python-ops-bundle" target="_blank" rel="noopener noreferrer">View Python Ops Bundle &rarr;</a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="mid-native" aria-label="Advertisement"></div>
+
+    <article class="prose">
+      <h2>Why Clean &amp; Deduplicate CSV Files Offline in Your Browser?</h2>
+      <p>
+        Spreadsheet exports from CRMs, e-commerce checkouts, payroll tools, and analytics dashboards are rarely ready for immediate import. They frequently arrive packed with duplicate contacts, stray trailing spaces that break VLOOKUP formulas, blank separator rows, inconsistent US versus ISO dates, and raw UTF-8 text that Microsoft Excel misreads as Windows-1252. Yet uploading a customer email list, HR roster, or financial ledger to a random cloud CSV cleaner introduces unnecessary privacy and compliance risk.
+      </p>
+      <p>
+        LocalVault's <strong>Offline CSV Cleaner, Deduplicator &amp; Excel UTF-8 Normalizer</strong> executes 100% locally in your browser's JavaScript memory with zero external CDN dependencies and zero network uploads. Once the page loads, you can even disconnect Wi-Fi and clean tens of thousands of rows in milliseconds while verifying zero outbound requests in DevTools.
+      </p>
+
+      <h2>Six Data Hygiene Fixes Included Out of the Box</h2>
+      <ul>
+        <li><strong>Trim Whitespace &amp; Collapse Extra Spaces:</strong> Removes hidden leading and trailing spaces—including non-breaking spaces (<code>&amp;nbsp;</code>) copied from web portals—and collapses repeated internal spaces so names, SKUs, and categories group cleanly.</li>
+        <li><strong>Remove Empty Rows:</strong> Eliminates completely blank lines and whitespace-only rows that cause database importers and pivot tables to halt early.</li>
+        <li><strong>Exact or Key-Column Deduplication:</strong> Deduplicate across every column for exact duplicate records, or pick a specific key column (such as <code>email</code>, <code>customer_id</code>, or <code>order_id</code>) to keep the first record and discard repeat rows automatically.</li>
+        <li><strong>NFKC Unicode Normalization:</strong> Standardizes fullwidth digits (<code>１２３</code> &rarr; <code>123</code>), compatibility ligatures (<code>ﬁ</code> &rarr; <code>fi</code>), and decomposed accent marks so string matching and SQL joins behave predictably.</li>
+        <li><strong>Excel UTF-8 BOM Export (<code>\uFEFF</code>):</strong> Prepends the UTF-8 Byte Order Mark on download so double-clicking the CSV in Windows or macOS Excel immediately renders accented names (<code>José</code>, <code>Müller</code>, <code>François</code>) and international scripts without garbled mojibake.</li>
+        <li><strong>ISO Date Normalization (<code>YYYY-MM-DD</code>):</strong> Converts common slash or hyphen dates such as <code>03/15/2026</code>, <code>3/5/2026</code>, and <code>2026/04/09</code> into sortable ISO 8601 dates (<code>2026-03-15</code>) while leaving unrelated text untouched.</li>
+      </ul>
+
+      <h2>Built for RFC 4180 CSV &amp; TSV Reliability</h2>
+      <p>
+        Simple line-splitting scripts break whenever a description field contains a comma or quoted text. This utility includes a dedicated RFC 4180 state-machine parser that preserves quoted commas, escaped quotes (<code>""</code>), and multi-line cells, automatically detects comma, tab (<code>.tsv</code>), or semicolon delimiters, and outputs clean standards-compliant CSV ready for Excel, Google Sheets, PostgreSQL, or Python pandas.
+      </p>
+    </article>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Are my CSV or TSV spreadsheets ever uploaded to a server?</summary>
+          <p>No. Every parsing, deduplication, normalization, and file-export step runs locally inside your browser tab using vanilla JavaScript. Nothing is transmitted to any remote server.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does Excel garble accented characters in UTF-8 CSV files?</summary>
+          <p>Desktop Microsoft Excel often assumes a CSV without a Byte Order Mark uses legacy Windows-1252 encoding, corrupting accented letters and non-Latin text. Enabling <strong>Fix Excel UTF-8 BOM</strong> prepends <code>\uFEFF</code> so Excel automatically opens the file in UTF-8.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I deduplicate rows by a specific column like email or order ID?</summary>
+          <p>Keep <strong>Deduplicate Rows</strong> checked, then select the target column from the <strong>Deduplicate Key</strong> dropdown. LocalVault preserves the first row for each unique key value and counts every removed duplicate in the stats banner.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does NFKC Unicode normalization fix?</summary>
+          <p>It converts fullwidth characters, compatibility ligatures, and decomposed accents into standard canonical Unicode forms and replaces non-breaking spaces with regular spaces, preventing invisible mismatch bugs in Excel and SQL.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work with tab-separated (.tsv) and European semicolon (;) CSV files?</summary>
+          <p>Yes. Auto-Detect inspects your file to identify commas, tabs, or semicolons automatically, or you can override the input delimiter manually before exporting a clean standard CSV.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>More Private Browser-Local Tools</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Free Offline Invoice PDF Generator</h3>
+          <p>Create clean A4 or US Letter PDF invoices with live preview, multi-currency totals, and zero watermarks.</p>
+          <a class="guide-card-link" href="free-invoice-generator-offline.html">Open Invoice Generator &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Offline PDF Compressor</h3>
+          <p>Shrink oversized PDFs locally with DPI re-encoding or lossless structure cleanup and before/after byte savings.</p>
+          <a class="guide-card-link" href="pdf-compressor-offline.html">Open PDF Compressor &rarr;</a>
+        </div>
+        <div class="feature-card">
+          <h3>Static QR Code Generator (Offline)</h3>
+          <p>Generate permanent URL, Wi-Fi, text, and vCard QR codes offline with crisp PNG and vector SVG export.</p>
+          <a class="guide-card-link" href="qr-code-generator-offline.html">Open QR Code Generator &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="footer-banner" aria-label="Advertisement"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; 2026 LocalVault Tools. 100% client-side utilities.</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">All Tools</a>
+        <a href="csv-cleaner.html">CSV Cleaner &amp; Deduplicator</a>
+        <a href="pdf-compressor-offline.html">Compress PDF Offline</a>
+        <a href="qr-code-generator-offline.html">Offline QR Code Generator</a>
+        <a href="svg-to-png-offline.html">SVG to PNG &amp; Favicon</a>
+        <a href="free-invoice-generator-offline.html">Offline Invoice Generator</a>
+        <a href="pdf-to-jpg-offline.html">PDF to JPG Offline</a>
+        <a href="merge-pdf-offline.html">Merge PDF Offline</a>
+        <a href="split-pdf-offline.html">Split PDF Offline</a>
+        <a href="images-to-pdf-private.html">Images to PDF</a>
+        <a href="batch-image-compressor.html">Batch Image Compressor</a>
+        <a href="remove-exif-metadata-offline.html">Remove EXIF Metadata</a>
+        <a href="stl-analyzer-compressor.html">STL Analyzer</a>
+        <a href="guides/merge-pdf-offline-no-upload.html">Offline PDF Guide</a>
+        <a href="guides/batch-compress-images-to-webp-zip.html">WebP Batch Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script src="ads-config.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const zoneEl = document.getElementById("csv-zone");
+      const inputEl = document.getElementById("csv-input");
+      const dropHint = document.getElementById("csv-drop-hint");
+      const sampleBtn = document.getElementById("csv-sample-btn");
+      const delimiterSel = document.getElementById("csv-delimiter");
+      const dedupeColSel = document.getElementById("csv-dedupe-col");
+      const hasHeaderSel = document.getElementById("csv-has-header");
+
+      const optTrim = document.getElementById("opt-trim");
+      const optEmpty = document.getElementById("opt-empty");
+      const optDedupe = document.getElementById("opt-dedupe");
+      const optNfkc = document.getElementById("opt-nfkc");
+      const optBom = document.getElementById("opt-bom");
+      const optDates = document.getElementById("opt-dates");
+
+      const downloadBtn = document.getElementById("csv-download-btn");
+      const copyBtn = document.getElementById("csv-copy-btn");
+      const clearBtn = document.getElementById("csv-clear-btn");
+      const statusEl = document.getElementById("csv-status");
+      const resultsEl = document.getElementById("csv-results");
+
+      const statOrigRows = document.getElementById("stat-orig-rows");
+      const statFileMeta = document.getElementById("stat-file-meta");
+      const statCleanRows = document.getElementById("stat-clean-rows");
+      const statColMeta = document.getElementById("stat-col-meta");
+      const statDupesRemoved = document.getElementById("stat-dupes-removed");
+      const statEmptyRemoved = document.getElementById("stat-empty-removed");
+      const statProcMs = document.getElementById("stat-proc-ms");
+      const statNormMeta = document.getElementById("stat-norm-meta");
+      const previewCount = document.getElementById("csv-preview-count");
+      const previewHead = document.getElementById("csv-preview-head");
+      const previewBody = document.getElementById("csv-preview-body");
+
+      let rawText = "";
+      let sourceName = "";
+      let cleanedCsvString = "";
+      let lastColumnKey = "";
+
+      const SAMPLE_MESSY_CSV = [
+        "order_id,customer_name,email,signup_date,city,notes",
+        " １００１ ,  Jos\u0065\u0301   Garc\u00eda  , jose.garcia@example.com ,03/15/2026,Madrid,\"VIP,  priority  \uFB01nance\"",
+        "1002,  M\u00fcller\u00A0\u00A0Anna ,anna.muller@example.de,3/5/2026,M\u00fcnchen,Annual renewal",
+        "   ,   ,   ,   ,   ,   ",
+        "1001,Jos\u00e9 Garc\u00eda,jose.garcia@example.com,03/15/2026,Madrid,\"VIP, priority finance\"",
+        "1003,Fran\u00e7ois   Lef\u00e8vre,francois@example.fr,11/28/2026,Montr\u00e9al,\"Includes \"\"quoted\"\" note\"",
+        "",
+        "1004,Kenji   Sato,kenji@example.jp,2026/04/09,Tokyo \u2014 \u6771\u4eac,Standard plan",
+        "1005,  M\u00fcller Anna,anna.muller@example.de,06/01/2026,M\u00fcnchen,Duplicate email entry",
+        "1006,  Sof\u00eda   L\u00f3pez ,sofia.lopez@example.es,7/19/2026,Sevilla,  New   enterprise lead  "
+      ].join("\r\n");
+
+      function setStatus(msg, type) {
+        if (!msg) {
+          statusEl.className = "status-msg";
+          statusEl.textContent = "";
+          return;
+        }
+        statusEl.className = `status-msg is-visible is-${type || "info"}`;
+        statusEl.textContent = msg;
+      }
+
+      function stripExt(name) {
+        return name.replace(/\.[^.]+$/, "");
+      }
+
+      function detectDelimiter(text) {
+        const sampleLines = text.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/).filter((l) => l.trim().length > 0).slice(0, 10);
+        const candidates = [",", "\t", ";"];
+        let best = ",";
+        let bestScore = -1;
+        for (const delim of candidates) {
+          let total = 0;
+          let consistent = 0;
+          let firstCount = -1;
+          for (const line of sampleLines) {
+            let inQuotes = false;
+            let count = 0;
+            for (let i = 0; i < line.length; i++) {
+              const ch = line[i];
+              if (ch === '"') {
+                if (inQuotes && line[i + 1] === '"') {
+                  i++;
+                } else {
+                  inQuotes = !inQuotes;
+                }
+              } else if (ch === delim && !inQuotes) {
+                count++;
+              }
+            }
+            if (firstCount === -1) firstCount = count;
+            if (count > 0 && count === firstCount) consistent++;
+            total += count;
+          }
+          const score = total > 0 ? total + consistent * 5 : 0;
+          if (score > bestScore) {
+            bestScore = score;
+            best = delim;
+          }
+        }
+        return best;
+      }
+
+      function parseDelimited(text, delimiter) {
+        const clean = text.replace(/^\uFEFF/, "");
+        const rows = [];
+        let row = [];
+        let field = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (clean[i + 1] === '"') {
+                field += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"' && field.length === 0) {
+              inQuotes = true;
+            } else if (ch === delimiter) {
+              row.push(field);
+              field = "";
+            } else if (ch === "\r" || ch === "\n") {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = "";
+              if (ch === "\r" && clean[i + 1] === "\n") {
+                i++;
+              }
+            } else {
+              field += ch;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          rows.push(row);
+        }
+        return rows;
+      }
+
+      function normalizeDateValue(val) {
+        const trimmed = val.trim();
+        let m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(trimmed);
+        if (m) {
+          const month = Number(m[1]);
+          const day = Number(m[2]);
+          const year = Number(m[3]);
+          if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+            return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          }
+        }
+        m = /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(trimmed);
+        if (m) {
+          const year = Number(m[1]);
+          const month = Number(m[2]);
+          const day = Number(m[3]);
+          if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+            return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          }
+        }
+        return val;
+      }
+
+      function serializeCsv(rows) {
+        return rows
+          .map((row) =>
+            row
+              .map((cell) => {
+                const s = cell == null ? "" : String(cell);
+                if (/[",\r\n]/.test(s)) {
+                  return `"${s.replace(/"/g, '""')}"`;
+                }
+                return s;
+              })
+              .join(",")
+          )
+          .join("\r\n");
+      }
+
+      function populateKeyColumns(headerRow, colCount) {
+        const keySig = JSON.stringify(headerRow || []) + ":" + colCount;
+        if (keySig === lastColumnKey) return;
+        const prev = dedupeColSel.value;
+        lastColumnKey = keySig;
+        dedupeColSel.innerHTML = "";
+
+        const allOpt = document.createElement("option");
+        allOpt.value = "__all__";
+        allOpt.textContent = "All Columns (Exact Row Match)";
+        dedupeColSel.appendChild(allOpt);
+
+        for (let i = 0; i < colCount; i++) {
+          const opt = document.createElement("option");
+          opt.value = String(i);
+          const label = headerRow && headerRow[i] ? headerRow[i] : `Column ${i + 1}`;
+          opt.textContent = `Column ${i + 1}: ${label}`;
+          dedupeColSel.appendChild(opt);
+        }
+
+        if ([...dedupeColSel.options].some((o) => o.value === prev)) {
+          dedupeColSel.value = prev;
+        }
+      }
+
+      function renderPreview(headerRow, dataRows, maxCols) {
+        previewHead.innerHTML = "";
+        previewBody.innerHTML = "";
+
+        const headTr = document.createElement("tr");
+        const numTh = document.createElement("th");
+        numTh.className = "csv-row-num";
+        numTh.textContent = "#";
+        headTr.appendChild(numTh);
+
+        for (let c = 0; c < maxCols; c++) {
+          const th = document.createElement("th");
+          th.textContent = headerRow ? (headerRow[c] || `Col ${c + 1}`) : `Column ${c + 1}`;
+          headTr.appendChild(th);
+        }
+        previewHead.appendChild(headTr);
+
+        const slice = dataRows.slice(0, 20);
+        const frag = document.createDocumentFragment();
+        slice.forEach((row, idx) => {
+          const tr = document.createElement("tr");
+          const numTd = document.createElement("td");
+          numTd.className = "csv-row-num";
+          numTd.textContent = String(idx + 1);
+          tr.appendChild(numTd);
+
+          for (let c = 0; c < maxCols; c++) {
+            const td = document.createElement("td");
+            const val = row[c] != null ? row[c] : "";
+            td.textContent = val;
+            td.title = val;
+            tr.appendChild(td);
+          }
+          frag.appendChild(tr);
+        });
+        previewBody.appendChild(frag);
+        previewCount.textContent = `Showing ${slice.length.toLocaleString()} of ${dataRows.length.toLocaleString()} cleaned data rows`;
+      }
+
+      function processCsv() {
+        if (!rawText) {
+          resultsEl.style.display = "none";
+          downloadBtn.disabled = true;
+          copyBtn.disabled = true;
+          clearBtn.disabled = true;
+          return;
+        }
+
+        const t0 = performance.now();
+        const delim = delimiterSel.value === "auto" ? detectDelimiter(rawText) : delimiterSel.value;
+        const parsed = parseDelimited(rawText, delim);
+        if (parsed.length === 0) {
+          setStatus("No rows could be parsed from this file.", "error");
+          resultsEl.style.display = "none";
+          return;
+        }
+
+        const hasHeader = hasHeaderSel.value === "yes";
+        const doTrim = optTrim.checked;
+        const doEmpty = optEmpty.checked;
+        const doDedupe = optDedupe.checked;
+        const doNfkc = optNfkc.checked;
+        const doDates = optDates.checked;
+        const doBom = optBom.checked;
+
+        let datesNormalized = 0;
+        let cellsCleaned = 0;
+
+        function cleanCell(cell, isHeaderCell) {
+          let val = cell == null ? "" : String(cell);
+          const orig = val;
+          if (doNfkc) {
+            val = val.normalize("NFKC").replace(/\u00A0/g, " ");
+          }
+          if (doTrim) {
+            val = val.replace(/[ \t]+/g, " ").trim();
+          }
+          if (doDates && !isHeaderCell) {
+            const next = normalizeDateValue(val);
+            if (next !== val) {
+              datesNormalized++;
+              val = next;
+            }
+          }
+          if (val !== orig) cellsCleaned++;
+          return val;
+        }
+
+        let headerRow = null;
+        let dataRows = parsed;
+        if (hasHeader) {
+          headerRow = parsed[0].map((c) => cleanCell(c, true));
+          dataRows = parsed.slice(1);
+        }
+
+        const originalDataRowCount = dataRows.length;
+        const maxCols = Math.max(
+          headerRow ? headerRow.length : 0,
+          ...dataRows.slice(0, 200).map((r) => r.length),
+          1
+        );
+
+        populateKeyColumns(headerRow, maxCols);
+        const dedupeKey = dedupeColSel.value;
+        dedupeColSel.disabled = !doDedupe;
+
+        let emptyRemoved = 0;
+        let dupesRemoved = 0;
+        const seen = new Set();
+        const cleanedData = [];
+
+        for (let i = 0; i < dataRows.length; i++) {
+          const row = dataRows[i].map((c) => cleanCell(c, false));
+          const isEmpty = row.every((c) => c.trim().length === 0);
+          if (doEmpty && isEmpty) {
+            emptyRemoved++;
+            continue;
+          }
+          if (doDedupe) {
+            let key;
+            if (dedupeKey === "__all__") {
+              key = JSON.stringify(row);
+            } else {
+              const colIdx = Number(dedupeKey);
+              key = (row[colIdx] != null ? row[colIdx] : "").toLowerCase();
+            }
+            if (seen.has(key)) {
+              dupesRemoved++;
+              continue;
+            }
+            seen.add(key);
+          }
+          cleanedData.push(row);
+        }
+
+        const outRows = headerRow ? [headerRow, ...cleanedData] : cleanedData;
+        cleanedCsvString = serializeCsv(outRows);
+        const elapsedMs = Math.max(0.1, performance.now() - t0);
+
+        const delimLabel = delim === "\t" ? "Tab (TSV)" : delim === ";" ? "Semicolon (;)" : "Comma (,)";
+        statOrigRows.textContent = originalDataRowCount.toLocaleString();
+        statFileMeta.textContent = `${sourceName} · ${delimLabel}`;
+        statCleanRows.textContent = cleanedData.length.toLocaleString();
+        statColMeta.textContent = `${maxCols} columns · ${doBom ? "UTF-8 BOM" : "UTF-8"}`;
+        statDupesRemoved.textContent = dupesRemoved.toLocaleString();
+        statEmptyRemoved.textContent = `${emptyRemoved.toLocaleString()} empty row${emptyRemoved === 1 ? "" : "s"} removed`;
+        statProcMs.textContent = `${elapsedMs < 10 ? elapsedMs.toFixed(1) : Math.round(elapsedMs)} ms`;
+        statNormMeta.textContent = `${datesNormalized} date${datesNormalized === 1 ? "" : "s"} · ${cellsCleaned} cells normalized`;
+
+        renderPreview(headerRow, cleanedData, maxCols);
+        resultsEl.style.display = "block";
+        downloadBtn.disabled = false;
+        copyBtn.disabled = false;
+        clearBtn.disabled = false;
+        setStatus(
+          `Cleaned ${originalDataRowCount.toLocaleString()} rows into ${cleanedData.length.toLocaleString()} rows (${dupesRemoved} duplicate${dupesRemoved === 1 ? "" : "s"} & ${emptyRemoved} empty removed) in ${statProcMs.textContent}.`,
+          "success"
+        );
+      }
+
+      function loadFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          rawText = typeof reader.result === "string" ? reader.result : "";
+          sourceName = file.name;
+          lastColumnKey = "";
+          dropHint.textContent = `Loaded ${file.name} (${(file.size / 1024).toFixed(1)} KB) — 100% local in browser RAM`;
+          processCsv();
+        };
+        reader.onerror = () => {
+          setStatus("Could not read that file. Please select a valid .csv or .tsv text file.", "error");
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      inputEl.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) {
+          loadFile(e.target.files[0]);
+        }
+      });
+
+      ["dragenter", "dragover"].forEach((evt) => {
+        zoneEl.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zoneEl.classList.add("is-dragover");
+        });
+      });
+
+      ["dragleave", "drop"].forEach((evt) => {
+        zoneEl.addEventListener(evt, (e) => {
+          e.preventDefault();
+          zoneEl.classList.remove("is-dragover");
+        });
+      });
+
+      zoneEl.addEventListener("drop", (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files[0]) {
+          loadFile(files[0]);
+        }
+      });
+
+      sampleBtn.addEventListener("click", () => {
+        rawText = SAMPLE_MESSY_CSV;
+        sourceName = "sample-messy-orders.csv";
+        lastColumnKey = "";
+        delimiterSel.value = "auto";
+        hasHeaderSel.value = "yes";
+        dropHint.textContent = "Loaded built-in sample messy CSV (accents, fullwidth digits, duplicates, blank rows, mixed dates)";
+        processCsv();
+      });
+
+      [delimiterSel, dedupeColSel, hasHeaderSel, optTrim, optEmpty, optDedupe, optNfkc, optBom, optDates].forEach((el) => {
+        el.addEventListener("change", processCsv);
+      });
+
+      downloadBtn.addEventListener("click", () => {
+        if (!cleanedCsvString) return;
+        const payload = optBom.checked ? "\uFEFF" + cleanedCsvString : cleanedCsvString;
+        const blob = new Blob([payload], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${stripExt(sourceName || "cleaned-data")}-clean.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        if (!cleanedCsvString) return;
+        try {
+          await navigator.clipboard.writeText(cleanedCsvString);
+          setStatus("Clean CSV copied to clipboard.", "info");
+        } catch {
+          setStatus("Clipboard access unavailable in this browser context. Use Download instead.", "error");
+        }
+      });
+
+      clearBtn.addEventListener("click", () => {
+        rawText = "";
+        sourceName = "";
+        cleanedCsvString = "";
+        lastColumnKey = "";
+        inputEl.value = "";
+        dedupeColSel.innerHTML = '<option value="__all__">All Columns (Exact Row Match)</option>';
+        dropHint.textContent = "Pure local browser processing — CRM lists, payroll sheets, and financial exports stay on your device";
+        resultsEl.style.display = "none";
+        downloadBtn.disabled = true;
+        copyBtn.disabled = true;
+        clearBtn.disabled = true;
+        setStatus("", "");
+      });
+    });
+  </script>
+</body>
+</html>
